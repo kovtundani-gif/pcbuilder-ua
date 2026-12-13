@@ -262,9 +262,13 @@ const Scene = (() => {
 
     /* габариты и стиль корпуса — из выбранной детали */
     const caseWhite = /white|белый/i.test(kase.name || '');
-    const CW = Math.round(Math.max(205, Math.min(242, 205 + ((kase.maxGpu || 330) - 300) / 155 * 37)));
-    const CD = Math.round(Math.max(400, Math.min(472, 400 + ((kase.maxGpu || 330) - 300) / 155 * 72)));
-    const CH = 452 + (kase.rad >= 360 ? 18 : 0) + (kase.style === 'aquarium' ? 12 : 0);
+    const caseForm = /itx/i.test((kase.name || '') + ' ' + (kase.series || '')) ? 'itx'
+      : /matx|micro-atx/i.test((kase.name || '') + ' ' + (kase.series || '')) ? 'matx'
+      : (kase.maxGpu >= 430 ? 'eatx' : 'atx');
+    const CW = Math.round(({ itx: 188, matx: 208, eatx: 244, atx: 226 })[caseForm] +
+      Math.max(-6, Math.min(10, ((kase.maxGpu || 330) - 330) * 0.04)));
+    const CH = ({ itx: 368, matx: 428, eatx: 502, atx: 468 })[caseForm];
+    const CD = Math.round(Math.max(375, Math.min(502, 365 + ((kase.maxGpu || 330) - 300) * 0.72)));
     const frameCol = caseWhite ? '#aebdd2' : '#252b36';
     const backCol = caseWhite ? '#93a6bd' : '#1e2430';
     const panelCol = caseWhite ? '#c3cedd' : '#20262f';
@@ -481,7 +485,9 @@ const Scene = (() => {
     partTag = 'cooler';
     const coolAlpha = xray ? 0.16 : 1;
     if (cooler.type === 'air') {
-      const tY = 84 + ex * 52;
+      const lowProfile = (cooler.fanSize || 120) < 120 || /low profile|axp90|is-55|alpine|stock|wraith stealth/i.test(cooler.name || '');
+      const towerH = lowProfile ? 74 : 158;
+      const tY = (lowProfile ? 74 : 84) + ex * 52;
       const tZ = -52;
       box(cpuX + 12, cpuY, cpuZ, 6, 34, 34, '#3b4453', { alpha: coolAlpha });
       for (let i = 0; i < 4; i++) {
@@ -493,13 +499,16 @@ const Scene = (() => {
       towerCols.forEach((tc, ti) => {
         const tz = tZ + (towers === 2 ? (ti === 0 ? -38 : 38) : 0);
         const td = towers === 2 ? 68 : towerD;
-        box(cpuX + 72, tY, tz, 118, 158, td, tc, { alpha: coolAlpha });
-        for (let i = 0; i < 8; i++) {
-          box(cpuX + 72, tY - 68 + i * 18, tz, 120, 3, td + 2, '#3a4452', { flat: true, alpha: coolAlpha * 0.9 });
+        box(cpuX + 72, tY, tz, 118, towerH, td, tc, { alpha: coolAlpha });
+        const finN = Math.max(3, Math.floor(towerH / 20));
+        for (let i = 0; i < finN; i++) {
+          const fy = tY - towerH / 2 + 8 + (finN > 1 ? i * (towerH - 16) / (finN - 1) : 0);
+          box(cpuX + 72, fy, tz, 120, 3, td + 2, '#3a4452', { flat: true, alpha: coolAlpha * 0.9 });
         }
         const pipeN = towers === 2 ? 5 : 4;
         for (let i = 0; i < pipeN; i++) {
-          quadAt(cpuX + 72 + 59.5, tY - 66 + i * 15, tz, td - 4, 4, 'x', '#2c3543', { flat: true, alpha: coolAlpha * 0.85 });
+          const py = tY - towerH / 2 + 10 + (pipeN > 1 ? i * (towerH - 20) / (pipeN - 1) : 0);
+          quadAt(cpuX + 72 + 59.5, py, tz, td - 4, 4, 'x', '#2c3543', { flat: true, alpha: coolAlpha * 0.85 });
         }
       });
       const cfR = Math.max(42, Math.min(62, (cooler.fanSize || 120) / 2.05));
@@ -507,7 +516,7 @@ const Scene = (() => {
       if (towers === 2) {
         fan(cpuX + 72, tY, tZ - towerD / 2 - 3, cfR * 0.92, 'z', rgb, { offset: -2, speed: stress ? 1.6 : 1, alpha: coolAlpha * 0.9 });
       }
-      hitBox(meta('cooler', cooler.name, stress ? '61°C' : '34°C', '6 Вт', fmtPrice(cooler.price)), cpuX + 72, tY, tZ, 122, 164, towerD + 10);
+      hitBox(meta('cooler', cooler.name, stress ? '61°C' : '34°C', '6 Вт', fmtPrice(cooler.price)), cpuX + 72, tY, tZ, 122, towerH + 8, towerD + 10);
     } else {
       box(cpuX + 22, cpuY, cpuZ, 30, 62, 62, '#171d27');
       box(cpuX + 38, cpuY, cpuZ, 3, 44, 44, /lcd|digital|дисплей|screen/i.test(cooler.name || '') ? '#9fd8ff' : rgb, { emissive: true, alpha: 0.95 });
@@ -541,15 +550,27 @@ const Scene = (() => {
       hitBox(meta('cooler', cooler.name, stress ? '58°C' : '32°C', '12 Вт', fmtPrice(cooler.price)), cpuX + 22, cpuY, cpuZ, 40, 66, 66);
     }
 
-    /* корпусные вентиляторы: кількість і позиції — за корпусом */
-    if (cooler.type === 'air' && caseStyle !== 'solid') {
-      const nf = Math.max(1, Math.min(3, kase.fans || 3));
-      const fy0 = 34 + (nf - 1) * 65;
+    /* вентиляторы корпуса: раскладка зависит от стиля и размера корпуса */
+    const fanSpeed = stress ? 1.5 : 0.9;
+    if (cooler.type === 'air' && caseStyle === 'mesh') {
+      // фронтальный стек за сеткой: число и шаг вписываются в высоту корпуса
+      const topLim = CH / 2 - 62, botLim = -CH / 2 + 162;
+      const nf = Math.max(1, Math.min(3, kase.fans || 3, Math.floor((topLim - botLim) / 104) + 1));
+      const step = nf > 1 ? Math.min(130, (topLim - botLim) / (nf - 1)) : 0;
+      const fr = nf > 1 ? Math.min(54, step * 0.44) : 54;
+      const cY = (topLim + botLim) / 2;
       for (let i = 0; i < nf; i++) {
-        fan(0, fy0 - i * 130, CD / 2 - 20, 54, 'z', rgb, { offset: -2, speed: stress ? 1.5 : 0.9 });
+        fan(0, cY + (nf - 1) / 2 * step - i * step, CD / 2 - 20, fr, 'z', rgb, { offset: -2, speed: fanSpeed });
       }
+    } else if (cooler.type === 'air' && caseStyle === 'aquarium') {
+      // аквариум: на стекле вентиляторов нет — нижний приток над кожухом БП
+      const by = -CH / 2 + 112;
+      fan(-46, by, CD / 2 - 86, 47, 'y', rgb, { offset: 1, speed: fanSpeed });
+      fan(46, by, CD / 2 - 86, 47, 'y', rgb, { offset: 1, speed: fanSpeed * 0.94 });
     }
-    fan(0, 120, -CD / 2 + 14, 50, 'z', rgb, { offset: 2, speed: stress ? 1.4 : 0.8 });
+    // solid: передняя панель глухая — только задний и верхний выхлоп
+    fan(0, Math.min(120, CH / 2 - 86), -CD / 2 + 14, 50, 'z', rgb, { offset: 2, speed: stress ? 1.4 : 0.8 });
+    if (CH >= 420) fan(0, CH / 2 - 13, -36, 48, 'y', rgb, { offset: -1, speed: stress ? 1.3 : 0.75 });
 
     /* стекло */
     partTag = null;

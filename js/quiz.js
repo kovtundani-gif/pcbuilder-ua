@@ -107,6 +107,8 @@ const Quiz = (() => {
   let answers = {};
   let lastBuild = null;
   let lastName = '';
+  let varList = [];
+  let varIdx = 0;
 
   function el() { return document.getElementById('quiz-body'); }
 
@@ -115,6 +117,15 @@ const Quiz = (() => {
     if (!box) return;
     const q = QUESTIONS[idx];
     const pct = Math.round((idx / QUESTIONS.length) * 100);
+    const opts = optsFor(q, answers);
+    let hint = '';
+    if (q.id === 'budget') {
+      const est = estimateTotal(answers);
+      hint = `<div class="quiz-sub" style="margin-top:6px">По вашим ответам (${answers.res === '4k' ? '4K' : answers.res === '1440p' ? '2K' : 'FullHD'}, ${answers.fps === 'max' ? 'максимум FPS' : answers.fps === '120' ? '120+ FPS' : '60 FPS'}) разумный минимум — около <b>${fmtPrice(est)}</b>. Варианты ниже уже учитывают это.</div>`;
+    }
+    if (q.id === 'res' && answers.genre === 'aaa') {
+      hint = `<div class="quiz-sub" style="margin-top:6px">Для больших AAA игр разрешение сильнее всего влияет на бюджет.</div>`;
+    }
     box.innerHTML = `
       <div class="quiz-wrap">
         <div class="quiz-top">
@@ -123,8 +134,9 @@ const Quiz = (() => {
         </div>
         <div class="quiz-progress"><div class="quiz-bar" style="width:${pct}%"></div></div>
         <div class="quiz-q">${q.q}</div>
+        ${hint}
         <div class="quiz-opts">
-          ${q.opts.map((o, i) => `
+          ${opts.map((o, i) => `
             <button class="quiz-opt ${answers[q.id] === o.v ? 'sel' : ''}" onclick="Quiz.answer(${i})">
               <b>${o.t}</b>${o.d ? `<span>${o.d}</span>` : ''}
             </button>`).join('')}
@@ -149,10 +161,39 @@ const Quiz = (() => {
 
   function answer(i) {
     const q = QUESTIONS[idx];
-    answers[q.id] = q.opts[i].v;
+    const opts = optsFor(q, answers);
+    if (!opts[i]) return;
+    answers[q.id] = opts[i].v;
     idx++;
-    if (idx >= QUESTIONS.length) showResult(recommend(answers));
+    if (idx >= QUESTIONS.length) showVariants();
     else render();
+  }
+
+  function showVariants() {
+    const a = answers;
+    const defs = [
+      { key: 'budget', label: 'В ваш бюджет', budget: a.budget, gpuBoost: 0 },
+      { key: 'request', label: 'Под ваш запрос', budget: Infinity, gpuBoost: 0 },
+      { key: 'max', label: 'Максимум с запасом', budget: Infinity, gpuBoost: 12 },
+    ];
+    let vars = defs.map(d => ({ ...d, rec: recommend(a, { budget: d.budget, gpuBoost: d.gpuBoost }) }));
+    vars = vars.filter((v, i) => vars.findIndex(x => Math.abs(x.rec.total - v.rec.total) <= Math.max(1500, v.rec.total * 0.025)) === i);
+    varList = vars;
+    varIdx = 0;
+    renderVariant();
+  }
+
+  function selectVariant(i) {
+    varIdx = i;
+    renderVariant();
+  }
+
+  function renderVariant() {
+    const v = varList[varIdx];
+    if (!v) return;
+    lastBuild = v.rec.build;
+    lastName = v.rec.name;
+    showResult(v.rec, v);
   }
 
   function restart() { start(); }
@@ -174,23 +215,21 @@ const Quiz = (() => {
     return best;
   }
 
-  function recommend(a) {
-    const B = a.budget === Infinity ? Infinity : (a.budget || 80000);
-    const Bcap = B === Infinity ? 400000 : B;
-
-    let gpuScore = a.usage === 'office' ? 20 : a.usage === 'games' ? 55 : a.usage === 'creator' ? 62 : 58;
-    if (a.res === '1440p') gpuScore += 14;
-    if (a.res === '4k') gpuScore += 28;
-    if (a.genre === 'aaa') gpuScore += 8;
-    if (a.fps === '120') gpuScore += 8;
-    if (a.fps === 'max') gpuScore += 16;
+  function desiredScores(a) {
+    let gpuScore = a.usage === 'office' ? 20 : a.usage === 'games' ? 48 : a.usage === 'creator' ? 55 : 52;
+    if (a.res === '1440p') gpuScore += 8;
+    if (a.res === '4k') gpuScore += 20;
+    if (a.genre === 'aaa') gpuScore += 5;
+    if (a.genre === 'esports') gpuScore += 3;
+    if (a.fps === '120') gpuScore += 5;
+    if (a.fps === 'max') gpuScore += 10;
     if (a.graphics === 'low') gpuScore -= 6;
-    if (a.graphics === 'high') gpuScore += 6;
-    if (a.graphics === 'ultra') gpuScore += 16;
-    if (a.ai === 'try') gpuScore += 10;
-    if (a.ai === 'serious') gpuScore += 28;
-    if (a.creator === 'sometimes') gpuScore += 5;
-    if (a.creator === 'regular') gpuScore += 12;
+    if (a.graphics === 'high') gpuScore += 4;
+    if (a.graphics === 'ultra') gpuScore += 10;
+    if (a.ai === 'try') gpuScore += 8;
+    if (a.ai === 'serious') gpuScore += 22;
+    if (a.creator === 'sometimes') gpuScore += 4;
+    if (a.creator === 'regular') gpuScore += 10;
     gpuScore = Math.max(15, Math.min(100, gpuScore));
 
     let cpuScore = a.usage === 'office' ? 45 : a.usage === 'games' ? 68 : a.usage === 'creator' ? 78 : 70;
@@ -202,6 +241,50 @@ const Quiz = (() => {
     if (a.fps === 'max') cpuScore += 8;
     if (a.longevity === 'long') cpuScore += 8;
     cpuScore = Math.max(35, Math.min(100, cpuScore));
+    return { gpuScore, cpuScore };
+  }
+
+  // примерная цена видеокарты по индексу мощности (якоря рынка UA, дек. 2026)
+  function gpuPriceByScore(score) {
+    const anchors = [[15, 3490], [28, 8490], [40, 15900], [50, 26500], [60, 38500], [70, 48500], [80, 76500], [90, 110000], [100, 198000]];
+    if (score <= anchors[0][0]) return anchors[0][1];
+    for (let i = 1; i < anchors.length; i++) {
+      if (score <= anchors[i][0]) {
+        const [x0, y0] = anchors[i - 1], [x1, y1] = anchors[i];
+        return Math.round(y0 + (y1 - y0) * (score - x0) / (x1 - x0));
+      }
+    }
+    return 198000;
+  }
+  function estimateTotal(a) {
+    const { gpuScore } = desiredScores(a);
+    return Math.round(gpuPriceByScore(gpuScore) / 0.52 / 1000) * 1000;
+  }
+
+  // адаптивные варианты бюджета — зависят от ответов выше (разрешение/FPS/графика)
+  function dynamicBudgetOpts(a) {
+    const est = estimateTotal(a);
+    const eco = Math.max(15000, Math.round(est * 0.55 / 1000) * 1000);
+    const rec = Math.round(est * 1.05 / 1000) * 1000;
+    const plus = Math.round(est * 1.5 / 1000) * 1000;
+    return [
+      { t: `Экономно · до ${fmtPrice(eco)}`, d: 'Урежем графику и разрешение под бюджет', v: eco },
+      { t: `Под ваш запрос · около ${fmtPrice(rec)}`, d: 'Разумная цена именно под ваши ответы выше', v: rec },
+      { t: `С запасом · до ${fmtPrice(plus)}`, d: 'Топовое железо и запас на годы', v: plus },
+      { t: 'Без лимита', d: 'Собираем максимум возможного', v: Infinity },
+    ];
+  }
+  function optsFor(q, ans) {
+    return q.id === 'budget' ? dynamicBudgetOpts(ans || {}) : q.opts;
+  }
+
+  function recommend(a, override) {
+    const B = override && override.budget !== undefined ? override.budget
+      : (a.budget === Infinity ? Infinity : (a.budget || 80000));
+    const Bcap = B === Infinity ? 400000 : B;
+    const ds = desiredScores(a);
+    let gpuScore = Math.min(100, ds.gpuScore + ((override && override.gpuBoost) || 0));
+    const cpuScore = ds.cpuScore;
 
     const ramNeed = (a.workload === 'heavy' || a.creator === 'regular' || a.ai === 'serious') ? 64
       : (a.usage === 'office' && a.graphics !== 'ultra') ? 16 : 32;
@@ -309,10 +392,10 @@ const Quiz = (() => {
     else if (gpuScore >= 48) name = 'Игровой FullHD+';
     else name = 'Офис и лёгкие игры';
     lastName = name;
-    return { build, total, gpuScore, cpuScore, over, budget: B };
+    return { build, total, gpuScore, cpuScore, over, budget: B, name };
   }
 
-  function showResult(rec) {
+  function showResult(rec, variant) {
     const box = el();
     if (!box) return;
     const b = rec.build;
@@ -333,8 +416,15 @@ const Quiz = (() => {
       </div>`;
     }).join('');
 
+    const tabs = varList.length > 1 ? `
+      <div class="quiz-variants">
+        ${varList.map((v, i) => `<button class="quiz-var ${i === varIdx ? 'sel' : ''}" onclick="Quiz.selectVariant(${i})"><b>${v.label}</b><span>${fmtPrice(v.rec.total)}</span></button>`).join('')}
+      </div>
+      ${variant && variant.key === 'budget' ? `<div class="quiz-sub">Вариант «В ваш бюджет» честно укладывается в лимит — для этого снижено разрешение/графика. Вариант «Под ваш запрос» собирает ровно то, что вы выбрали в начале, без урезания.</div>` : ''}` : '';
+
     box.innerHTML = `
       <div class="quiz-wrap">
+        ${tabs}
         <div class="quiz-q" style="margin-top:0">Ваш ПК: ${rec.name || lastName}</div>
         <div class="quiz-sub">Подобрано по ${QUESTIONS.length} ответам · совместимость ${compat.score}% · средний FPS по нашим тестам: <b>${avgFps}</b></div>
         <div class="quiz-result-total">${fmtPrice(rec.total)}${rec.over ? ` <span class="badge warn">чуть выше бюджета ${fmtPrice(rec.budget)}</span>` : ''}</div>
@@ -358,5 +448,5 @@ const Quiz = (() => {
     if (typeof Toast !== 'undefined') Toast.show('Подобранный ПК теперь в сборке', true);
   }
 
-  return { start, back, answer, restart, editAnswers, applyResult, recommend, get answers() { return answers; } };
+  return { start, back, answer, restart, editAnswers, applyResult, recommend, selectVariant, get answers() { return answers; } };
 })();
