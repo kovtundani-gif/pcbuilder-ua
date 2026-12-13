@@ -123,6 +123,7 @@ const UI = {
     if (typeof Scene !== 'undefined') Scene.setActive(view === '3d');
     if (view === 'bench') Bench.render();
     if (view === 'compare') this.renderCompare();
+    if (view === 'quiz' && typeof Quiz !== 'undefined' && !document.querySelector('#quiz-body .quiz-wrap')) Quiz.start();
     const main = document.getElementById('main');
     if (main) main.scrollTop = 0;
   },
