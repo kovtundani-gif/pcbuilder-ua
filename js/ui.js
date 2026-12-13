@@ -156,10 +156,10 @@ const UI = {
     if (presets) {
       presets.innerHTML = PRESETS.map((pr, i) => `
         <button class="preset" onclick="UI.applyPreset(${i})">
-          <div class="p-num">СБОРКА 0${i + 1}</div>
-          <div class="p-name">${pr.name.replace(/^\d+\.\s*/, '')}</div>
-          <div class="p-sub">${pr.sub}</div>
-          <div class="p-price">${fmtPrice(calcTotalPrice(pr.build))}</div>
+          <span class="p-num">СБОРКА 0${i + 1}</span>
+          <span class="p-name">${pr.name.replace(/^\d+\.\s*/, '')}</span>
+          <span class="p-sub">${pr.sub}</span>
+          <span class="p-price">${fmtPrice(calcTotalPrice(pr.build))}</span>
         </button>`).join('');
     }
 
@@ -170,15 +170,15 @@ const UI = {
         const c = CATEGORIES.find(x => x.id === cat);
         const p = getPart(cat, state.build[cat]);
         const st = compat.byCat[cat];
-        return `<button class="slot ${st === 'err' ? 'warn' : ''}" onclick="UI.openCatalog('${cat}')" title="${ESC(p.name)}">
-          <div class="slot-visual">${typeof Visual !== 'undefined' ? Visual.partVisual(cat, p) : ICONS[cat]}</div>
-          <div class="slot-main">
-            <div class="slot-cat">${c.name}</div>
-            <div class="slot-name">${p.name}</div>
-            <div class="slot-spec">${partSpec(cat, p)}</div>
-          </div>
-          <div class="slot-price">${fmtPrice(p.price)}</div>
-          <div class="slot-chev">${ICONS.chevron}</div>
+        return `<button class="slot ${st === 'err' ? 'warn' : ''}" onclick="UI.openCatalog('${cat}')" title="${ESC(p.name)}" aria-label="${ESC(c.name)}: ${ESC(p.name)}. Открыть каталог">
+          <span class="slot-visual">${typeof Visual !== 'undefined' ? Visual.partVisual(cat, p) : ICONS[cat]}</span>
+          <span class="slot-main">
+            <span class="slot-cat">${c.name}</span>
+            <span class="slot-name">${p.name}</span>
+            <span class="slot-spec">${partSpec(cat, p)}</span>
+          </span>
+          <span class="slot-price">${fmtPrice(p.price)}</span>
+          <span class="slot-chev">${ICONS.chevron}</span>
         </button>`;
       }).join('');
     }
@@ -210,7 +210,7 @@ const UI = {
         <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">Собрать ПК до суммы</div>
         <div class="dim" style="font-size:11px;margin-bottom:8px">Минимум в каталоге: <b>${fmtPrice(minP)}</b></div>
         <div style="display:flex;gap:8px">
-          <input type="number" id="budget-sum" class="budget-input" min="0" step="500" placeholder="Напр. 60 000"
+          <input type="number" id="budget-sum" class="budget-input" aria-label="Сумма бюджета в гривнах" min="0" step="500" placeholder="Напр. 60 000"
                  onkeydown="if(event.key==='Enter')UI.buildByBudget()" style="flex:1;min-width:0">
           <button class="btn primary" onclick="UI.buildByBudget()" style="flex:none">Собрать</button>
         </div>

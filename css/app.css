@@ -13,7 +13,7 @@
   --border-strong: #14161a;
   --text: #14161a;
   --text-2: #5c5a54;
-  --text-3: #8e8b82;
+  --text-3: #6f6c63;
   --accent: #ff4d00;
   --accent-text: #c23a00;
   --accent-soft: rgba(255, 77, 0, 0.1);
@@ -49,7 +49,7 @@
   --border-strong: #3a3e46;
   --text: #eeeeea;
   --text-2: #9c9a93;
-  --text-3: #6e6c66;
+  --text-3: #8f8d87;
   --accent: #ff5a1f;
   --accent-text: #ff7a45;
   --accent-soft: rgba(255, 90, 31, 0.14);
@@ -946,6 +946,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 .card { border: 1px solid var(--border); border-radius: 6px; box-shadow: none; background: var(--surface); }
 .preset { border-radius: 6px; }
+.preset .p-num, .preset .p-name, .preset .p-sub, .preset .p-price { display: block; }
+.slot-main > span { display: block; }
 .preset:hover { border-color: var(--text); transform: none; box-shadow: none; }
 .preset .p-num { font-family: var(--mono); letter-spacing: 0.1em; color: var(--accent-text); }
 .preset .p-price { font-family: var(--mono); }

@@ -161,10 +161,10 @@ const Quiz = (() => {
         <div class="quiz-q">${q.q}</div>
         <div class="quiz-sub">Минимум для ПК в каталоге — <b>${fmtPrice(absMin)}</b>. Под ваши ответы (${resTxt}, ${fpsTxt}) разумно от <b>${fmtPrice(est)}</b>.</div>
         <div class="budget-row">
-          <input type="number" id="quiz-budget-input" class="budget-input" min="${absMin}" step="500" value="${cur}"
+          <input type="number" id="quiz-budget-input" class="budget-input" aria-label="Бюджет в гривнах" min="${absMin}" step="500" value="${cur}"
                  oninput="Quiz.budgetInputChanged(false)" onkeydown="if(event.key==='Enter')Quiz.budgetNext()">
         </div>
-        <input type="range" id="quiz-budget-range" class="budget-slider" min="${absMin}" max="400000" step="1000" value="${Math.min(Math.max(cur, absMin), 400000)}" oninput="Quiz.budgetRangeChanged(this.value)">
+        <input type="range" id="quiz-budget-range" class="budget-slider" aria-label="Ползунок бюджета" min="${absMin}" max="400000" step="1000" value="${Math.min(Math.max(cur, absMin), 400000)}" oninput="Quiz.budgetRangeChanged(this.value)">
         <div class="chips" style="margin-top:12px">
           <button class="chip" onclick="Quiz.setBudgetChip('eco')">Экономно</button>
           <button class="chip" onclick="Quiz.setBudgetChip('rec')">Под мой запрос</button>
