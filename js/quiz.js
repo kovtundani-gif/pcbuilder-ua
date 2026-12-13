@@ -27,13 +27,6 @@ const Quiz = (() => {
       { t: 'Среднее — лишь бы не лагало', d: 'Экономный вариант', v: 'low' },
       { t: 'Красиво: средне-высокие', d: 'Баланс картинки и FPS', v: 'high' },
       { t: 'Ультра + ray tracing', d: 'Самая красивая картинка', v: 'ultra' } ] },
-    { id: 'budget', q: 'Какой бюджет за весь ПК?', opts: [
-      { t: 'До 45 000 ₴', d: 'Экономный FullHD', v: 45000 },
-      { t: '45–80 тыс. ₴', d: 'Уверенный игровой', v: 80000 },
-      { t: '80–140 тыс. ₴', d: 'Сильный 2K / универсальный', v: 140000 },
-      { t: '140–220 тыс. ₴', d: 'Топ за свои деньги', v: 220000 },
-      { t: '220 тыс. ₴ и выше', d: 'Флагман без компромиссов', v: 350000 },
-      { t: 'Без лимита', d: 'Главное — результат', v: Infinity } ] },
     { id: 'creator', q: 'Нужны ли монтаж видео, стримы или 3D-рендер?', opts: [
       { t: 'Не нужны', d: '', v: 'none' },
       { t: 'Иногда', d: 'Ролики для себя, редкие стримы', v: 'sometimes' },
@@ -101,6 +94,7 @@ const Quiz = (() => {
     { id: 'platform', q: 'Важна ли платформа под будущий апгрейд?', opts: [
       { t: 'Да, хочу запас по платформе', d: 'Актуальный сокет и DDR5', v: 'yes' },
       { t: 'Не важно', d: 'Беру лучшее за деньги сейчас', v: 'no' } ] },
+    { id: 'budget', q: 'Какой бюджет за весь ПК?', custom: 'budget', opts: [] },
   ];
 
   let idx = 0;
@@ -117,6 +111,7 @@ const Quiz = (() => {
     if (!box) return;
     const q = QUESTIONS[idx];
     const pct = Math.round((idx / QUESTIONS.length) * 100);
+    if (q.custom === 'budget') { renderBudgetStep(box, q, pct); return; }
     const opts = optsFor(q, answers);
     let hint = '';
     if (q.id === 'budget') {
@@ -148,6 +143,87 @@ const Quiz = (() => {
       </div>`;
   }
 
+  function renderBudgetStep(box, q, pct) {
+    const min = minBuildPrice();
+    const absMin = min.price;
+    const est = estimateTotal(answers);
+    const cur = answers.budget && answers.budget !== Infinity ? answers.budget
+      : Math.max(absMin, Math.round(est * 0.55 / 1000) * 1000);
+    const resTxt = answers.res === '4k' ? '4K' : answers.res === '1440p' ? '2K' : 'FullHD';
+    const fpsTxt = answers.fps === 'max' ? 'максимум FPS' : answers.fps === '120' ? '120+ FPS' : '60 FPS';
+    box.innerHTML = `
+      <div class="quiz-wrap">
+        <div class="quiz-top">
+          <span>Вопрос ${idx + 1} из ${QUESTIONS.length}</span>
+          <span class="dim">${pct}%</span>
+        </div>
+        <div class="quiz-progress"><div class="quiz-bar" style="width:${pct}%"></div></div>
+        <div class="quiz-q">${q.q}</div>
+        <div class="quiz-sub">Минимум для ПК в каталоге — <b>${fmtPrice(absMin)}</b>. Под ваши ответы (${resTxt}, ${fpsTxt}) разумно от <b>${fmtPrice(est)}</b>.</div>
+        <div class="budget-row">
+          <input type="number" id="quiz-budget-input" class="budget-input" min="${absMin}" step="500" value="${cur}"
+                 oninput="Quiz.budgetInputChanged(false)" onkeydown="if(event.key==='Enter')Quiz.budgetNext()">
+        </div>
+        <input type="range" id="quiz-budget-range" class="budget-slider" min="${absMin}" max="400000" step="1000" value="${Math.min(Math.max(cur, absMin), 400000)}" oninput="Quiz.budgetRangeChanged(this.value)">
+        <div class="chips" style="margin-top:12px">
+          <button class="chip" onclick="Quiz.setBudgetChip('eco')">Экономно</button>
+          <button class="chip" onclick="Quiz.setBudgetChip('rec')">Под мой запрос</button>
+          <button class="chip" onclick="Quiz.setBudgetChip('plus')">С запасом</button>
+          <button class="chip" onclick="Quiz.setBudgetChip('inf')">Без лимита</button>
+        </div>
+        <div id="quiz-budget-warn" class="quiz-sub" style="margin-top:12px"></div>
+        <div class="quiz-foot">
+          <button class="btn" onclick="Quiz.back()">← Назад</button>
+          <button class="btn primary" onclick="Quiz.budgetNext()">Собрать варианты →</button>
+        </div>
+      </div>`;
+    budgetInputChanged(false);
+  }
+
+  function budgetInputChanged(fromRange) {
+    const inp = document.getElementById('quiz-budget-input');
+    const rng = document.getElementById('quiz-budget-range');
+    const warn = document.getElementById('quiz-budget-warn');
+    if (!inp) return;
+    const min = minBuildPrice().price;
+    const est = estimateTotal(answers);
+    if (rng && !fromRange) { const v = parseFloat(inp.value); if (!isNaN(v)) rng.value = Math.max(min, Math.min(400000, v)); }
+    if (!warn) return;
+    const v = parseFloat(inp.value);
+    if (isNaN(v) || v <= 0) { warn.textContent = 'Введите сумму, например 60000'; warn.style.color = 'var(--warn)'; }
+    else if (v < min) { warn.textContent = `⚠️ Ниже минимума (${fmtPrice(min)}) ПК не собирается — при продолжении поднимем до минимума.`; warn.style.color = 'var(--bad)'; }
+    else if (v < est) { warn.textContent = 'За эту сумму соберём честный вариант «в бюджет» (с урезанием разрешения/графики) и вариант точно под ваш запрос — выберете на следующем экране.'; warn.style.color = 'var(--warn)'; }
+    else { warn.textContent = '✓ Ваш запрос влезает в бюджет как есть.'; warn.style.color = 'var(--good)'; }
+  }
+
+  function budgetRangeChanged(val) {
+    const inp = document.getElementById('quiz-budget-input');
+    if (inp) inp.value = val;
+    budgetInputChanged(true);
+  }
+
+  function setBudgetChip(kind) {
+    const min = minBuildPrice().price;
+    const est = estimateTotal(answers);
+    if (kind === 'inf') { answers.budget = Infinity; idx++; showVariants(); return; }
+    const v = kind === 'eco' ? Math.max(min, Math.round(est * 0.55 / 1000) * 1000)
+      : kind === 'plus' ? Math.round(est * 1.5 / 1000) * 1000
+      : Math.round(est * 1.05 / 1000) * 1000;
+    const inp = document.getElementById('quiz-budget-input');
+    if (inp) inp.value = v;
+    budgetInputChanged(false);
+  }
+
+  function budgetNext() {
+    const min = minBuildPrice().price;
+    const inp = document.getElementById('quiz-budget-input');
+    let v = inp ? parseFloat(inp.value) : NaN;
+    if (isNaN(v) || v <= 0) v = min;
+    answers.budget = Math.max(v, min);
+    idx++;
+    showVariants();
+  }
+
   function start() {
     idx = 0;
     answers = {};
@@ -161,6 +237,7 @@ const Quiz = (() => {
 
   function answer(i) {
     const q = QUESTIONS[idx];
+    if (q.custom === 'budget') return;
     const opts = optsFor(q, answers);
     if (!opts[i]) return;
     answers[q.id] = opts[i].v;
@@ -278,12 +355,81 @@ const Quiz = (() => {
     return q.id === 'budget' ? dynamicBudgetOpts(ans || {}) : q.opts;
   }
 
+  let _minCache = null;
+  function minBuildPrice() {
+    if (_minCache) return _minCache;
+    const byPrice = (a, b) => a.price - b.price;
+    let best = null;
+    const cpus = [...DB.cpu].sort(byPrice).slice(0, 90);
+    for (const cpu of cpus) {
+      const mb = [...DB.mb].sort(byPrice).find(m => m.socket === cpu.socket && m.ramType === cpu.ramType);
+      if (!mb) continue;
+      const ram = [...DB.ram].sort(byPrice).find(r => r.ramType === mb.ramType);
+      if (!ram) continue;
+      const cooler = [...DB.cooler].sort(byPrice).find(c => c.tdpCap >= cpu.tdp)
+        || [...DB.cooler].sort((a, b) => b.tdpCap - a.tdpCap)[0];
+      const ssd = [...DB.ssd].sort(byPrice)[0];
+      let gpu = null, kase = null;
+      for (const g of [...DB.gpu].sort(byPrice).slice(0, 14)) {
+        const k = [...DB.case].sort(byPrice).find(c => c.maxGpu >= g.len);
+        if (k) { gpu = g; kase = k; break; }
+      }
+      if (!gpu) continue;
+      const build = { cpu: cpu.id, mb: mb.id, ram: ram.id, gpu: gpu.id, ssd: ssd.id, cooler: cooler.id, psu: '', case: kase.id };
+      const need = Math.ceil(calcTotalWatt(build) * 1.3 / 50) * 50;
+      const psu = [...DB.psu].sort(byPrice).find(p => p.watts >= need) || [...DB.psu].sort(byPrice)[0];
+      build.psu = psu.id;
+      const total = calcTotalPrice(build);
+      if (!best || total < best.price) best = { price: total, build };
+    }
+    _minCache = best;
+    return best;
+  }
+
+  function buildForBudget(sum) {
+    const min = minBuildPrice();
+    const target = Math.max(sum || 0, min.price);
+    const low = target < 30000;
+    const a = {
+      usage: low ? 'office' : 'games', genre: low ? 'none' : 'aaa',
+      res: target >= 160000 ? '4k' : target >= 70000 ? '1440p' : '1080p',
+      fps: target >= 70000 ? '120' : '60',
+      graphics: target >= 100000 ? 'ultra' : low ? 'low' : 'high',
+      creator: 'none', ai: 'none', workload: 'office', monitors: 1,
+      storage: target >= 120000 ? 2000 : target >= 50000 ? 1000 : 500,
+      archive: 'ssd', wifi: 'no', quiet: 'any', casesize: 'normal', look: 'normal',
+      rgb: 'any', color: 'any', longevity: 'mid',
+      used: target < 100000 ? 'usedok' : 'new',
+      cpubrand: 'any', gpubrand: 'any', oc: 'no', priority: 'power', platform: 'no',
+      budget: target,
+    };
+    let want = target < 30000 ? 42 : target < 70000 ? 62 : 92;
+    let rec = recommend(a, { budget: target, gpuScore: want });
+    for (let i = 0; i < 8 && rec.total > target; i++) {
+      want -= 8;
+      rec = recommend(a, { budget: target, gpuScore: want });
+    }
+    // добор мощности: пока влезаем в сумму с запасом — поднимаем уровень GPU
+    let guard = 0;
+    while (rec.total < target * 0.88 && want < 100 && guard++ < 4) {
+      const tryWant = Math.min(100, want + 9);
+      const tryRec = recommend(a, { budget: target, gpuScore: tryWant });
+      if (tryRec.total <= target) { want = tryWant; rec = tryRec; } else break;
+    }
+    if (rec.total > target) {
+      // гарантия: самая дешёвая совместимая сборка каталога точно влезает в target >= min
+      rec = { build: min.build, total: min.price, name: 'Минимальная сборка', gpuScore: 10, cpuScore: 20, over: false, budget: target };
+    }
+    return { rec, minPrice: min.price, minBuild: min.build, clamped: (sum || 0) < min.price, target };
+  }
+
   function recommend(a, override) {
     const B = override && override.budget !== undefined ? override.budget
       : (a.budget === Infinity ? Infinity : (a.budget || 80000));
     const Bcap = B === Infinity ? 400000 : B;
     const ds = desiredScores(a);
     let gpuScore = Math.min(100, ds.gpuScore + ((override && override.gpuBoost) || 0));
+    if (override && override.gpuScore !== undefined) gpuScore = Math.max(10, Math.min(100, override.gpuScore));
     const cpuScore = ds.cpuScore;
 
     const ramNeed = (a.workload === 'heavy' || a.creator === 'regular' || a.ai === 'serious') ? 64
@@ -448,5 +594,5 @@ const Quiz = (() => {
     if (typeof Toast !== 'undefined') Toast.show('Подобранный ПК теперь в сборке', true);
   }
 
-  return { start, back, answer, restart, editAnswers, applyResult, recommend, selectVariant, get answers() { return answers; } };
+  return { start, back, answer, restart, editAnswers, applyResult, recommend, selectVariant, minBuildPrice, buildForBudget, budgetNext, budgetInputChanged, budgetRangeChanged, setBudgetChip, get answers() { return answers; } };
 })();

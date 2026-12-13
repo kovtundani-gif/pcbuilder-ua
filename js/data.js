@@ -99,8 +99,8 @@ const DB = {
   ram: [
     { id: 'ram_ecc_16', name: '16GB (2x8GB) DDR4 ECC REG 2133/2400 МГц (для X99)', series: 'DDR4 ECC (Xeon)', ramType: 'DDR4-ECC', sticks: 2, score: 58, price: 1390, used: true },
     { id: 'ram_ecc_32', name: '32GB (4x8GB) DDR4 ECC REG 4-канал (для X99)', series: 'DDR4 ECC (Xeon)', ramType: 'DDR4-ECC', sticks: 4, score: 72, price: 2890, used: true },
-    { id: 'ram_d4_16', name: 'Kingston Fury Beast 16GB (2x8GB) DDR4-3200', series: 'DDR4', ramType: 'DDR4', sticks: 2, score: 68, price: 3100 },
-    { id: 'ram_d4_32', name: 'G.Skill Ripjaws V 32GB (2x16GB) DDR4-3600', series: 'DDR4', ramType: 'DDR4', sticks: 2, score: 76, price: 5600 },
+    { id: 'ram_d4_16', name: 'Kingston Fury Beast 16GB (2x8GB) DDR4-3200', series: 'DDR4', ramType: 'DDR4', sticks: 2, score: 68, price: 4490 },
+    { id: 'ram_d4_32', name: 'G.Skill Ripjaws V 32GB (2x16GB) DDR4-3600', series: 'DDR4', ramType: 'DDR4', sticks: 2, score: 76, price: 9490 },
     { id: 'ram_d5_32', name: 'Kingston Fury Beast RGB 32GB (2x16GB) DDR5-6000 CL30', series: 'DDR5', ramType: 'DDR5', sticks: 2, score: 90, price: 21900 },
     { id: 'ram_d5_64', name: 'G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6400', series: 'DDR5', ramType: 'DDR5', sticks: 2, score: 96, price: 42900 }
   ],

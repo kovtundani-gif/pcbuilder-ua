@@ -4914,7 +4914,7 @@ const EXTRA_DB = {
    "vram": "4GB GDDR5",
    "clock": 1392,
    "score": 29,
-   "price": 5270,
+   "price": 4310,
    "color": "#76b900",
    "rgb": false,
    "used": true
@@ -4933,7 +4933,7 @@ const EXTRA_DB = {
    "vram": "4GB GDDR5",
    "clock": 1392,
    "score": 30,
-   "price": 5220,
+   "price": 4270,
    "color": "#76b900",
    "rgb": false,
    "used": true
@@ -4952,7 +4952,7 @@ const EXTRA_DB = {
    "vram": "4GB GDDR5",
    "clock": 1392,
    "score": 31,
-   "price": 5270,
+   "price": 4310,
    "color": "#76b900",
    "rgb": false,
    "used": true
@@ -7646,7 +7646,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 62,
-   "price": 2800
+   "price": 4640
   },
   {
    "id": "ram_g_skill_ripjaws_v_16gb_ddr4_3200",
@@ -7659,7 +7659,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 62,
-   "price": 2800
+   "price": 4640
   },
   {
    "id": "ram_teamgroup_t_force_vulcan_z_16gb_ddr4_3200",
@@ -7672,7 +7672,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 62,
-   "price": 2800
+   "price": 4640
   },
   {
    "id": "ram_corsair_vengeance_lpx_16gb_ddr4_3600",
@@ -7685,7 +7685,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 65,
-   "price": 3100
+   "price": 4940
   },
   {
    "id": "ram_patriot_viper_steel_16gb_ddr4_3600",
@@ -7698,7 +7698,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 65,
-   "price": 3100
+   "price": 4940
   },
   {
    "id": "ram_adata_xpg_gammix_d30_16gb_ddr4_3600",
@@ -7711,7 +7711,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 65,
-   "price": 3100
+   "price": 4940
   },
   {
    "id": "ram_kingston_fury_beast_32gb_ddr4_3200",
@@ -7724,7 +7724,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 66,
-   "price": 5600
+   "price": 9280
   },
   {
    "id": "ram_g_skill_ripjaws_v_32gb_ddr4_3200",
@@ -7737,7 +7737,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 66,
-   "price": 5600
+   "price": 9280
   },
   {
    "id": "ram_teamgroup_t_force_vulcan_z_32gb_ddr4_3200",
@@ -7750,7 +7750,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 66,
-   "price": 5600
+   "price": 9280
   },
   {
    "id": "ram_corsair_vengeance_lpx_32gb_ddr4_3600",
@@ -7763,7 +7763,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 69,
-   "price": 5900
+   "price": 9580
   },
   {
    "id": "ram_patriot_viper_steel_32gb_ddr4_3600",
@@ -7776,7 +7776,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 69,
-   "price": 5900
+   "price": 9580
   },
   {
    "id": "ram_adata_xpg_gammix_d30_32gb_ddr4_3600",
@@ -7789,7 +7789,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 69,
-   "price": 5900
+   "price": 9580
   },
   {
    "id": "ram_kingston_fury_beast_32gb_ddr4_3200_2",
@@ -7802,7 +7802,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 66,
-   "price": 5600
+   "price": 9280
   },
   {
    "id": "ram_g_skill_ripjaws_v_32gb_ddr4_3200_2",
@@ -7815,7 +7815,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 66,
-   "price": 5600
+   "price": 9280
   },
   {
    "id": "ram_teamgroup_t_force_vulcan_z_32gb_ddr4_3200_2",
@@ -7828,7 +7828,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 66,
-   "price": 5600
+   "price": 9280
   },
   {
    "id": "ram_corsair_vengeance_lpx_64gb_ddr4_3200",
@@ -7841,7 +7841,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 74,
-   "price": 11200
+   "price": 18560
   },
   {
    "id": "ram_patriot_viper_steel_64gb_ddr4_3200",
@@ -7854,7 +7854,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 74,
-   "price": 11200
+   "price": 18560
   },
   {
    "id": "ram_adata_xpg_gammix_d30_64gb_ddr4_3200",
@@ -7867,7 +7867,7 @@ const EXTRA_DB = {
    "cl": 16,
    "rgb": false,
    "score": 74,
-   "price": 11200
+   "price": 18560
   },
   {
    "id": "ram_kingston_fury_beast_64gb_ddr4_3600",
@@ -7880,7 +7880,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 77,
-   "price": 11500
+   "price": 18860
   },
   {
    "id": "ram_g_skill_ripjaws_v_64gb_ddr4_3600",
@@ -7893,7 +7893,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 77,
-   "price": 11500
+   "price": 18860
   },
   {
    "id": "ram_teamgroup_t_force_vulcan_z_64gb_ddr4_3600",
@@ -7906,7 +7906,7 @@ const EXTRA_DB = {
    "cl": 18,
    "rgb": false,
    "score": 77,
-   "price": 11500
+   "price": 18860
   },
   {
    "id": "ram_corsair_vengeance_lpx_16gb_ddr4_4000",
@@ -7919,7 +7919,7 @@ const EXTRA_DB = {
    "cl": 19,
    "rgb": false,
    "score": 68,
-   "price": 3400
+   "price": 5240
   },
   {
    "id": "ram_patriot_viper_steel_16gb_ddr4_4000",
@@ -7932,7 +7932,7 @@ const EXTRA_DB = {
    "cl": 19,
    "rgb": false,
    "score": 68,
-   "price": 3400
+   "price": 5240
   },
   {
    "id": "ram_adata_xpg_gammix_d30_16gb_ddr4_4000",
@@ -7945,7 +7945,7 @@ const EXTRA_DB = {
    "cl": 19,
    "rgb": false,
    "score": 68,
-   "price": 3400
+   "price": 5240
   },
   {
    "id": "ram_ecc_ddr4_ecc_reg_16gb_2x8gb_2400",
@@ -8102,8 +8102,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr2_ddrddr2_2gb_2x1gb_800_cl6",
-   "name": "DDRDDR2 2GB (2x1GB) 800 МГц CL6 (б/у)",
+   "id": "ram_ddr2_ddr2_2gb_2x1gb_800_cl6",
+   "name": "DDR2 2GB (2x1GB) 800 МГц CL6 (б/у)",
    "series": "DDR2",
    "ramType": "DDR2",
    "sticks": 2,
@@ -8116,8 +8116,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr2_ddrddr2_4gb_2x2gb_800_cl6",
-   "name": "DDRDDR2 4GB (2x2GB) 800 МГц CL6 (б/у)",
+   "id": "ram_ddr2_ddr2_4gb_2x2gb_800_cl6",
+   "name": "DDR2 4GB (2x2GB) 800 МГц CL6 (б/у)",
    "series": "DDR2",
    "ramType": "DDR2",
    "sticks": 2,
@@ -8130,8 +8130,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr2_ddrddr2_4gb_2x2gb_1066_cl7",
-   "name": "DDRDDR2 4GB (2x2GB) 1066 МГц CL7 (б/у)",
+   "id": "ram_ddr2_ddr2_4gb_2x2gb_1066_cl7",
+   "name": "DDR2 4GB (2x2GB) 1066 МГц CL7 (б/у)",
    "series": "DDR2",
    "ramType": "DDR2",
    "sticks": 2,
@@ -8144,8 +8144,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr2_ddrddr2_8gb_2x4gb_800_cl6",
-   "name": "DDRDDR2 8GB (2x4GB) 800 МГц CL6 (б/у)",
+   "id": "ram_ddr2_ddr2_8gb_2x4gb_800_cl6",
+   "name": "DDR2 8GB (2x4GB) 800 МГц CL6 (б/у)",
    "series": "DDR2",
    "ramType": "DDR2",
    "sticks": 2,
@@ -8158,8 +8158,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr2_ddrddr2_8gb_4x2gb_1066_cl7",
-   "name": "DDRDDR2 8GB (4x2GB) 1066 МГц CL7 (б/у)",
+   "id": "ram_ddr2_ddr2_8gb_4x2gb_1066_cl7",
+   "name": "DDR2 8GB (4x2GB) 1066 МГц CL7 (б/у)",
    "series": "DDR2",
    "ramType": "DDR2",
    "sticks": 4,
@@ -8172,8 +8172,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr3_ddrddr3_4gb_2x2gb_1333_cl9",
-   "name": "DDRDDR3 4GB (2x2GB) 1333 МГц CL9 (б/у)",
+   "id": "ram_ddr3_ddr3_4gb_2x2gb_1333_cl9",
+   "name": "DDR3 4GB (2x2GB) 1333 МГц CL9 (б/у)",
    "series": "DDR3",
    "ramType": "DDR3",
    "sticks": 2,
@@ -8186,8 +8186,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr3_ddrddr3_8gb_2x4gb_1333_cl9",
-   "name": "DDRDDR3 8GB (2x4GB) 1333 МГц CL9 (б/у)",
+   "id": "ram_ddr3_ddr3_8gb_2x4gb_1333_cl9",
+   "name": "DDR3 8GB (2x4GB) 1333 МГц CL9 (б/у)",
    "series": "DDR3",
    "ramType": "DDR3",
    "sticks": 2,
@@ -8200,8 +8200,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr3_ddrddr3_8gb_2x4gb_1600_cl11",
-   "name": "DDRDDR3 8GB (2x4GB) 1600 МГц CL11 (б/у)",
+   "id": "ram_ddr3_ddr3_8gb_2x4gb_1600_cl11",
+   "name": "DDR3 8GB (2x4GB) 1600 МГц CL11 (б/у)",
    "series": "DDR3",
    "ramType": "DDR3",
    "sticks": 2,
@@ -8214,8 +8214,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr3_ddrddr3_16gb_2x8gb_1600_cl11",
-   "name": "DDRDDR3 16GB (2x8GB) 1600 МГц CL11 (б/у)",
+   "id": "ram_ddr3_ddr3_16gb_2x8gb_1600_cl11",
+   "name": "DDR3 16GB (2x8GB) 1600 МГц CL11 (б/у)",
    "series": "DDR3",
    "ramType": "DDR3",
    "sticks": 2,
@@ -8228,8 +8228,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr3_ddrddr3_16gb_2x8gb_1866_cl11",
-   "name": "DDRDDR3 16GB (2x8GB) 1866 МГц CL11 (б/у)",
+   "id": "ram_ddr3_ddr3_16gb_2x8gb_1866_cl11",
+   "name": "DDR3 16GB (2x8GB) 1866 МГц CL11 (б/у)",
    "series": "DDR3",
    "ramType": "DDR3",
    "sticks": 2,
@@ -8242,8 +8242,8 @@ const EXTRA_DB = {
    "used": true
   },
   {
-   "id": "ram_ddr3_ddrddr3_32gb_2x16gb_1600_cl11",
-   "name": "DDRDDR3 32GB (2x16GB) 1600 МГц CL11 (б/у)",
+   "id": "ram_ddr3_ddr3_32gb_2x16gb_1600_cl11",
+   "name": "DDR3 32GB (2x16GB) 1600 МГц CL11 (б/у)",
    "series": "DDR3",
    "ramType": "DDR3",
    "sticks": 2,
@@ -8992,7 +8992,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 550,
    "capacity": 250,
-   "price": 890
+   "price": 2310
   },
   {
    "id": "ssd_kingston_a400_500gb_sata_2_5",
@@ -9003,7 +9003,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 550,
    "capacity": 500,
-   "price": 1610
+   "price": 4170
   },
   {
    "id": "ssd_kingston_a400_1tb_sata_2_5",
@@ -9014,7 +9014,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 550,
    "capacity": 1000,
-   "price": 4790
+   "price": 12380
   },
   {
    "id": "ssd_crucial_bx500_250gb_sata_2_5",
@@ -9025,7 +9025,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 540,
    "capacity": 250,
-   "price": 920
+   "price": 2380
   },
   {
    "id": "ssd_crucial_bx500_500gb_sata_2_5",
@@ -9036,7 +9036,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 540,
    "capacity": 500,
-   "price": 1670
+   "price": 4300
   },
   {
    "id": "ssd_crucial_bx500_1tb_sata_2_5",
@@ -9047,7 +9047,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 540,
    "capacity": 1000,
-   "price": 4950
+   "price": 12780
   },
   {
    "id": "ssd_samsung_870_evo_250gb_sata_2_5",
@@ -9058,7 +9058,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 560,
    "capacity": 250,
-   "price": 1070
+   "price": 2760
   },
   {
    "id": "ssd_samsung_870_evo_500gb_sata_2_5",
@@ -9069,7 +9069,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 560,
    "capacity": 500,
-   "price": 1940
+   "price": 4980
   },
   {
    "id": "ssd_samsung_870_evo_1tb_sata_2_5",
@@ -9080,7 +9080,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 560,
    "capacity": 1000,
-   "price": 5750
+   "price": 14780
   },
   {
    "id": "ssd_transcend_pcie_ssd_230s_250gb_m_2_nvme_pcie_3_0_3300",
@@ -9289,7 +9289,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 560,
    "capacity": 250,
-   "price": 920
+   "price": 2380
   },
   {
    "id": "ssd_transcend_ssd230s_500gb_sata_2_5",
@@ -9300,7 +9300,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 560,
    "capacity": 500,
-   "price": 1670
+   "price": 4300
   },
   {
    "id": "ssd_transcend_ssd230s_1tb_sata_2_5",
@@ -9311,7 +9311,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 560,
    "capacity": 1000,
-   "price": 4950
+   "price": 12780
   },
   {
    "id": "ssd_kingston_v300_120gb_sata",
@@ -9344,7 +9344,7 @@ const EXTRA_DB = {
    "iface": "SATA III",
    "speed": 560,
    "capacity": 500,
-   "price": 2190
+   "price": 3490
   },
   {
    "id": "ssd_wd_black_sn850x_8tb_nvme_pcie_4_0_7300",
@@ -10336,7 +10336,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Chieftec",
    "score": 45,
-   "price": 2400
+   "price": 2040
   },
   {
    "id": "psu_chieftec_core_bbs_600s_650w_80_bronze",
@@ -10347,7 +10347,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Chieftec",
    "score": 46,
-   "price": 2840
+   "price": 2410
   },
   {
    "id": "psu_chieftec_core_bbs_600s_750w_80_bronze",
@@ -10358,7 +10358,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Chieftec",
    "score": 46,
-   "price": 3280
+   "price": 2780
   },
   {
    "id": "psu_chieftec_core_bbs_600s_850w_80_bronze",
@@ -10369,7 +10369,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Chieftec",
    "score": 47,
-   "price": 3710
+   "price": 3150
   },
   {
    "id": "psu_chieftec_gps_700a8_650w_80_bronze",
@@ -10380,7 +10380,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Chieftec",
    "score": 46,
-   "price": 2930
+   "price": 2480
   },
   {
    "id": "psu_chieftec_gps_700a8_750w_80_bronze",
@@ -10391,7 +10391,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Chieftec",
    "score": 46,
-   "price": 3380
+   "price": 2870
   },
   {
    "id": "psu_chieftec_gps_700a8_850w_80_bronze",
@@ -10402,7 +10402,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Chieftec",
    "score": 47,
-   "price": 3830
+   "price": 3250
   },
   {
    "id": "psu_chieftec_gps_700a8_1000w_80_bronze",
@@ -10413,7 +10413,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Chieftec",
    "score": 48,
-   "price": 4510
+   "price": 3820
   },
   {
    "id": "psu_chieftec_atmos_cpx_750fc_750w_80_gold_full_modular",
@@ -10556,7 +10556,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Seasonic",
    "score": 46,
-   "price": 3100
+   "price": 2630
   },
   {
    "id": "psu_seasonic_core_gc_850w_80_bronze",
@@ -10567,7 +10567,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Seasonic",
    "score": 47,
-   "price": 3520
+   "price": 2980
   },
   {
    "id": "psu_seasonic_core_gc_1000w_80_bronze",
@@ -10578,7 +10578,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Seasonic",
    "score": 48,
-   "price": 4140
+   "price": 3510
   },
   {
    "id": "psu_seasonic_core_gc_600w_80_bronze",
@@ -10589,7 +10589,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Seasonic",
    "score": 45,
-   "price": 2480
+   "price": 2110
   },
   {
    "id": "psu_corsair_rm650e_550w_80_gold_full_modular",
@@ -10688,7 +10688,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Corsair",
    "score": 46,
-   "price": 3040
+   "price": 2570
   },
   {
    "id": "psu_corsair_cv550_850w_80_bronze",
@@ -10699,7 +10699,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Corsair",
    "score": 47,
-   "price": 3440
+   "price": 2920
   },
   {
    "id": "psu_corsair_cv550_1000w_80_bronze",
@@ -10710,7 +10710,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Corsair",
    "score": 48,
-   "price": 4050
+   "price": 3430
   },
   {
    "id": "psu_corsair_cv550_600w_80_bronze",
@@ -10721,7 +10721,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Corsair",
    "score": 45,
-   "price": 2430
+   "price": 2060
   },
   {
    "id": "psu_corsair_rme_series_550w_80_gold_full_modular",
@@ -10776,7 +10776,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "be quiet!",
    "score": 46,
-   "price": 2840
+   "price": 2410
   },
   {
    "id": "psu_be_quiet_system_power_10_750w_80_bronze",
@@ -10787,7 +10787,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "be quiet!",
    "score": 46,
-   "price": 3280
+   "price": 2780
   },
   {
    "id": "psu_be_quiet_system_power_10_850w_80_bronze",
@@ -10798,7 +10798,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "be quiet!",
    "score": 47,
-   "price": 3710
+   "price": 3150
   },
   {
    "id": "psu_be_quiet_system_power_10_1000w_80_bronze",
@@ -10809,7 +10809,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "be quiet!",
    "score": 48,
-   "price": 4370
+   "price": 3700
   },
   {
    "id": "psu_be_quiet_pure_power_12m_750w_80_gold_full_modular",
@@ -10908,7 +10908,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "Thermaltake",
    "score": 46,
-   "price": 2690
+   "price": 2280
   },
   {
    "id": "psu_thermaltake_smart_bm3_750w_80_bronze",
@@ -10919,7 +10919,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "Thermaltake",
    "score": 46,
-   "price": 3100
+   "price": 2630
   },
   {
    "id": "psu_thermaltake_smart_bm3_850w_80_bronze",
@@ -10930,7 +10930,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "Thermaltake",
    "score": 47,
-   "price": 3520
+   "price": 2980
   },
   {
    "id": "psu_thermaltake_smart_bm3_1000w_80_bronze",
@@ -10941,7 +10941,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "Thermaltake",
    "score": 48,
-   "price": 4140
+   "price": 3510
   },
   {
    "id": "psu_thermaltake_toughpower_gf3_750w_80_gold_full_modular",
@@ -10996,7 +10996,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Cooler Master",
    "score": 45,
-   "price": 2330
+   "price": 1970
   },
   {
    "id": "psu_cooler_master_mwe_bronze_v2_650w_80_bronze",
@@ -11007,7 +11007,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Cooler Master",
    "score": 46,
-   "price": 2750
+   "price": 2330
   },
   {
    "id": "psu_cooler_master_mwe_bronze_v2_750w_80_bronze",
@@ -11018,7 +11018,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Cooler Master",
    "score": 46,
-   "price": 3170
+   "price": 2690
   },
   {
    "id": "psu_cooler_master_mwe_bronze_v2_850w_80_bronze",
@@ -11029,7 +11029,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Cooler Master",
    "score": 47,
-   "price": 3600
+   "price": 3050
   },
   {
    "id": "psu_cooler_master_mwe_gold_850_v2_650w_80_gold_full_modular",
@@ -11084,7 +11084,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "DeepCool",
    "score": 46,
-   "price": 3040
+   "price": 2570
   },
   {
    "id": "psu_deepcool_pk600d_850w_80_bronze",
@@ -11095,7 +11095,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "DeepCool",
    "score": 47,
-   "price": 3440
+   "price": 2920
   },
   {
    "id": "psu_deepcool_pk600d_1000w_80_bronze",
@@ -11106,7 +11106,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "DeepCool",
    "score": 48,
-   "price": 4050
+   "price": 3430
   },
   {
    "id": "psu_deepcool_pk600d_600w_80_bronze",
@@ -11117,7 +11117,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "DeepCool",
    "score": 45,
-   "price": 2430
+   "price": 2060
   },
   {
    "id": "psu_deepcool_px1000g_550w_80_gold_full_modular",
@@ -11392,7 +11392,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "MSI",
    "score": 45,
-   "price": 2280
+   "price": 1930
   },
   {
    "id": "psu_msi_mag_a650bn_650w_80_bronze",
@@ -11403,7 +11403,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "MSI",
    "score": 46,
-   "price": 2690
+   "price": 2280
   },
   {
    "id": "psu_msi_mag_a650bn_750w_80_bronze",
@@ -11414,7 +11414,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "MSI",
    "score": 46,
-   "price": 3100
+   "price": 2630
   },
   {
    "id": "psu_msi_mag_a650bn_850w_80_bronze",
@@ -11425,7 +11425,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "MSI",
    "score": 47,
-   "price": 3520
+   "price": 2980
   },
   {
    "id": "psu_xpg_core_reactor_ii_750_650w_80_gold_full_modular",
@@ -11524,7 +11524,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "FSP",
    "score": 45,
-   "price": 2330
+   "price": 1970
   },
   {
    "id": "psu_fsp_hydro_k_pro_750_650w_80_bronze",
@@ -11535,7 +11535,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "FSP",
    "score": 46,
-   "price": 2750
+   "price": 2330
   },
   {
    "id": "psu_fsp_hydro_k_pro_750_750w_80_bronze",
@@ -11546,7 +11546,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "FSP",
    "score": 46,
-   "price": 3170
+   "price": 2690
   },
   {
    "id": "psu_fsp_hydro_k_pro_750_850w_80_bronze",
@@ -11557,7 +11557,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "FSP",
    "score": 47,
-   "price": 3600
+   "price": 3050
   },
   {
    "id": "psu_aerocool_kcas_plus_700_650w_80_bronze",
@@ -11568,7 +11568,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "AeroCool",
    "score": 46,
-   "price": 2540
+   "price": 2150
   },
   {
    "id": "psu_aerocool_kcas_plus_700_750w_80_bronze",
@@ -11579,7 +11579,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "AeroCool",
    "score": 46,
-   "price": 2930
+   "price": 2490
   },
   {
    "id": "psu_aerocool_kcas_plus_700_850w_80_bronze",
@@ -11590,7 +11590,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "AeroCool",
    "score": 47,
-   "price": 3320
+   "price": 2820
   },
   {
    "id": "psu_aerocool_kcas_plus_700_1000w_80_bronze",
@@ -11601,7 +11601,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "AeroCool",
    "score": 48,
-   "price": 3910
+   "price": 3320
   },
   {
    "id": "psu_super_flower_leadex_iii_850_750w_80_gold_full_modular",
@@ -11700,7 +11700,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Delta",
    "score": 46,
-   "price": 2690
+   "price": 2280
   },
   {
    "id": "psu_delta_gps_650fb_750w_80_bronze",
@@ -11711,7 +11711,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Delta",
    "score": 46,
-   "price": 3100
+   "price": 2630
   },
   {
    "id": "psu_delta_gps_650fb_850w_80_bronze",
@@ -11722,7 +11722,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Delta",
    "score": 47,
-   "price": 3520
+   "price": 2980
   },
   {
    "id": "psu_delta_gps_650fb_1000w_80_bronze",
@@ -11733,7 +11733,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Delta",
    "score": 48,
-   "price": 4140
+   "price": 3510
   },
   {
    "id": "psu_1st_player_dk_premium_700_750w_80_bronze",
@@ -11744,7 +11744,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "1st Player",
    "score": 46,
-   "price": 3040
+   "price": 2570
   },
   {
    "id": "psu_1st_player_dk_premium_700_850w_80_bronze",
@@ -11755,7 +11755,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "1st Player",
    "score": 47,
-   "price": 3440
+   "price": 2920
   },
   {
    "id": "psu_1st_player_dk_premium_700_1000w_80_bronze",
@@ -11766,7 +11766,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "1st Player",
    "score": 48,
-   "price": 4050
+   "price": 3430
   },
   {
    "id": "psu_1st_player_dk_premium_700_600w_80_bronze",
@@ -11777,7 +11777,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "1st Player",
    "score": 45,
-   "price": 2430
+   "price": 2060
   },
   {
    "id": "psu_gamdias_kratos_e1_600_550w_80_bronze",
@@ -11788,7 +11788,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Gamdias",
    "score": 45,
-   "price": 2180
+   "price": 1840
   },
   {
    "id": "psu_gamdias_kratos_e1_600_650w_80_bronze",
@@ -11799,7 +11799,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Gamdias",
    "score": 46,
-   "price": 2570
+   "price": 2180
   },
   {
    "id": "psu_gamdias_kratos_e1_600_750w_80_bronze",
@@ -11810,7 +11810,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Gamdias",
    "score": 46,
-   "price": 2970
+   "price": 2520
   },
   {
    "id": "psu_gamdias_kratos_e1_600_850w_80_bronze",
@@ -11821,7 +11821,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Gamdias",
    "score": 47,
-   "price": 3360
+   "price": 2850
   },
   {
    "id": "psu_segotep_gp750_650w_80_gold",
@@ -11876,7 +11876,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Xilence",
    "score": 46,
-   "price": 3000
+   "price": 2540
   },
   {
    "id": "psu_xilence_performance_a_750_850w_80_bronze",
@@ -11887,7 +11887,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Xilence",
    "score": 47,
-   "price": 3400
+   "price": 2880
   },
   {
    "id": "psu_xilence_performance_a_750_1000w_80_bronze",
@@ -11898,7 +11898,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Xilence",
    "score": 48,
-   "price": 4000
+   "price": 3390
   },
   {
    "id": "psu_xilence_performance_a_750_600w_80_bronze",
@@ -11909,7 +11909,7 @@ const EXTRA_DB = {
    "modular": "none",
    "maker": "Xilence",
    "score": 45,
-   "price": 2400
+   "price": 2040
   },
   {
    "id": "psu_zalman_gigamax_ii_750_550w_80_bronze",
@@ -11920,7 +11920,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "Zalman",
    "score": 45,
-   "price": 2280
+   "price": 1930
   },
   {
    "id": "psu_zalman_gigamax_ii_750_650w_80_bronze",
@@ -11931,7 +11931,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "Zalman",
    "score": 46,
-   "price": 2690
+   "price": 2280
   },
   {
    "id": "psu_zalman_gigamax_ii_750_750w_80_bronze",
@@ -11942,7 +11942,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "Zalman",
    "score": 46,
-   "price": 3100
+   "price": 2630
   },
   {
    "id": "psu_zalman_gigamax_ii_750_850w_80_bronze",
@@ -11953,7 +11953,7 @@ const EXTRA_DB = {
    "modular": "part",
    "maker": "Zalman",
    "score": 47,
-   "price": 3520
+   "price": 2980
   },
   {
    "id": "psu_silverstone_strider_750_650w_80_gold_full_modular",

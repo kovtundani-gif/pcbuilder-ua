@@ -202,7 +202,19 @@ const UI = {
         ? { cls: '', text: 'Сборка рабочая, но есть замечания по запасу мощности.' }
         : { cls: 'ok', text: 'Все проверки пройдены: сокет, память, питание, размеры.' };
 
+    const minP = (typeof Quiz !== 'undefined' && Quiz.minBuildPrice) ? Quiz.minBuildPrice().price : 0;
+
     rail.innerHTML = `
+      <div class="card" style="padding:12px;margin-bottom:12px">
+        <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">Собрать ПК до суммы</div>
+        <div class="dim" style="font-size:11px;margin-bottom:8px">Минимум в каталоге: <b>${fmtPrice(minP)}</b></div>
+        <div style="display:flex;gap:8px">
+          <input type="number" id="budget-sum" class="budget-input" min="0" step="500" placeholder="Напр. 60 000"
+                 onkeydown="if(event.key==='Enter')UI.buildByBudget()" style="flex:1;min-width:0">
+          <button class="btn primary" onclick="UI.buildByBudget()" style="flex:none">Собрать</button>
+        </div>
+      </div>
+
       <div class="card total-card">
         <div class="total-label">Итого за сборку</div>
         <div class="total-value" id="rail-total">${fmtPrice(total)}</div>
@@ -586,6 +598,23 @@ const UI = {
     Store.save();
     this.renderAll();
     if (state.view === '3d') Scene.setActive(true);
+  },
+
+  buildByBudget() {
+    const inp = document.getElementById('budget-sum');
+    const v = inp ? parseFloat(inp.value) : NaN;
+    if (isNaN(v) || v <= 0) {
+      Toast.show('Введите сумму бюджета в гривнах');
+      if (inp) inp.focus();
+      return;
+    }
+    const res = Quiz.buildForBudget(v);
+    this.applyBuild(res.rec.build, `ПК до ${fmtPrice(res.target)}`);
+    Toast.show(res.clamped
+      ? `Ниже минимума (${fmtPrice(res.minPrice)}) не собирается — собрал за эту сумму: ${fmtPrice(res.rec.total)}`
+      : `ПК до ${fmtPrice(res.target)} готов: ${fmtPrice(res.rec.total)}`, true);
+    const main = document.getElementById('main');
+    if (main) main.scrollTo({ top: 0, behavior: 'smooth' });
   },
 
   randomize() {
