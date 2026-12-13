@@ -248,10 +248,10 @@ const UI = {
       </div>
 
       <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:7px">
-        <button class="btn block" onclick="UI.copyBuild()">📋 Скопировать список</button>
-        <button class="btn block" onclick="UI.setView('bench')">📊 Прогнать тесты</button>
-        <button class="btn block" onclick="UI.exportBuild()">💾 Сохранить в файл</button>
-        <button class="btn block" onclick="UI.importBuild()">📂 Загрузить из файла</button>
+        <button class="btn block" onclick="UI.copyBuild()">Скопировать список</button>
+        <button class="btn block" onclick="UI.setView('bench')">Прогнать тесты</button>
+        <button class="btn block" onclick="UI.exportBuild()">Сохранить в файл</button>
+        <button class="btn block" onclick="UI.importBuild()">Загрузить из файла</button>
       </div>`;
   },
 

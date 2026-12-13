@@ -49,7 +49,7 @@ const DEFAULT_STATE = {
   view: 'build',
   benchRes: '1080p',
   upscale: false,
-  rgb: '#3062f0',
+  rgb: '#ff4d00',
   gpuSeed: 7,
   modes: { explode: false, xray: false, glass: true, stress: false },
   activeCat: 'cpu',
