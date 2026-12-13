@@ -8,7 +8,8 @@ const VIEWS = [
   { id: 'build', title: 'Сборка', icon: 'build' },
   { id: '3d', title: '3D-модель', icon: 'cube' },
   { id: 'bench', title: 'Тесты', icon: 'chart' },
-  { id: 'compare', title: 'Сравнение', icon: 'compare' }
+  { id: 'compare', title: 'Сравнение', icon: 'compare' },
+  { id: 'quiz', title: 'Подбор ПК', icon: 'scale' }
 ];
 
 const ESC = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');

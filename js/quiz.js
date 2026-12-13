@@ -1,0 +1,362 @@
+/* =========================================================
+   Quiz — тест из 25 вопросов, по нему собирается ПК
+   ========================================================= */
+
+const Quiz = (() => {
+  const QUESTIONS = [
+    { id: 'usage', q: 'Что вы будете делать на этом ПК?', opts: [
+      { t: 'Играть в игры', d: 'Главное — FPS и графика', v: 'games' },
+      { t: 'Работа / учёба', d: 'Офис, браузер, документы', v: 'office' },
+      { t: 'Монтаж, 3D, стримы', d: 'Тяжёлые прикладные задачи', v: 'creator' },
+      { t: 'Всё понемногу', d: 'Игры + работа + учёба', v: 'mixed' } ] },
+    { id: 'genre', q: 'В какие игры играете чаще всего?', opts: [
+      { t: 'Шутеры и киберспорт', d: 'CS2, Apex, Valorant, Warzone', v: 'esports' },
+      { t: 'Большие AAA-проекты', d: 'Cyberpunk, RPG, открытые миры', v: 'aaa' },
+      { t: 'Стратегии и симуляторы', d: 'Стратегии, градострой, автосимуляторы', v: 'strategy' },
+      { t: 'Не играю', d: 'Игры не приоритет', v: 'none' } ] },
+    { id: 'res', q: 'Какое разрешение монитора?', opts: [
+      { t: 'FullHD · 1080p', d: 'Обычный игровой монитор', v: '1080p' },
+      { t: '2K · 1440p', d: 'Повышенная чёткость', v: '1440p' },
+      { t: '4K · 2160p', d: 'Максимум детализации', v: '4k' },
+      { t: 'Пока нет / любой', d: 'Монитор позже', v: 'any' } ] },
+    { id: 'fps', q: 'Какой FPS вам нужен?', opts: [
+      { t: 'Хватит 60 кадров', d: 'Плавно и без переплат', v: '60' },
+      { t: 'Хочу 120+ кадров', d: 'Отзывчиво для стрельбы', v: '120' },
+      { t: 'Максимум во всём', d: 'Чтобы летело на ультрах', v: 'max' } ] },
+    { id: 'graphics', q: 'Какое качество графики предпочитаете?', opts: [
+      { t: 'Среднее — лишь бы не лагало', d: 'Экономный вариант', v: 'low' },
+      { t: 'Красиво: средне-высокие', d: 'Баланс картинки и FPS', v: 'high' },
+      { t: 'Ультра + ray tracing', d: 'Самая красивая картинка', v: 'ultra' } ] },
+    { id: 'budget', q: 'Какой бюджет за весь ПК?', opts: [
+      { t: 'До 45 000 ₴', d: 'Экономный FullHD', v: 45000 },
+      { t: '45–80 тыс. ₴', d: 'Уверенный игровой', v: 80000 },
+      { t: '80–140 тыс. ₴', d: 'Сильный 2K / универсальный', v: 140000 },
+      { t: '140–220 тыс. ₴', d: 'Топ за свои деньги', v: 220000 },
+      { t: '220 тыс. ₴ и выше', d: 'Флагман без компромиссов', v: 350000 },
+      { t: 'Без лимита', d: 'Главное — результат', v: Infinity } ] },
+    { id: 'creator', q: 'Нужны ли монтаж видео, стримы или 3D-рендер?', opts: [
+      { t: 'Не нужны', d: '', v: 'none' },
+      { t: 'Иногда', d: 'Ролики для себя, редкие стримы', v: 'sometimes' },
+      { t: 'Регулярно', d: 'Каналы, работа с видео/3D', v: 'regular' } ] },
+    { id: 'ai', q: 'Локальные нейронки и AI-задачи?', opts: [
+      { t: 'Не интересна тема', d: '', v: 'none' },
+      { t: 'Хочу попробовать', d: 'Stable Diffusion и подобные', v: 'try' },
+      { t: 'Серьёзно занимаюсь AI/ML', d: 'Нужна мощная GPU с большой VRAM', v: 'serious' } ] },
+    { id: 'workload', q: 'Какая у вас рабочая нагрузка?', opts: [
+      { t: 'Офис и браузер', d: 'Документы, таблицы, созвоны', v: 'office' },
+      { t: 'Код, много вкладок, виртуалки', d: 'Разработка и мультитаскинг', v: 'code' },
+      { t: 'Тяжёлая станция', d: 'Проектирование, рендер, большие проекты', v: 'heavy' } ] },
+    { id: 'monitors', q: 'Сколько мониторов подключите?', opts: [
+      { t: 'Один', d: '', v: 1 }, { t: 'Два', d: '', v: 2 }, { t: 'Три и больше', d: '', v: 3 } ] },
+    { id: 'storage', q: 'Сколько нужно места под игры и файлы?', opts: [
+      { t: 'Хватает 500 ГБ', d: 'Пара игр и документы', v: 500 },
+      { t: 'Нужно 1 ТБ', d: 'Много игр одновременно', v: 1000 },
+      { t: 'Нужно 2 ТБ и больше', d: 'Большая библиотека игр', v: 2000 } ] },
+    { id: 'archive', q: 'Нужен ли большой архивный объём?', opts: [
+      { t: 'Только быстрый SSD', d: '', v: 'ssd' },
+      { t: 'Да, медиатека и проекты', d: 'Возьмём SSD побольше', v: 'big' } ] },
+    { id: 'wifi', q: 'Нужен ли Wi-Fi в сборке?', opts: [
+      { t: 'Кабель уже есть', d: 'Провод надёжнее', v: 'no' },
+      { t: 'Нужен Wi-Fi', d: 'Роутер далеко от ПК', v: 'yes' } ] },
+    { id: 'quiet', q: 'Насколько важна тишина?', opts: [
+      { t: 'Без разницы', d: 'Главное — мощность', v: 'any' },
+      { t: 'Тишина важна', d: 'Не люблю гул под столом', v: 'quiet' },
+      { t: 'Очень тихо', d: 'Почти бесшумная система', v: 'silent' } ] },
+    { id: 'casesize', q: 'Какой размер корпуса предпочтителен?', opts: [
+      { t: 'Компактный', d: 'Занимает мало места', v: 'compact' },
+      { t: 'Обычный средний', d: 'Стандартный Midi-Tower', v: 'normal' },
+      { t: 'Большой', d: 'С запасом под топовое железо и СЖО', v: 'big' } ] },
+    { id: 'look', q: 'Корпус будет на виду?', opts: [
+      { t: 'Скрою под столом', d: 'Внешний вид не важен', v: 'hidden' },
+      { t: 'Обычный аккуратный', d: 'Ничего лишнего', v: 'normal' },
+      { t: 'Витрина', d: 'Стекло, подсветка, красота', v: 'showcase' } ] },
+    { id: 'rgb', q: 'Как относитесь к RGB-подсветке?', opts: [
+      { t: 'Не нужна', d: 'Строгая система', v: 'no' },
+      { t: 'Люблю подсветку', d: 'ARGB везде', v: 'yes' },
+      { t: 'Как получится', d: 'Без разницы', v: 'any' } ] },
+    { id: 'color', q: 'Цвет корпуса?', opts: [
+      { t: 'Чёрный', d: '', v: 'black' }, { t: 'Белый', d: '', v: 'white' }, { t: 'Без разницы', d: '', v: 'any' } ] },
+    { id: 'longevity', q: 'На сколько лет соберём ПК?', opts: [
+      { t: 'На год-два', d: 'Потом апгрейд', v: 'short' },
+      { t: 'На 3–4 года', d: 'Сбалансированный запас', v: 'mid' },
+      { t: 'На 5+ лет', d: 'С запасом по всему', v: 'long' } ] },
+    { id: 'used', q: 'Допустимы ли б/у комплектующие?', opts: [
+      { t: 'Только новые', d: 'Гарантия важнее цены', v: 'new' },
+      { t: 'Б/у — ок, если дешевле', d: 'Разумная экономия', v: 'usedok' } ] },
+    { id: 'cpubrand', q: 'Предпочтение по процессору?', opts: [
+      { t: 'Без разницы', d: 'Смотрю на цену/мощность', v: 'any' },
+      { t: 'AMD Ryzen', d: '', v: 'AMD' },
+      { t: 'Intel Core', d: '', v: 'Intel' } ] },
+    { id: 'gpubrand', q: 'Предпочтение по видеокарте?', opts: [
+      { t: 'Без разницы', d: 'Смотрю на цену/мощность', v: 'any' },
+      { t: 'NVIDIA GeForce', d: 'DLSS и CUDA', v: 'nvidia' },
+      { t: 'AMD Radeon', d: 'Больше VRAM за деньги', v: 'amd' } ] },
+    { id: 'oc', q: 'Планируете разгон / высокие нагрузки 24/7?', opts: [
+      { t: 'Нет', d: 'Стоки хватит', v: 'no' },
+      { t: 'Да', d: 'Запас по охлаждению и БП', v: 'yes' } ] },
+    { id: 'priority', q: 'Что важнее при выборе?', opts: [
+      { t: 'Максимум мощности за деньги', d: '', v: 'power' },
+      { t: 'Тишина и внешний вид', d: '', v: 'looks' },
+      { t: 'Компактность и простота', d: '', v: 'compact' } ] },
+    { id: 'platform', q: 'Важна ли платформа под будущий апгрейд?', opts: [
+      { t: 'Да, хочу запас по платформе', d: 'Актуальный сокет и DDR5', v: 'yes' },
+      { t: 'Не важно', d: 'Беру лучшее за деньги сейчас', v: 'no' } ] },
+  ];
+
+  let idx = 0;
+  let answers = {};
+  let lastBuild = null;
+  let lastName = '';
+
+  function el() { return document.getElementById('quiz-body'); }
+
+  function render() {
+    const box = el();
+    if (!box) return;
+    const q = QUESTIONS[idx];
+    const pct = Math.round((idx / QUESTIONS.length) * 100);
+    box.innerHTML = `
+      <div class="quiz-wrap">
+        <div class="quiz-top">
+          <span>Вопрос ${idx + 1} из ${QUESTIONS.length}</span>
+          <span class="dim">${Math.round((idx / QUESTIONS.length) * 100)}%</span>
+        </div>
+        <div class="quiz-progress"><div class="quiz-bar" style="width:${pct}%"></div></div>
+        <div class="quiz-q">${q.q}</div>
+        <div class="quiz-opts">
+          ${q.opts.map((o, i) => `
+            <button class="quiz-opt ${answers[q.id] === o.v ? 'sel' : ''}" onclick="Quiz.answer(${i})">
+              <b>${o.t}</b>${o.d ? `<span>${o.d}</span>` : ''}
+            </button>`).join('')}
+        </div>
+        <div class="quiz-foot">
+          <button class="btn" ${idx === 0 ? 'disabled' : ''} onclick="Quiz.back()">← Назад</button>
+          <span class="dim" style="font-size:11.5px">Ответьте на все вопросы — подберём совместимый ПК под бюджет</span>
+        </div>
+      </div>`;
+  }
+
+  function start() {
+    idx = 0;
+    answers = {};
+    lastBuild = null;
+    render();
+  }
+
+  function back() {
+    if (idx > 0) { idx--; render(); }
+  }
+
+  function answer(i) {
+    const q = QUESTIONS[idx];
+    answers[q.id] = q.opts[i].v;
+    idx++;
+    if (idx >= QUESTIONS.length) showResult(recommend(answers));
+    else render();
+  }
+
+  function restart() { start(); }
+
+  function editAnswers() {
+    idx = 0;
+    render();
+  }
+
+  /* ---------- подбор железа ---------- */
+  function usedOk(a) { return (a || answers).used === 'usedok'; }
+  function fresh(list, a) {
+    const l = usedOk(a) ? list : list.filter(p => !p.used);
+    return l.length ? l : list;
+  }
+  function pickByPenalty(list, penaltyFn) {
+    let best = null, bestScore = Infinity;
+    list.forEach(p => { const s = penaltyFn(p); if (s < bestScore) { bestScore = s; best = p; } });
+    return best;
+  }
+
+  function recommend(a) {
+    const B = a.budget === Infinity ? Infinity : (a.budget || 80000);
+    const Bcap = B === Infinity ? 400000 : B;
+
+    let gpuScore = a.usage === 'office' ? 20 : a.usage === 'games' ? 55 : a.usage === 'creator' ? 62 : 58;
+    if (a.res === '1440p') gpuScore += 14;
+    if (a.res === '4k') gpuScore += 28;
+    if (a.genre === 'aaa') gpuScore += 8;
+    if (a.fps === '120') gpuScore += 8;
+    if (a.fps === 'max') gpuScore += 16;
+    if (a.graphics === 'low') gpuScore -= 6;
+    if (a.graphics === 'high') gpuScore += 6;
+    if (a.graphics === 'ultra') gpuScore += 16;
+    if (a.ai === 'try') gpuScore += 10;
+    if (a.ai === 'serious') gpuScore += 28;
+    if (a.creator === 'sometimes') gpuScore += 5;
+    if (a.creator === 'regular') gpuScore += 12;
+    gpuScore = Math.max(15, Math.min(100, gpuScore));
+
+    let cpuScore = a.usage === 'office' ? 45 : a.usage === 'games' ? 68 : a.usage === 'creator' ? 78 : 70;
+    if (a.creator === 'regular') cpuScore += 14;
+    if (a.creator === 'sometimes') cpuScore += 7;
+    if (a.workload === 'code') cpuScore += 10;
+    if (a.workload === 'heavy') cpuScore += 20;
+    if (a.ai === 'serious') cpuScore += 12;
+    if (a.fps === 'max') cpuScore += 8;
+    if (a.longevity === 'long') cpuScore += 8;
+    cpuScore = Math.max(35, Math.min(100, cpuScore));
+
+    const ramNeed = (a.workload === 'heavy' || a.creator === 'regular' || a.ai === 'serious') ? 64
+      : (a.usage === 'office' && a.graphics !== 'ultra') ? 16 : 32;
+
+    function assemble(gpuWant) {
+      const cpuAlloc = Bcap * 0.18, gpuAlloc = Bcap * 0.52;
+      // CPU
+      let cpus = fresh(DB.cpu.filter(p =>
+        (a.cpubrand === 'any' || p.name.indexOf(a.cpubrand) === 0) &&
+        (a.platform !== 'yes' || /AM5|LGA1851|LGA1700/.test(p.socket))), a);
+      let cpu = pickByPenalty(cpus, p => Math.abs(p.score - cpuScore) * 220 + Math.max(0, p.price - cpuAlloc * 1.35) * 0.7);
+      // MB
+      let mbs = DB.mb.filter(m => m.socket === cpu.socket && m.ramType === cpu.ramType);
+      if (!mbs.length) mbs = DB.mb.filter(m => m.socket === cpu.socket);
+      const mbAlloc = Bcap * 0.09;
+      let mb = pickByPenalty(mbs, p => {
+        let s = Math.abs(p.price - mbAlloc) * 0.6;
+        if (a.wifi === 'yes' && !/wifi/i.test(p.name)) s += 60000;
+        if (a.platform === 'yes' && /^(A|H)/.test(p.chipset || '')) s += 8000;
+        return s;
+      });
+      // RAM
+      let rams = DB.ram.filter(r => r.ramType === mb.ramType);
+      const ramAlloc = Bcap * 0.075;
+      let ram = pickByPenalty(rams, p => {
+        const cap = volumeOf('ram', p) || 16;
+        let s = Math.abs(cap - ramNeed) * 900 + Math.abs(p.price - ramAlloc) * 0.4;
+        if (cap < ramNeed) s += (ramNeed - cap) * 500;
+        s -= (p.speed || 0) / 60;
+        return s;
+      });
+      // GPU
+      let gpus = fresh(DB.gpu.filter(p =>
+        (a.gpubrand === 'any' || p.brand === a.gpubrand) &&
+        (a.ai !== 'serious' || volumeOf('gpu', p) >= 16)), a);
+      let gpu = pickByPenalty(gpus, p => {
+        let s = Math.abs(p.score - gpuWant) * 380 + Math.max(0, p.price - gpuAlloc * 1.35) * 0.8;
+        if (p.score > gpuWant) s -= (p.score - gpuWant) * 120;
+        return s;
+      });
+      // Case
+      let cases = DB.case.filter(c => c.maxGpu >= gpu.len);
+      let kase = pickByPenalty(cases, p => {
+        let s = p.price * 0.35;
+        if (a.casesize === 'compact' && p.rad > 280) s += 7000;
+        if (a.casesize === 'big' && p.rad < 360) s += 5000;
+        if (a.priority === 'compact' && p.rad > 240) s += 4000;
+        if (a.color === 'white') s += /white/i.test(p.name) ? -2500 : 9000;
+        if (a.color === 'black') s += /white/i.test(p.name) ? 9000 : -600;
+        if (a.look === 'showcase') s += p.style === 'aquarium' ? -2500 : 4000;
+        if (a.rgb === 'yes') s -= (p.fans || 0) * 500;
+        return s;
+      });
+      // Cooler
+      let coolers = DB.cooler.filter(c => c.tdpCap >= cpu.tdp * 1.12 &&
+        (c.type !== 'aio360' || kase.rad >= 360) && (c.type !== 'aio280' || kase.rad >= 280) && (c.type !== 'aio240' || kase.rad >= 240));
+      if (!coolers.length) coolers = DB.cooler.filter(c => c.tdpCap >= cpu.tdp * 1.12);
+      if (!coolers.length) coolers = DB.cooler.slice();
+      const wantAio = (a.quiet === 'silent' || cpu.tdp >= 180 || a.oc === 'yes') && kase.rad >= 280;
+      let cooler = pickByPenalty(coolers, p => {
+        let s = Math.abs(p.price - Bcap * 0.04) * 0.4;
+        if (wantAio && p.type === 'air') s += 6000;
+        if (!wantAio && p.type !== 'air' && a.quiet !== 'silent') s += 2500;
+        if (a.quiet === 'silent' && p.type === 'air' && (p.towers || 1) < 2) s += 4000;
+        return s;
+      });
+      // SSD
+      let capNeed = a.storage || 1000;
+      if (a.archive === 'big') capNeed = Math.max(capNeed, 2000);
+      let ssds = DB.ssd.filter(s => !(s.form || '').includes('2.5'));
+      let ssd = pickByPenalty(ssds, p => {
+        const cap = volumeOf('ssd', p) || 500;
+        let s = Math.abs(cap - capNeed) * 4 + p.price * 0.3;
+        if (cap < capNeed) s += 30000;
+        s -= (p.speed || 0) / 40;
+        return s;
+      });
+      const build = { cpu: cpu.id, mb: mb.id, ram: ram.id, gpu: gpu.id, ssd: ssd.id, cooler: cooler.id, psu: '', case: kase.id };
+      // PSU
+      const needW = Math.ceil(calcTotalWatt(build) * (a.oc === 'yes' ? 1.5 : 1.35) / 50) * 50;
+      let psus = DB.psu.filter(p => p.watts >= needW);
+      if (!psus.length) psus = DB.psu.slice(-3);
+      let psu = pickByPenalty(psus, p => {
+        let s = Math.abs(p.price - Bcap * 0.045) * 0.5 + p.price * 0.1;
+        if ((Bcap >= 120000 || a.oc === 'yes') && p.cert === 'Bronze') s += 6000;
+        return s;
+      });
+      build.psu = psu.id;
+      return build;
+    }
+
+    let build = assemble(gpuScore);
+    let total = calcTotalPrice(build);
+    for (let i = 0; i < 6 && B !== Infinity && total > B * 1.03; i++) {
+      gpuScore = Math.max(18, gpuScore - 8);
+      build = assemble(gpuScore);
+      total = calcTotalPrice(build);
+    }
+    lastBuild = build;
+    const over = B !== Infinity && total > B * 1.03;
+    let name;
+    if (gpuScore >= 85) name = 'Флагман';
+    else if (a.usage === 'creator' && cpuScore >= 85) name = 'Рабочая станция';
+    else if (gpuScore >= 66) name = 'Игровой 2K/4K';
+    else if (gpuScore >= 48) name = 'Игровой FullHD+';
+    else name = 'Офис и лёгкие игры';
+    lastName = name;
+    return { build, total, gpuScore, cpuScore, over, budget: B };
+  }
+
+  function showResult(rec) {
+    const box = el();
+    if (!box) return;
+    const b = rec.build;
+    const games = GAMES.filter(g => !g.isScore);
+    const avgFps = Math.round(games.reduce((s, g) => s + Bench.calcFps(g, b), 0) / games.length);
+    const compat = compatReport(b);
+    const rows = BUILD_ORDER.map(cat => {
+      const c = CATEGORIES.find(x => x.id === cat);
+      const p = getPart(cat, b[cat]);
+      return `<div class="quiz-part">
+        <div class="slot-visual">${typeof Visual !== 'undefined' ? Visual.partVisual(cat, p) : ''}</div>
+        <div style="flex:1;min-width:0">
+          <div class="slot-cat">${c.name}</div>
+          <div style="font-weight:650;font-size:13px">${p.name}${p.used ? ' <span class="badge warn">б/у</span>' : ''}</div>
+          <div class="part-spec">${partSpec(cat, p)}</div>
+        </div>
+        <div class="part-price">${fmtPrice(p.price)}</div>
+      </div>`;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="quiz-wrap">
+        <div class="quiz-q" style="margin-top:0">Ваш ПК: ${rec.name || lastName}</div>
+        <div class="quiz-sub">Подобрано по ${QUESTIONS.length} ответам · совместимость ${compat.score}% · средний FPS по нашим тестам: <b>${avgFps}</b></div>
+        <div class="quiz-result-total">${fmtPrice(rec.total)}${rec.over ? ` <span class="badge warn">чуть выше бюджета ${fmtPrice(rec.budget)}</span>` : ''}</div>
+        <div style="margin-top:8px">${rows}</div>
+        <div class="quiz-foot" style="flex-wrap:wrap">
+          <button class="btn primary" onclick="Quiz.applyResult()">Собрать этот ПК</button>
+          <button class="btn" onclick="Quiz.editAnswers()">Изменить ответы</button>
+          <button class="btn" onclick="Quiz.restart()">Пройти заново</button>
+          <button class="btn" onclick="UI.setView('3d')">Посмотреть в 3D</button>
+        </div>
+        <div class="dim" style="font-size:11.5px;margin-top:10px">Цены — рынок UA, декабрь 2026. Сборку можно донастроить в каталоге: кликните по строке.</div>
+      </div>`;
+    const sp = box.querySelector('.quiz-q');
+    if (sp) sp.textContent = 'Ваш ПК: ' + lastName;
+  }
+
+  function applyResult() {
+    if (!lastBuild) return;
+    UI.applyBuild(lastBuild, lastName);
+    UI.setView('build');
+    if (typeof Toast !== 'undefined') Toast.show('Подобранный ПК теперь в сборке', true);
+  }
+
+  return { start, back, answer, restart, editAnswers, applyResult, recommend, get answers() { return answers; } };
+})();

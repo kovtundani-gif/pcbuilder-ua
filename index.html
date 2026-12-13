@@ -84,6 +84,7 @@
             <p>Выберите комплектующие — конфигуратор проверит сокет, память, питание и размеры. Всё сохраняется автоматически.</p>
           </div>
           <div class="page-actions">
+            <button class="btn primary" onclick="UI.setView('quiz'); Quiz.start()">🎯 Подобрать по тесту</button>
             <button class="btn" onclick="UI.randomize()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path>
@@ -161,6 +162,19 @@
           </div>
 
           <div class="hover-card" id="hover-card"></div>
+        </div>
+      </section>
+
+      <!-- ---------- QUIZ ---------- -->
+      <section class="view" id="view-quiz">
+        <div class="page-head">
+          <div>
+            <h1>Подбор ПК по тесту</h1>
+            <p>Ответьте на 25 вопросов — конфигуратор сам подберёт совместимую сборку под ваши задачи и бюджет.</p>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div id="quiz-body"></div>
         </div>
       </section>
 
@@ -324,6 +338,7 @@
   <button class="mnav-item" data-view="3d" onclick="UI.setView('3d')"><span class="mi">🧊</span><span>3D</span></button>
   <button class="mnav-item" data-view="bench" onclick="UI.setView('bench')"><span class="mi">📊</span><span>Тесты</span></button>
   <button class="mnav-item" data-view="compare" onclick="UI.setView('compare')"><span class="mi">⚖️</span><span>Сравн.</span></button>
+  <button class="mnav-item" data-view="quiz" onclick="UI.setView('quiz'); Quiz.start()"><span class="mi">🎯</span><span>Подбор</span></button>
   <button class="mnav-item" onclick="UI.openCatalog(state.activeCat)"><span class="mi">🗂️</span><span>Каталог</span></button>
 </nav>
 
@@ -341,6 +356,7 @@
 <script src="js/visual.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/bench.js"></script>
+<script src="js/quiz.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/app.js"></script>
 </body>

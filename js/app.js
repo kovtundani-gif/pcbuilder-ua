@@ -30,9 +30,11 @@
         e.preventDefault();
         UI.openCatalog(state.activeCat);
       }
-      if (!typing && (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4')) {
+      if (!typing && (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4' || e.key === '5')) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        UI.setView(['build', '3d', 'bench', 'compare'][Number(e.key) - 1]);
+        const v = ['build', '3d', 'bench', 'compare', 'quiz'][Number(e.key) - 1];
+        UI.setView(v);
+        if (v === 'quiz') Quiz.start();
       }
     });
 

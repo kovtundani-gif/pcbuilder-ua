@@ -907,6 +907,84 @@ const EXTRA_DB = {
    "score": 50,
    "price": 790,
    "used": true
+  },
+  {
+   "id": "cpu_intel_xeon_e5_2697_v2",
+   "name": "Intel Xeon E5-2697 v2",
+   "series": "Intel Xeon E5",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "cores": "12C/24T",
+   "clock": "2.7 ГГц",
+   "tdp": 130,
+   "score": 48,
+   "price": 890,
+   "used": true
+  },
+  {
+   "id": "cpu_intel_xeon_e5_2680_v2",
+   "name": "Intel Xeon E5-2680 v2",
+   "series": "Intel Xeon E5",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "cores": "10C/20T",
+   "clock": "2.8 ГГц",
+   "tdp": 115,
+   "score": 44,
+   "price": 690,
+   "used": true
+  },
+  {
+   "id": "cpu_intel_xeon_e5_2667_v2",
+   "name": "Intel Xeon E5-2667 v2",
+   "series": "Intel Xeon E5",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "cores": "8C/16T",
+   "clock": "3.3 ГГц",
+   "tdp": 130,
+   "score": 45,
+   "price": 750,
+   "used": true
+  },
+  {
+   "id": "cpu_intel_xeon_e5_2650_v2",
+   "name": "Intel Xeon E5-2650 v2",
+   "series": "Intel Xeon E5",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "cores": "8C/16T",
+   "clock": "2.6 ГГц",
+   "tdp": 95,
+   "score": 40,
+   "price": 520,
+   "used": true
+  },
+  {
+   "id": "cpu_intel_xeon_e5_2630_v2",
+   "name": "Intel Xeon E5-2630 v2",
+   "series": "Intel Xeon E5",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "cores": "6C/12T",
+   "clock": "2.6 ГГц",
+   "tdp": 80,
+   "score": 36,
+   "price": 390,
+   "used": true
+  },
+  {
+   "id": "cpu_intel_xeon_e5_2640_v2",
+   "name": "Intel Xeon E5-2640 v2",
+   "series": "Intel Xeon E5",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "cores": "8C/16T",
+   "clock": "2.0 ГГц",
+   "tdp": 95,
+   "score": 38,
+   "price": 460,
+   "used": true
   }
  ],
  "gpu": [
@@ -1001,6 +1079,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_inno3d_geforce_rtx_5090_chill_x3_32gb",
+   "name": "Inno3D GeForce RTX 5090 Chill X3 32GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "Inno3D",
+   "line": "Chill X3",
+   "fans": 3,
+   "len": 343,
+   "slots": 3.5,
+   "tdp": 575,
+   "vram": "32GB GDDR7",
+   "clock": 2407,
+   "score": 100,
+   "price": 190080,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_pny_geforce_rtx_5090_verto_triple_fan_32gb",
+   "name": "PNY GeForce RTX 5090 Verto Triple Fan 32GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "PNY",
+   "line": "Verto Triple Fan",
+   "fans": 3,
+   "len": 329,
+   "slots": 3.5,
+   "tdp": 575,
+   "vram": "32GB GDDR7",
+   "clock": 2407,
+   "score": 99,
+   "price": 194040,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_gigabyte_geforce_rtx_5080_gaming_oc_16gb",
    "name": "Gigabyte GeForce RTX 5080 Gaming OC 16GB",
    "series": "RTX 50 Series",
@@ -1087,6 +1201,42 @@ const EXTRA_DB = {
    "clock": 2622,
    "score": 87,
    "price": 94080,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_pny_geforce_rtx_5080_verto_triple_fan_16gb",
+   "name": "PNY GeForce RTX 5080 Verto Triple Fan 16GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "PNY",
+   "line": "Verto Triple Fan",
+   "fans": 3,
+   "len": 308,
+   "slots": 3.0,
+   "tdp": 360,
+   "vram": "16GB GDDR7",
+   "clock": 2622,
+   "score": 85,
+   "price": 96040,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_gainward_geforce_rtx_5080_ghost_16gb",
+   "name": "Gainward GeForce RTX 5080 Ghost 16GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "Gainward",
+   "line": "Ghost",
+   "fans": 3,
+   "len": 315,
+   "slots": 3.0,
+   "tdp": 360,
+   "vram": "16GB GDDR7",
+   "clock": 2622,
+   "score": 86,
+   "price": 95060,
    "color": "#76b900",
    "rgb": false
   },
@@ -1181,6 +1331,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_gainward_geforce_rtx_5070_ti_ghost_16gb",
+   "name": "Gainward GeForce RTX 5070 Ti Ghost 16GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "Gainward",
+   "line": "Ghost",
+   "fans": 3,
+   "len": 305,
+   "slots": 2.8,
+   "tdp": 300,
+   "vram": "16GB GDDR7",
+   "clock": 2452,
+   "score": 78,
+   "price": 74200,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_kfa2_geforce_rtx_5070_ti_ex_gamer_16gb",
+   "name": "KFA2 GeForce RTX 5070 Ti EX Gamer 16GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "KFA2",
+   "line": "EX Gamer",
+   "fans": 3,
+   "len": 312,
+   "slots": 2.8,
+   "tdp": 300,
+   "vram": "16GB GDDR7",
+   "clock": 2452,
+   "score": 79,
+   "price": 73440,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_palit_geforce_rtx_5070_infinity_2_12gb",
    "name": "Palit GeForce RTX 5070 Infinity 2 12GB",
    "series": "RTX 50 Series",
@@ -1271,6 +1457,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_kfa2_geforce_rtx_5070_ex_gamer_12gb",
+   "name": "KFA2 GeForce RTX 5070 EX Gamer 12GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "KFA2",
+   "line": "EX Gamer",
+   "fans": 2,
+   "len": 257,
+   "slots": 2.2,
+   "tdp": 250,
+   "vram": "12GB GDDR7",
+   "clock": 2512,
+   "score": 70,
+   "price": 46560,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_colorful_geforce_rtx_5070_igame_ultra_12gb",
+   "name": "Colorful GeForce RTX 5070 iGame Ultra 12GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "Colorful",
+   "line": "iGame Ultra",
+   "fans": 2,
+   "len": 243,
+   "slots": 2.2,
+   "tdp": 250,
+   "vram": "12GB GDDR7",
+   "clock": 2512,
+   "score": 68,
+   "price": 46080,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_zotac_geforce_rtx_5060_ti_solid_oc_16gb",
    "name": "Zotac GeForce RTX 5060 Ti Solid OC 16GB",
    "series": "RTX 50 Series",
@@ -1356,6 +1578,42 @@ const EXTRA_DB = {
    "vram": "16GB GDDR7",
    "clock": 2572,
    "score": 58,
+   "price": 33120,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_colorful_geforce_rtx_5060_ti_igame_ultra_16gb",
+   "name": "Colorful GeForce RTX 5060 Ti iGame Ultra 16GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "Colorful",
+   "line": "iGame Ultra",
+   "fans": 2,
+   "len": 238,
+   "slots": 2.0,
+   "tdp": 180,
+   "vram": "16GB GDDR7",
+   "clock": 2572,
+   "score": 56,
+   "price": 32780,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_galax_geforce_rtx_5060_ti_ex_gamer_16gb",
+   "name": "GALAX GeForce RTX 5060 Ti EX Gamer 16GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "GALAX",
+   "line": "EX Gamer",
+   "fans": 2,
+   "len": 245,
+   "slots": 2.0,
+   "tdp": 180,
+   "vram": "16GB GDDR7",
+   "clock": 2572,
+   "score": 57,
    "price": 33120,
    "color": "#76b900",
    "rgb": false
@@ -1451,6 +1709,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_galax_geforce_rtx_5060_ti_ex_gamer_8gb",
+   "name": "GALAX GeForce RTX 5060 Ti EX Gamer 8GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "GALAX",
+   "line": "EX Gamer",
+   "fans": 2,
+   "len": 240,
+   "slots": 2.0,
+   "tdp": 180,
+   "vram": "8GB GDDR7",
+   "clock": 2572,
+   "score": 54,
+   "price": 30620,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_msi_geforce_rtx_5060_ti_shadow_2x_oc_8gb",
+   "name": "MSI GeForce RTX 5060 Ti Shadow 2X OC 8GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "MSI",
+   "line": "Shadow 2X OC",
+   "fans": 2,
+   "len": 247,
+   "slots": 2.0,
+   "tdp": 180,
+   "vram": "8GB GDDR7",
+   "clock": 2572,
+   "score": 55,
+   "price": 32860,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_pny_geforce_rtx_5060_verto_triple_fan_8gb",
    "name": "PNY GeForce RTX 5060 Verto Triple Fan 8GB",
    "series": "RTX 50 Series",
@@ -1537,6 +1831,42 @@ const EXTRA_DB = {
    "clock": 2512,
    "score": 49,
    "price": 25440,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_msi_geforce_rtx_5060_shadow_2x_oc_8gb",
+   "name": "MSI GeForce RTX 5060 Shadow 2X OC 8GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "MSI",
+   "line": "Shadow 2X OC",
+   "fans": 2,
+   "len": 239,
+   "slots": 2.0,
+   "tdp": 150,
+   "vram": "8GB GDDR7",
+   "clock": 2512,
+   "score": 50,
+   "price": 27300,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_gigabyte_geforce_rtx_5060_windforce_oc_8gb",
+   "name": "Gigabyte GeForce RTX 5060 Windforce OC 8GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "Gigabyte",
+   "line": "Windforce OC",
+   "fans": 2,
+   "len": 225,
+   "slots": 2.0,
+   "tdp": 150,
+   "vram": "8GB GDDR7",
+   "clock": 2512,
+   "score": 48,
+   "price": 27820,
    "color": "#76b900",
    "rgb": false
   },
@@ -1631,6 +1961,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_gigabyte_geforce_rtx_5050_windforce_oc_8gb",
+   "name": "Gigabyte GeForce RTX 5050 Windforce OC 8GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "Gigabyte",
+   "line": "Windforce OC",
+   "fans": 2,
+   "len": 208,
+   "slots": 2.0,
+   "tdp": 130,
+   "vram": "8GB GDDR7",
+   "clock": 2572,
+   "score": 41,
+   "price": 20900,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_asus_geforce_rtx_5050_prime_oc_8gb",
+   "name": "ASUS GeForce RTX 5050 Prime OC 8GB",
+   "series": "RTX 50 Series",
+   "brand": "nvidia",
+   "maker": "ASUS",
+   "line": "Prime OC",
+   "fans": 2,
+   "len": 215,
+   "slots": 2.0,
+   "tdp": 130,
+   "vram": "8GB GDDR7",
+   "clock": 2572,
+   "score": 42,
+   "price": 21690,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_kfa2_geforce_rtx_4070_ti_super_ex_gamer_16gb",
    "name": "KFA2 GeForce RTX 4070 Ti SUPER EX Gamer 16GB",
    "series": "RTX 40 / 30",
@@ -1717,6 +2083,42 @@ const EXTRA_DB = {
    "clock": 2670,
    "score": 71,
    "price": 46720,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_asus_geforce_rtx_4070_ti_super_prime_oc_16gb",
+   "name": "ASUS GeForce RTX 4070 Ti SUPER Prime OC 16GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "ASUS",
+   "line": "Prime OC",
+   "fans": 2,
+   "len": 290,
+   "slots": 2.5,
+   "tdp": 285,
+   "vram": "16GB GDDR6X",
+   "clock": 2670,
+   "score": 72,
+   "price": 48500,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_palit_geforce_rtx_4070_ti_super_gamingpro_oc_16gb",
+   "name": "Palit GeForce RTX 4070 Ti SUPER GamingPro OC 16GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Palit",
+   "line": "GamingPro OC",
+   "fans": 2,
+   "len": 297,
+   "slots": 2.5,
+   "tdp": 285,
+   "vram": "16GB GDDR6X",
+   "clock": 2670,
+   "score": 73,
+   "price": 43160,
    "color": "#76b900",
    "rgb": false
   },
@@ -1811,6 +2213,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_palit_geforce_rtx_4070_ti_gamingpro_oc_12gb",
+   "name": "Palit GeForce RTX 4070 Ti GamingPro OC 12GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Palit",
+   "line": "GamingPro OC",
+   "fans": 2,
+   "len": 287,
+   "slots": 2.5,
+   "tdp": 285,
+   "vram": "12GB GDDR6X",
+   "clock": 2610,
+   "score": 69,
+   "price": 38700,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_zotac_geforce_rtx_4070_ti_twin_edge_oc_12gb",
+   "name": "Zotac GeForce RTX 4070 Ti Twin Edge OC 12GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Zotac",
+   "line": "Twin Edge OC",
+   "fans": 2,
+   "len": 273,
+   "slots": 2.5,
+   "tdp": 285,
+   "vram": "12GB GDDR6X",
+   "clock": 2610,
+   "score": 67,
+   "price": 39500,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_galax_geforce_rtx_4070_super_ex_gamer_12gb",
    "name": "GALAX GeForce RTX 4070 SUPER EX Gamer 12GB",
    "series": "RTX 40 / 30",
@@ -1897,6 +2335,42 @@ const EXTRA_DB = {
    "clock": 2475,
    "score": 67,
    "price": 37340,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_zotac_geforce_rtx_4070_super_twin_edge_oc_12gb",
+   "name": "Zotac GeForce RTX 4070 SUPER Twin Edge OC 12GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Zotac",
+   "line": "Twin Edge OC",
+   "fans": 2,
+   "len": 263,
+   "slots": 2.5,
+   "tdp": 220,
+   "vram": "12GB GDDR6X",
+   "clock": 2475,
+   "score": 65,
+   "price": 38120,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_inno3d_geforce_rtx_4070_super_x3_oc_12gb",
+   "name": "Inno3D GeForce RTX 4070 SUPER X3 OC 12GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Inno3D",
+   "line": "X3 OC",
+   "fans": 2,
+   "len": 270,
+   "slots": 2.5,
+   "tdp": 220,
+   "vram": "12GB GDDR6X",
+   "clock": 2475,
+   "score": 66,
+   "price": 36960,
    "color": "#76b900",
    "rgb": false
   },
@@ -1991,6 +2465,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_inno3d_geforce_rtx_4070_x3_oc_12gb",
+   "name": "Inno3D GeForce RTX 4070 X3 OC 12GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Inno3D",
+   "line": "X3 OC",
+   "fans": 2,
+   "len": 262,
+   "slots": 2.2,
+   "tdp": 200,
+   "vram": "12GB GDDR6",
+   "clock": 2475,
+   "score": 62,
+   "price": 34460,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_pny_geforce_rtx_4070_verto_dual_fan_oc_12gb",
+   "name": "PNY GeForce RTX 4070 Verto Dual Fan OC 12GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "PNY",
+   "line": "Verto Dual Fan OC",
+   "fans": 2,
+   "len": 269,
+   "slots": 2.2,
+   "tdp": 200,
+   "vram": "12GB GDDR6",
+   "clock": 2475,
+   "score": 63,
+   "price": 35180,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_gigabyte_geforce_rtx_4060_ti_windforce_oc_16gb",
    "name": "Gigabyte GeForce RTX 4060 Ti Windforce OC 16GB",
    "series": "RTX 40 / 30",
@@ -2077,6 +2587,42 @@ const EXTRA_DB = {
    "clock": 2535,
    "score": 53,
    "price": 26780,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_pny_geforce_rtx_4060_ti_verto_dual_fan_oc_16gb",
+   "name": "PNY GeForce RTX 4060 Ti Verto Dual Fan OC 16GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "PNY",
+   "line": "Verto Dual Fan OC",
+   "fans": 2,
+   "len": 247,
+   "slots": 2.0,
+   "tdp": 165,
+   "vram": "16GB GDDR6",
+   "clock": 2535,
+   "score": 54,
+   "price": 27340,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_gainward_geforce_rtx_4060_ti_phoenix_16gb",
+   "name": "Gainward GeForce RTX 4060 Ti Phoenix 16GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Gainward",
+   "line": "Phoenix",
+   "fans": 2,
+   "len": 233,
+   "slots": 2.0,
+   "tdp": 165,
+   "vram": "16GB GDDR6",
+   "clock": 2535,
+   "score": 52,
+   "price": 27060,
    "color": "#76b900",
    "rgb": false
   },
@@ -2171,6 +2717,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_gainward_geforce_rtx_4060_ti_phoenix_8gb",
+   "name": "Gainward GeForce RTX 4060 Ti Phoenix 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Gainward",
+   "line": "Phoenix",
+   "fans": 2,
+   "len": 228,
+   "slots": 2.0,
+   "tdp": 160,
+   "vram": "8GB GDDR6",
+   "clock": 2535,
+   "score": 49,
+   "price": 23760,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_kfa2_geforce_rtx_4060_ti_core_oc_white_8gb",
+   "name": "KFA2 GeForce RTX 4060 Ti Core OC White 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "KFA2",
+   "line": "Core OC White",
+   "fans": 2,
+   "len": 235,
+   "slots": 2.0,
+   "tdp": 160,
+   "vram": "8GB GDDR6",
+   "clock": 2535,
+   "score": 50,
+   "price": 23520,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_palit_geforce_rtx_4060_gamingpro_oc_8gb",
    "name": "Palit GeForce RTX 4060 GamingPro OC 8GB",
    "series": "RTX 40 / 30",
@@ -2257,6 +2839,42 @@ const EXTRA_DB = {
    "clock": 2460,
    "score": 43,
    "price": 18920,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_kfa2_geforce_rtx_4060_core_oc_white_8gb",
+   "name": "KFA2 GeForce RTX 4060 Core OC White 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "KFA2",
+   "line": "Core OC White",
+   "fans": 2,
+   "len": 220,
+   "slots": 2.0,
+   "tdp": 115,
+   "vram": "8GB GDDR6",
+   "clock": 2460,
+   "score": 44,
+   "price": 18720,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_colorful_geforce_rtx_4060_battle_ax_8gb",
+   "name": "Colorful GeForce RTX 4060 Battle-Ax 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Colorful",
+   "line": "Battle-Ax",
+   "fans": 2,
+   "len": 227,
+   "slots": 2.0,
+   "tdp": 115,
+   "vram": "8GB GDDR6",
+   "clock": 2460,
+   "score": 45,
+   "price": 18520,
    "color": "#76b900",
    "rgb": false
   },
@@ -2350,6 +2968,44 @@ const EXTRA_DB = {
    "vram": "24GB GDDR6X",
    "clock": 1860,
    "score": 66,
+   "price": 27740,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_colorful_geforce_rtx_3090_ti_battle_ax_24gb",
+   "name": "Colorful GeForce RTX 3090 Ti Battle-Ax 24GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Colorful",
+   "line": "Battle-Ax",
+   "fans": 3,
+   "len": 342,
+   "slots": 3.0,
+   "tdp": 450,
+   "vram": "24GB GDDR6X",
+   "clock": 1860,
+   "score": 67,
+   "price": 27460,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_galax_geforce_rtx_3090_ti_1_click_oc_24gb",
+   "name": "GALAX GeForce RTX 3090 Ti 1-Click OC 24GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "GALAX",
+   "line": "1-Click OC",
+   "fans": 3,
+   "len": 328,
+   "slots": 3.0,
+   "tdp": 450,
+   "vram": "24GB GDDR6X",
+   "clock": 1860,
+   "score": 65,
    "price": 27740,
    "color": "#76b900",
    "rgb": false,
@@ -2451,6 +3107,44 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_galax_geforce_rtx_3090_1_click_oc_24gb",
+   "name": "GALAX GeForce RTX 3090 1-Click OC 24GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "GALAX",
+   "line": "1-Click OC",
+   "fans": 3,
+   "len": 313,
+   "slots": 3.0,
+   "tdp": 350,
+   "vram": "24GB GDDR6X",
+   "clock": 1695,
+   "score": 61,
+   "price": 23900,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_msi_geforce_rtx_3090_gaming_x_trio_24gb",
+   "name": "MSI GeForce RTX 3090 Gaming X Trio 24GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "MSI",
+   "line": "Gaming X Trio",
+   "fans": 3,
+   "len": 320,
+   "slots": 3.0,
+   "tdp": 350,
+   "vram": "24GB GDDR6X",
+   "clock": 1695,
+   "score": 62,
+   "price": 25650,
+   "color": "#76b900",
+   "rgb": true,
+   "used": true
+  },
+  {
    "id": "gpu_pny_geforce_rtx_3080_ti_verto_dual_fan_oc_12gb",
    "name": "PNY GeForce RTX 3080 Ti Verto Dual Fan OC 12GB",
    "series": "RTX 40 / 30",
@@ -2541,6 +3235,44 @@ const EXTRA_DB = {
    "clock": 1665,
    "score": 57,
    "price": 19100,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_msi_geforce_rtx_3080_ti_gaming_x_trio_12gb",
+   "name": "MSI GeForce RTX 3080 Ti Gaming X Trio 12GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "MSI",
+   "line": "Gaming X Trio",
+   "fans": 3,
+   "len": 300,
+   "slots": 2.5,
+   "tdp": 350,
+   "vram": "12GB GDDR6X",
+   "clock": 1665,
+   "score": 58,
+   "price": 20500,
+   "color": "#76b900",
+   "rgb": true,
+   "used": true
+  },
+  {
+   "id": "gpu_gigabyte_geforce_rtx_3080_ti_aorus_elite_12gb",
+   "name": "Gigabyte GeForce RTX 3080 Ti Aorus Elite 12GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Gigabyte",
+   "line": "Aorus Elite",
+   "fans": 3,
+   "len": 307,
+   "slots": 2.5,
+   "tdp": 350,
+   "vram": "12GB GDDR6X",
+   "clock": 1665,
+   "score": 59,
+   "price": 20900,
    "color": "#76b900",
    "rgb": false,
    "used": true
@@ -2641,6 +3373,44 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_gigabyte_geforce_rtx_3080_aorus_elite_10gb",
+   "name": "Gigabyte GeForce RTX 3080 Aorus Elite 10GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Gigabyte",
+   "line": "Aorus Elite",
+   "fans": 2,
+   "len": 292,
+   "slots": 2.5,
+   "tdp": 320,
+   "vram": "10GB GDDR6X",
+   "clock": 1710,
+   "score": 56,
+   "price": 17740,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_asus_geforce_rtx_3080_dual_oc_10gb",
+   "name": "ASUS GeForce RTX 3080 Dual OC 10GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "ASUS",
+   "line": "Dual OC",
+   "fans": 2,
+   "len": 278,
+   "slots": 2.5,
+   "tdp": 320,
+   "vram": "10GB GDDR6X",
+   "clock": 1710,
+   "score": 54,
+   "price": 18420,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_kfa2_geforce_rtx_3070_ti_core_oc_white_8gb",
    "name": "KFA2 GeForce RTX 3070 Ti Core OC White 8GB",
    "series": "RTX 40 / 30",
@@ -2731,6 +3501,44 @@ const EXTRA_DB = {
    "clock": 1770,
    "score": 52,
    "price": 14600,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_asus_geforce_rtx_3070_ti_dual_oc_8gb",
+   "name": "ASUS GeForce RTX 3070 Ti Dual OC 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "ASUS",
+   "line": "Dual OC",
+   "fans": 2,
+   "len": 273,
+   "slots": 2.3,
+   "tdp": 290,
+   "vram": "8GB GDDR6X",
+   "clock": 1770,
+   "score": 50,
+   "price": 15150,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_palit_geforce_rtx_3070_ti_infinity_3_oc_8gb",
+   "name": "Palit GeForce RTX 3070 Ti Infinity 3 OC 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Palit",
+   "line": "Infinity 3 OC",
+   "fans": 2,
+   "len": 280,
+   "slots": 2.3,
+   "tdp": 290,
+   "vram": "8GB GDDR6X",
+   "clock": 1770,
+   "score": 51,
+   "price": 13480,
    "color": "#76b900",
    "rgb": false,
    "used": true
@@ -2831,6 +3639,44 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_palit_geforce_rtx_3060_ti_infinity_3_oc_8gb",
+   "name": "Palit GeForce RTX 3060 Ti Infinity 3 OC 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Palit",
+   "line": "Infinity 3 OC",
+   "fans": 2,
+   "len": 240,
+   "slots": 2.0,
+   "tdp": 200,
+   "vram": "8GB GDDR6",
+   "clock": 1665,
+   "score": 46,
+   "price": 10570,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_zotac_geforce_rtx_3060_ti_amp_extreme_airo_8gb",
+   "name": "Zotac GeForce RTX 3060 Ti AMP Extreme AIRO 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Zotac",
+   "line": "AMP Extreme AIRO",
+   "fans": 2,
+   "len": 247,
+   "slots": 2.0,
+   "tdp": 200,
+   "vram": "8GB GDDR6",
+   "clock": 1665,
+   "score": 47,
+   "price": 10790,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_galax_geforce_rtx_3050_1_click_oc_8gb",
    "name": "GALAX GeForce RTX 3050 1-Click OC 8GB",
    "series": "RTX 40 / 30",
@@ -2917,6 +3763,42 @@ const EXTRA_DB = {
    "clock": 1777,
    "score": 35,
    "price": 12510,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_zotac_geforce_rtx_3050_amp_extreme_airo_8gb",
+   "name": "Zotac GeForce RTX 3050 AMP Extreme AIRO 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Zotac",
+   "line": "AMP Extreme AIRO",
+   "fans": 2,
+   "len": 227,
+   "slots": 2.0,
+   "tdp": 130,
+   "vram": "8GB GDDR6",
+   "clock": 1777,
+   "score": 36,
+   "price": 12770,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_inno3d_geforce_rtx_3050_twin_x2_oc_8gb",
+   "name": "Inno3D GeForce RTX 3050 Twin X2 OC 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Inno3D",
+   "line": "Twin X2 OC",
+   "fans": 2,
+   "len": 213,
+   "slots": 2.0,
+   "tdp": 130,
+   "vram": "8GB GDDR6",
+   "clock": 1777,
+   "score": 34,
+   "price": 12380,
    "color": "#76b900",
    "rgb": false
   },
@@ -3016,6 +3898,44 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_inno3d_geforce_rtx_2080_ti_twin_x2_oc_11gb",
+   "name": "Inno3D GeForce RTX 2080 Ti Twin X2 OC 11GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Inno3D",
+   "line": "Twin X2 OC",
+   "fans": 2,
+   "len": 278,
+   "slots": 2.5,
+   "tdp": 260,
+   "vram": "11GB GDDR6",
+   "clock": 1545,
+   "score": 47,
+   "price": 9500,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_pny_geforce_rtx_2080_ti_verto_triple_fan_11gb",
+   "name": "PNY GeForce RTX 2080 Ti Verto Triple Fan 11GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "PNY",
+   "line": "Verto Triple Fan",
+   "fans": 2,
+   "len": 285,
+   "slots": 2.5,
+   "tdp": 260,
+   "vram": "11GB GDDR6",
+   "clock": 1545,
+   "score": 48,
+   "price": 9700,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_gigabyte_radeon_rx_9070_xt_eagle_oc_16gb",
    "name": "Gigabyte Radeon RX 9070 XT Eagle OC 16GB",
    "series": "Radeon RX 9000/7000",
@@ -3102,6 +4022,24 @@ const EXTRA_DB = {
    "clock": 3060,
    "score": 76,
    "price": 51840,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
+   "id": "gpu_msi_radeon_rx_9070_xt_mech_2x_16gb",
+   "name": "MSI Radeon RX 9070 XT MECH 2X 16GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "MSI",
+   "line": "MECH 2X",
+   "fans": 3,
+   "len": 312,
+   "slots": 2.8,
+   "tdp": 304,
+   "vram": "16GB GDDR6",
+   "clock": 3060,
+   "score": 77,
+   "price": 54490,
    "color": "#ff3d47",
    "rgb": false
   },
@@ -3196,6 +4134,24 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_gigabyte_radeon_rx_9070_eagle_oc_16gb",
+   "name": "Gigabyte Radeon RX 9070 Eagle OC 16GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "Gigabyte",
+   "line": "Eagle OC",
+   "fans": 2,
+   "len": 297,
+   "slots": 2.5,
+   "tdp": 220,
+   "vram": "16GB GDDR6",
+   "clock": 2700,
+   "score": 69,
+   "price": 42500,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
    "id": "gpu_powercolor_radeon_rx_9060_xt_hellhound_16gb",
    "name": "PowerColor Radeon RX 9060 XT Hellhound 16GB",
    "series": "Radeon RX 9000/7000",
@@ -3282,6 +4238,24 @@ const EXTRA_DB = {
    "clock": 3130,
    "score": 55,
    "price": 31500,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
+   "id": "gpu_sapphire_radeon_rx_9060_xt_pulse_16gb",
+   "name": "Sapphire Radeon RX 9060 XT Pulse 16GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "Sapphire",
+   "line": "Pulse",
+   "fans": 2,
+   "len": 243,
+   "slots": 2.0,
+   "tdp": 182,
+   "vram": "16GB GDDR6",
+   "clock": 3130,
+   "score": 53,
+   "price": 33080,
    "color": "#ff3d47",
    "rgb": false
   },
@@ -3376,6 +4350,24 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_powercolor_radeon_rx_9060_xt_hellhound_8gb",
+   "name": "PowerColor Radeon RX 9060 XT Hellhound 8GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "PowerColor",
+   "line": "Hellhound",
+   "fans": 2,
+   "len": 240,
+   "slots": 2.0,
+   "tdp": 182,
+   "vram": "8GB GDDR6",
+   "clock": 3130,
+   "score": 51,
+   "price": 27900,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
    "id": "gpu_asrock_radeon_rx_9060_challenger_8gb",
    "name": "ASRock Radeon RX 9060 Challenger 8GB",
    "series": "Radeon RX 9000/7000",
@@ -3462,6 +4454,24 @@ const EXTRA_DB = {
    "clock": 2970,
    "score": 46,
    "price": 23900,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
+   "id": "gpu_xfx_radeon_rx_9060_mercury_8gb",
+   "name": "XFX Radeon RX 9060 Mercury 8GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "XFX",
+   "line": "Mercury",
+   "fans": 2,
+   "len": 242,
+   "slots": 2.0,
+   "tdp": 145,
+   "vram": "8GB GDDR6",
+   "clock": 2970,
+   "score": 47,
+   "price": 24380,
    "color": "#ff3d47",
    "rgb": false
   },
@@ -3561,6 +4571,25 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_asrock_radeon_rx_7900_xtx_challenger_24gb",
+   "name": "ASRock Radeon RX 7900 XTX Challenger 24GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "ASRock",
+   "line": "Challenger",
+   "fans": 3,
+   "len": 313,
+   "slots": 2.7,
+   "tdp": 355,
+   "vram": "24GB GDDR6",
+   "clock": 2500,
+   "score": 72,
+   "price": 39100,
+   "color": "#ff3d47",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_gigabyte_radeon_rx_7800_xt_eagle_oc_16gb",
    "name": "Gigabyte Radeon RX 7800 XT Eagle OC 16GB",
    "series": "Radeon RX 9000/7000",
@@ -3647,6 +4676,24 @@ const EXTRA_DB = {
    "clock": 2430,
    "score": 61,
    "price": 26950,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
+   "id": "gpu_msi_radeon_rx_7800_xt_mech_2x_16gb",
+   "name": "MSI Radeon RX 7800 XT MECH 2X 16GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "MSI",
+   "line": "MECH 2X",
+   "fans": 2,
+   "len": 290,
+   "slots": 2.5,
+   "tdp": 263,
+   "vram": "16GB GDDR6",
+   "clock": 2430,
+   "score": 62,
+   "price": 28320,
    "color": "#ff3d47",
    "rgb": false
   },
@@ -3741,6 +4788,24 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_gigabyte_radeon_rx_7700_xt_eagle_oc_12gb",
+   "name": "Gigabyte Radeon RX 7700 XT Eagle OC 12GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "Gigabyte",
+   "line": "Eagle OC",
+   "fans": 2,
+   "len": 277,
+   "slots": 2.5,
+   "tdp": 245,
+   "vram": "12GB GDDR6",
+   "clock": 2544,
+   "score": 58,
+   "price": 23900,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
    "id": "gpu_powercolor_radeon_rx_7600_xt_hellhound_16gb",
    "name": "PowerColor Radeon RX 7600 XT Hellhound 16GB",
    "series": "Radeon RX 9000/7000",
@@ -3827,6 +4892,24 @@ const EXTRA_DB = {
    "clock": 2755,
    "score": 46,
    "price": 19900,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
+   "id": "gpu_sapphire_radeon_rx_7600_xt_pulse_16gb",
+   "name": "Sapphire Radeon RX 7600 XT Pulse 16GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "Sapphire",
+   "line": "Pulse",
+   "fans": 2,
+   "len": 228,
+   "slots": 2.0,
+   "tdp": 190,
+   "vram": "16GB GDDR6",
+   "clock": 2755,
+   "score": 44,
+   "price": 20900,
    "color": "#ff3d47",
    "rgb": false
   },
@@ -3921,6 +5004,25 @@ const EXTRA_DB = {
    "clock": 2310,
    "score": 63,
    "price": 23000,
+   "color": "#ff3d47",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_powercolor_radeon_rx_6950_xt_hellhound_16gb",
+   "name": "PowerColor Radeon RX 6950 XT Hellhound 16GB",
+   "series": "RX 5000 / 6000",
+   "brand": "amd",
+   "maker": "PowerColor",
+   "line": "Hellhound",
+   "fans": 3,
+   "len": 305,
+   "slots": 2.7,
+   "tdp": 335,
+   "vram": "16GB GDDR6",
+   "clock": 2310,
+   "score": 64,
+   "price": 21900,
    "color": "#ff3d47",
    "rgb": false,
    "used": true
@@ -4021,6 +5123,25 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_xfx_radeon_rx_6800_xt_mercury_16gb",
+   "name": "XFX Radeon RX 6800 XT Mercury 16GB",
+   "series": "RX 5000 / 6000",
+   "brand": "amd",
+   "maker": "XFX",
+   "line": "Mercury",
+   "fans": 2,
+   "len": 287,
+   "slots": 2.5,
+   "tdp": 300,
+   "vram": "16GB GDDR6",
+   "clock": 2250,
+   "score": 61,
+   "price": 17240,
+   "color": "#ff3d47",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_msi_radeon_rx_6750_xt_mech_2x_12gb",
    "name": "MSI Radeon RX 6750 XT MECH 2X 12GB",
    "series": "RX 5000 / 6000",
@@ -4111,6 +5232,24 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_asrock_radeon_rx_6750_xt_challenger_12gb",
+   "name": "ASRock Radeon RX 6750 XT Challenger 12GB",
+   "series": "RX 5000 / 6000",
+   "brand": "amd",
+   "maker": "ASRock",
+   "line": "Challenger",
+   "fans": 2,
+   "len": 258,
+   "slots": 2.3,
+   "tdp": 250,
+   "vram": "12GB GDDR6",
+   "clock": 2600,
+   "score": 51,
+   "price": 15580,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
    "id": "gpu_gigabyte_radeon_rx_6650_xt_eagle_oc_8gb",
    "name": "Gigabyte Radeon RX 6650 XT Eagle OC 8GB",
    "series": "RX 5000 / 6000",
@@ -4197,6 +5336,24 @@ const EXTRA_DB = {
    "clock": 2689,
    "score": 42,
    "price": 12640,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
+   "id": "gpu_msi_radeon_rx_6650_xt_mech_2x_8gb",
+   "name": "MSI Radeon RX 6650 XT MECH 2X 8GB",
+   "series": "RX 5000 / 6000",
+   "brand": "amd",
+   "maker": "MSI",
+   "line": "MECH 2X",
+   "fans": 2,
+   "len": 235,
+   "slots": 2.0,
+   "tdp": 180,
+   "vram": "8GB GDDR6",
+   "clock": 2689,
+   "score": 43,
+   "price": 13290,
    "color": "#ff3d47",
    "rgb": false
   },
@@ -4296,6 +5453,25 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_gigabyte_radeon_rx_5700_xt_eagle_oc_8gb",
+   "name": "Gigabyte Radeon RX 5700 XT Eagle OC 8GB",
+   "series": "RX 5000 / 6000",
+   "brand": "amd",
+   "maker": "Gigabyte",
+   "line": "Eagle OC",
+   "fans": 2,
+   "len": 287,
+   "slots": 2.2,
+   "tdp": 225,
+   "vram": "8GB GDDR6",
+   "clock": 1905,
+   "score": 45,
+   "price": 7300,
+   "color": "#ff3d47",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_powercolor_radeon_rx_5500_xt_hellhound_8gb",
    "name": "PowerColor Radeon RX 5500 XT Hellhound 8GB",
    "series": "RX 5000 / 6000",
@@ -4386,6 +5562,25 @@ const EXTRA_DB = {
    "clock": 1845,
    "score": 31,
    "price": 3900,
+   "color": "#ff3d47",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_sapphire_radeon_rx_5500_xt_pulse_8gb",
+   "name": "Sapphire Radeon RX 5500 XT Pulse 8GB",
+   "series": "RX 5000 / 6000",
+   "brand": "amd",
+   "maker": "Sapphire",
+   "line": "Pulse",
+   "fans": 2,
+   "len": 208,
+   "slots": 2.0,
+   "tdp": 130,
+   "vram": "8GB GDDR5",
+   "clock": 1845,
+   "score": 29,
+   "price": 4100,
    "color": "#ff3d47",
    "rgb": false,
    "used": true
@@ -4769,6 +5964,42 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_palit_geforce_rtx_4080_super_gamingpro_oc_16gb",
+   "name": "Palit GeForce RTX 4080 SUPER GamingPro OC 16GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Palit",
+   "line": "GamingPro OC",
+   "fans": 3,
+   "len": 317,
+   "slots": 3.0,
+   "tdp": 320,
+   "vram": "16GB GDDR6X",
+   "clock": 2550,
+   "score": 82,
+   "price": 45490,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_zotac_geforce_rtx_4080_super_twin_edge_oc_16gb",
+   "name": "Zotac GeForce RTX 4080 SUPER Twin Edge OC 16GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Zotac",
+   "line": "Twin Edge OC",
+   "fans": 3,
+   "len": 303,
+   "slots": 3.0,
+   "tdp": 320,
+   "vram": "16GB GDDR6X",
+   "clock": 2550,
+   "score": 80,
+   "price": 46430,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
    "id": "gpu_galax_geforce_rtx_4080_1_click_oc_16gb",
    "name": "GALAX GeForce RTX 4080 1-Click OC 16GB",
    "series": "RTX 40 / 30",
@@ -4855,6 +6086,42 @@ const EXTRA_DB = {
    "clock": 2505,
    "score": 80,
    "price": 44520,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_zotac_geforce_rtx_4080_twin_edge_oc_16gb",
+   "name": "Zotac GeForce RTX 4080 Twin Edge OC 16GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Zotac",
+   "line": "Twin Edge OC",
+   "fans": 3,
+   "len": 298,
+   "slots": 3.0,
+   "tdp": 320,
+   "vram": "16GB GDDR6X",
+   "clock": 2505,
+   "score": 78,
+   "price": 45440,
+   "color": "#76b900",
+   "rgb": false
+  },
+  {
+   "id": "gpu_inno3d_geforce_rtx_4080_x3_oc_16gb",
+   "name": "Inno3D GeForce RTX 4080 X3 OC 16GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Inno3D",
+   "line": "X3 OC",
+   "fans": 3,
+   "len": 305,
+   "slots": 3.0,
+   "tdp": 320,
+   "vram": "16GB GDDR6X",
+   "clock": 2505,
+   "score": 79,
+   "price": 44060,
    "color": "#76b900",
    "rgb": false
   },
@@ -4949,6 +6216,44 @@ const EXTRA_DB = {
    "clock": 1785,
    "score": 27,
    "price": 5840,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_inno3d_geforce_gtx_1660_super_x3_oc_6gb",
+   "name": "Inno3D GeForce GTX 1660 SUPER X3 OC 6GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Inno3D",
+   "line": "X3 OC",
+   "fans": 2,
+   "len": 215,
+   "slots": 2.0,
+   "tdp": 125,
+   "vram": "6GB GDDR6",
+   "clock": 1785,
+   "score": 28,
+   "price": 5660,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_pny_geforce_gtx_1660_super_verto_triple_fan_6gb",
+   "name": "PNY GeForce GTX 1660 SUPER Verto Triple Fan 6GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "PNY",
+   "line": "Verto Triple Fan",
+   "fans": 2,
+   "len": 222,
+   "slots": 2.0,
+   "tdp": 125,
+   "vram": "6GB GDDR6",
+   "clock": 1785,
+   "score": 29,
+   "price": 5780,
    "color": "#76b900",
    "rgb": false,
    "used": true
@@ -5049,6 +6354,44 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_pny_geforce_gtx_1080_ti_verto_triple_fan_11gb",
+   "name": "PNY GeForce GTX 1080 Ti Verto Triple Fan 11GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "PNY",
+   "line": "Verto Triple Fan",
+   "fans": 2,
+   "len": 294,
+   "slots": 2.5,
+   "tdp": 250,
+   "vram": "11GB GDDR5X",
+   "clock": 1683,
+   "score": 53,
+   "price": 11660,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_gainward_geforce_gtx_1080_ti_phoenix_11gb",
+   "name": "Gainward GeForce GTX 1080 Ti Phoenix 11GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Gainward",
+   "line": "Phoenix",
+   "fans": 2,
+   "len": 280,
+   "slots": 2.5,
+   "tdp": 250,
+   "vram": "11GB GDDR5X",
+   "clock": 1683,
+   "score": 51,
+   "price": 11540,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_asus_geforce_gtx_1070_ti_prime_oc_8gb",
    "name": "ASUS GeForce GTX 1070 Ti Prime OC 8GB",
    "series": "RTX 40 / 30",
@@ -5139,6 +6482,44 @@ const EXTRA_DB = {
    "clock": 1683,
    "score": 45,
    "price": 7830,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_gainward_geforce_gtx_1070_ti_phoenix_8gb",
+   "name": "Gainward GeForce GTX 1070 Ti Phoenix 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Gainward",
+   "line": "Phoenix",
+   "fans": 2,
+   "len": 248,
+   "slots": 2.0,
+   "tdp": 180,
+   "vram": "8GB GDDR5",
+   "clock": 1683,
+   "score": 43,
+   "price": 7750,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_kfa2_geforce_gtx_1070_ti_ex_gamer_8gb",
+   "name": "KFA2 GeForce GTX 1070 Ti EX Gamer 8GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "KFA2",
+   "line": "EX Gamer",
+   "fans": 2,
+   "len": 255,
+   "slots": 2.0,
+   "tdp": 180,
+   "vram": "8GB GDDR5",
+   "clock": 1683,
+   "score": 44,
+   "price": 7670,
    "color": "#76b900",
    "rgb": false,
    "used": true
@@ -5239,6 +6620,44 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_kfa2_geforce_gtx_1050_ti_ex_gamer_4gb",
+   "name": "KFA2 GeForce GTX 1050 Ti EX Gamer 4GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "KFA2",
+   "line": "EX Gamer",
+   "fans": 2,
+   "len": 200,
+   "slots": 2.0,
+   "tdp": 75,
+   "vram": "4GB GDDR5",
+   "clock": 1392,
+   "score": 26,
+   "price": 4310,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_colorful_geforce_gtx_1050_ti_igame_ultra_4gb",
+   "name": "Colorful GeForce GTX 1050 Ti iGame Ultra 4GB",
+   "series": "RTX 40 / 30",
+   "brand": "nvidia",
+   "maker": "Colorful",
+   "line": "iGame Ultra",
+   "fans": 2,
+   "len": 207,
+   "slots": 2.0,
+   "tdp": 75,
+   "vram": "4GB GDDR5",
+   "clock": 1392,
+   "score": 27,
+   "price": 4270,
+   "color": "#76b900",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_sapphire_radeon_rx_7900_xt_pulse_20gb",
    "name": "Sapphire Radeon RX 7900 XT Pulse 20GB",
    "series": "Radeon RX 9000/7000",
@@ -5329,6 +6748,24 @@ const EXTRA_DB = {
    "rgb": false
   },
   {
+   "id": "gpu_gigabyte_radeon_rx_7900_xt_eagle_oc_20gb",
+   "name": "Gigabyte Radeon RX 7900 XT Eagle OC 20GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "Gigabyte",
+   "line": "Eagle OC",
+   "fans": 3,
+   "len": 312,
+   "slots": 2.7,
+   "tdp": 315,
+   "vram": "20GB GDDR6",
+   "clock": 2400,
+   "score": 71,
+   "price": 33900,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
    "id": "gpu_powercolor_radeon_rx_7900_gre_hellhound_16gb",
    "name": "PowerColor Radeon RX 7900 GRE Hellhound 16GB",
    "series": "Radeon RX 9000/7000",
@@ -5415,6 +6852,24 @@ const EXTRA_DB = {
    "clock": 2245,
    "score": 67,
    "price": 31900,
+   "color": "#ff3d47",
+   "rgb": false
+  },
+  {
+   "id": "gpu_sapphire_radeon_rx_7900_gre_pulse_16gb",
+   "name": "Sapphire Radeon RX 7900 GRE Pulse 16GB",
+   "series": "Radeon RX 9000/7000",
+   "brand": "amd",
+   "maker": "Sapphire",
+   "line": "Pulse",
+   "fans": 2,
+   "len": 283,
+   "slots": 2.5,
+   "tdp": 260,
+   "vram": "16GB GDDR6",
+   "clock": 2245,
+   "score": 65,
+   "price": 33500,
    "color": "#ff3d47",
    "rgb": false
   },
@@ -5514,6 +6969,25 @@ const EXTRA_DB = {
    "used": true
   },
   {
+   "id": "gpu_powercolor_radeon_rx_vega_64_hellhound_8gb",
+   "name": "PowerColor Radeon RX Vega 64 Hellhound 8GB",
+   "series": "RX 5000 / 6000",
+   "brand": "amd",
+   "maker": "PowerColor",
+   "line": "Hellhound",
+   "fans": 3,
+   "len": 295,
+   "slots": 2.0,
+   "tdp": 295,
+   "vram": "8GB HBM2",
+   "clock": 1547,
+   "score": 53,
+   "price": 11900,
+   "color": "#ff3d47",
+   "rgb": false,
+   "used": true
+  },
+  {
    "id": "gpu_asrock_radeon_rx_580_challenger_8gb",
    "name": "ASRock Radeon RX 580 Challenger 8GB",
    "series": "RX 5000 / 6000",
@@ -5604,6 +7078,25 @@ const EXTRA_DB = {
    "clock": 1360,
    "score": 24,
    "price": 3900,
+   "color": "#ff3d47",
+   "rgb": false,
+   "used": true
+  },
+  {
+   "id": "gpu_xfx_radeon_rx_580_mercury_8gb",
+   "name": "XFX Radeon RX 580 Mercury 8GB",
+   "series": "RX 5000 / 6000",
+   "brand": "amd",
+   "maker": "XFX",
+   "line": "Mercury",
+   "fans": 2,
+   "len": 239,
+   "slots": 2.0,
+   "tdp": 185,
+   "vram": "8GB GDDR5",
+   "clock": 1360,
+   "score": 25,
+   "price": 3980,
    "color": "#ff3d47",
    "rgb": false,
    "used": true
@@ -6561,6 +8054,45 @@ const EXTRA_DB = {
    "price": 5690,
    "chipset": "B760",
    "maker": "ASRock"
+  },
+  {
+   "id": "mb_huananzhi_x79_turbo",
+   "name": "Huananzhi X79-Turbo (б/у)",
+   "series": "LGA2011 (X79)",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "form": "ATX",
+   "score": 68,
+   "price": 2490,
+   "chipset": "X79",
+   "maker": "Huananzhi",
+   "used": true
+  },
+  {
+   "id": "mb_machinist_x79_p8",
+   "name": "Machinist X79-P8 (б/у)",
+   "series": "LGA2011 (X79)",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "form": "ATX",
+   "score": 66,
+   "price": 2290,
+   "chipset": "X79",
+   "maker": "Machinist",
+   "used": true
+  },
+  {
+   "id": "mb_huananzhi_x79_8m_gaming",
+   "name": "Huananzhi X79-8M Gaming (б/у)",
+   "series": "LGA2011 (X79)",
+   "socket": "LGA2011",
+   "ramType": "DDR3-ECC",
+   "form": "ATX",
+   "score": 70,
+   "price": 2690,
+   "chipset": "X79",
+   "maker": "Huananzhi",
+   "used": true
   }
  ],
  "ram": [
@@ -7466,6 +8998,76 @@ const EXTRA_DB = {
    "score": 58,
    "price": 2940,
    "used": true
+  },
+  {
+   "id": "ram_ecc3_ddr3_ecc_reg_8gb_2x4gb_1333",
+   "name": "DDR3 ECC REG 8GB (2x4GB) 1333 МГц (серверная, б/у)",
+   "series": "DDR3 ECC (Xeon)",
+   "ramType": "DDR3-ECC",
+   "sticks": 2,
+   "capacity": 8,
+   "speed": 1333,
+   "cl": 11,
+   "rgb": false,
+   "score": 34,
+   "price": 440,
+   "used": true
+  },
+  {
+   "id": "ram_ecc3_ddr3_ecc_reg_16gb_2x8gb_1600",
+   "name": "DDR3 ECC REG 16GB (2x8GB) 1600 МГц (серверная, б/у)",
+   "series": "DDR3 ECC (Xeon)",
+   "ramType": "DDR3-ECC",
+   "sticks": 2,
+   "capacity": 16,
+   "speed": 1600,
+   "cl": 11,
+   "rgb": false,
+   "score": 37,
+   "price": 880,
+   "used": true
+  },
+  {
+   "id": "ram_ecc3_ddr3_ecc_reg_16gb_4x4gb_1333",
+   "name": "DDR3 ECC REG 16GB (4x4GB) 1333 МГц (серверная, б/у)",
+   "series": "DDR3 ECC (Xeon)",
+   "ramType": "DDR3-ECC",
+   "sticks": 4,
+   "capacity": 16,
+   "speed": 1333,
+   "cl": 11,
+   "rgb": false,
+   "score": 37,
+   "price": 880,
+   "used": true
+  },
+  {
+   "id": "ram_ecc3_ddr3_ecc_reg_32gb_4x8gb_1600",
+   "name": "DDR3 ECC REG 32GB (4x8GB) 1600 МГц (серверная, б/у)",
+   "series": "DDR3 ECC (Xeon)",
+   "ramType": "DDR3-ECC",
+   "sticks": 4,
+   "capacity": 32,
+   "speed": 1600,
+   "cl": 11,
+   "rgb": false,
+   "score": 40,
+   "price": 1760,
+   "used": true
+  },
+  {
+   "id": "ram_ecc3_ddr3_ecc_reg_64gb_8x8gb_1600",
+   "name": "DDR3 ECC REG 64GB (8x8GB) 1600 МГц (серверная, б/у)",
+   "series": "DDR3 ECC (Xeon)",
+   "ramType": "DDR3-ECC",
+   "sticks": 8,
+   "capacity": 64,
+   "speed": 1600,
+   "cl": 11,
+   "rgb": false,
+   "score": 46,
+   "price": 3520,
+   "used": true
   }
  ],
  "ssd": [
@@ -7503,6 +9105,17 @@ const EXTRA_DB = {
    "price": 28900
   },
   {
+   "id": "ssd_kingston_nv2_250gb_m_2_nvme_pcie_4_0_3500",
+   "name": "Kingston NV2 250GB M.2 NVMe PCIe 4.0 (3500 МБ/с)",
+   "series": "250 ГБ",
+   "score": 65,
+   "form": "M.2",
+   "iface": "PCIe 4.0",
+   "speed": 3500,
+   "capacity": 250,
+   "price": 1400
+  },
+  {
    "id": "ssd_kingston_nv2_500gb_m_2_nvme_pcie_4_0_3500",
    "name": "Kingston NV2 500GB M.2 NVMe PCIe 4.0 (3500 МБ/с)",
    "series": "500 ГБ",
@@ -7523,17 +9136,6 @@ const EXTRA_DB = {
    "speed": 3500,
    "capacity": 1000,
    "price": 7510
-  },
-  {
-   "id": "ssd_kingston_nv2_2tb_m_2_nvme_pcie_4_0_3500",
-   "name": "Kingston NV2 2TB M.2 NVMe PCIe 4.0 (3500 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 65,
-   "form": "M.2",
-   "iface": "PCIe 4.0",
-   "speed": 3500,
-   "capacity": 2000,
-   "price": 14090
   },
   {
    "id": "ssd_kingston_kc3000_500gb_m_2_nvme_pcie_4_0_7000",
@@ -7602,6 +9204,17 @@ const EXTRA_DB = {
    "price": 23120
   },
   {
+   "id": "ssd_wd_blue_sn580_250gb_m_2_nvme_pcie_4_0_4150",
+   "name": "WD Blue SN580 250GB M.2 NVMe PCIe 4.0 (4150 МБ/с)",
+   "series": "250 ГБ",
+   "score": 70,
+   "form": "M.2",
+   "iface": "PCIe 4.0",
+   "speed": 4150,
+   "capacity": 250,
+   "price": 1450
+  },
+  {
    "id": "ssd_wd_blue_sn580_500gb_m_2_nvme_pcie_4_0_4150",
    "name": "WD Blue SN580 500GB M.2 NVMe PCIe 4.0 (4150 МБ/с)",
    "series": "500 ГБ",
@@ -7622,17 +9235,6 @@ const EXTRA_DB = {
    "speed": 4150,
    "capacity": 1000,
    "price": 7750
-  },
-  {
-   "id": "ssd_wd_blue_sn580_2tb_m_2_nvme_pcie_4_0_4150",
-   "name": "WD Blue SN580 2TB M.2 NVMe PCIe 4.0 (4150 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 70,
-   "form": "M.2",
-   "iface": "PCIe 4.0",
-   "speed": 4150,
-   "capacity": 2000,
-   "price": 14540
   },
   {
    "id": "ssd_wd_black_sn770_500gb_m_2_nvme_pcie_4_0_5150",
@@ -7701,6 +9303,17 @@ const EXTRA_DB = {
    "price": 34100
   },
   {
+   "id": "ssd_samsung_970_evo_plus_250gb_m_2_nvme_pcie_3_0_3500",
+   "name": "Samsung 970 EVO Plus 250GB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
+   "series": "250 ГБ",
+   "score": 74,
+   "form": "M.2",
+   "iface": "PCIe 3.0",
+   "speed": 3500,
+   "capacity": 250,
+   "price": 1370
+  },
+  {
    "id": "ssd_samsung_970_evo_plus_500gb_m_2_nvme_pcie_3_0_3500",
    "name": "Samsung 970 EVO Plus 500GB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
    "series": "500 ГБ",
@@ -7721,17 +9334,6 @@ const EXTRA_DB = {
    "speed": 3500,
    "capacity": 1000,
    "price": 7350
-  },
-  {
-   "id": "ssd_samsung_970_evo_plus_2tb_m_2_nvme_pcie_3_0_3500",
-   "name": "Samsung 970 EVO Plus 2TB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 74,
-   "form": "M.2",
-   "iface": "PCIe 3.0",
-   "speed": 3500,
-   "capacity": 2000,
-   "price": 13790
   },
   {
    "id": "ssd_samsung_980_500gb_m_2_nvme_pcie_3_0_3500",
@@ -7800,6 +9402,17 @@ const EXTRA_DB = {
    "price": 32370
   },
   {
+   "id": "ssd_samsung_990_pro_250gb_m_2_nvme_pcie_4_0_7450",
+   "name": "Samsung 990 PRO 250GB M.2 NVMe PCIe 4.0 (7450 МБ/с)",
+   "series": "250 ГБ",
+   "score": 94,
+   "form": "M.2",
+   "iface": "PCIe 4.0",
+   "speed": 7450,
+   "capacity": 250,
+   "price": 1790
+  },
+  {
    "id": "ssd_samsung_990_pro_500gb_m_2_nvme_pcie_4_0_7450",
    "name": "Samsung 990 PRO 500GB M.2 NVMe PCIe 4.0 (7450 МБ/с)",
    "series": "500 ГБ",
@@ -7820,17 +9433,6 @@ const EXTRA_DB = {
    "speed": 7450,
    "capacity": 1000,
    "price": 9590
-  },
-  {
-   "id": "ssd_samsung_990_pro_2tb_m_2_nvme_pcie_4_0_7450",
-   "name": "Samsung 990 PRO 2TB M.2 NVMe PCIe 4.0 (7450 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 94,
-   "form": "M.2",
-   "iface": "PCIe 4.0",
-   "speed": 7450,
-   "capacity": 2000,
-   "price": 17990
   },
   {
    "id": "ssd_crucial_p3_plus_500gb_m_2_nvme_pcie_4_0_5000",
@@ -7899,6 +9501,17 @@ const EXTRA_DB = {
    "price": 31790
   },
   {
+   "id": "ssd_crucial_p3_250gb_m_2_nvme_pcie_3_0_3500",
+   "name": "Crucial P3 250GB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
+   "series": "250 ГБ",
+   "score": 66,
+   "form": "M.2",
+   "iface": "PCIe 3.0",
+   "speed": 3500,
+   "capacity": 250,
+   "price": 1250
+  },
+  {
    "id": "ssd_crucial_p3_500gb_m_2_nvme_pcie_3_0_3500",
    "name": "Crucial P3 500GB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
    "series": "500 ГБ",
@@ -7919,17 +9532,6 @@ const EXTRA_DB = {
    "speed": 3500,
    "capacity": 1000,
    "price": 6710
-  },
-  {
-   "id": "ssd_crucial_p3_2tb_m_2_nvme_pcie_3_0_3500",
-   "name": "Crucial P3 2TB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 66,
-   "form": "M.2",
-   "iface": "PCIe 3.0",
-   "speed": 3500,
-   "capacity": 2000,
-   "price": 12590
   },
   {
    "id": "ssd_lexar_nm790_500gb_m_2_nvme_pcie_4_0_7400",
@@ -7998,6 +9600,17 @@ const EXTRA_DB = {
    "price": 23700
   },
   {
+   "id": "ssd_adata_legend_800_250gb_m_2_nvme_pcie_4_0_3500",
+   "name": "ADATA Legend 800 250GB M.2 NVMe PCIe 4.0 (3500 МБ/с)",
+   "series": "250 ГБ",
+   "score": 69,
+   "form": "M.2",
+   "iface": "PCIe 4.0",
+   "speed": 3500,
+   "capacity": 250,
+   "price": 1390
+  },
+  {
    "id": "ssd_adata_legend_800_500gb_m_2_nvme_pcie_4_0_3500",
    "name": "ADATA Legend 800 500GB M.2 NVMe PCIe 4.0 (3500 МБ/с)",
    "series": "500 ГБ",
@@ -8018,17 +9631,6 @@ const EXTRA_DB = {
    "speed": 3500,
    "capacity": 1000,
    "price": 7430
-  },
-  {
-   "id": "ssd_adata_legend_800_2tb_m_2_nvme_pcie_4_0_3500",
-   "name": "ADATA Legend 800 2TB M.2 NVMe PCIe 4.0 (3500 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 69,
-   "form": "M.2",
-   "iface": "PCIe 4.0",
-   "speed": 3500,
-   "capacity": 2000,
-   "price": 13940
   },
   {
    "id": "ssd_msi_spatium_m450_500gb_m_2_nvme_pcie_4_0_6000",
@@ -8097,6 +9699,17 @@ const EXTRA_DB = {
    "price": 33240
   },
   {
+   "id": "ssd_seagate_firecuda_530_250gb_m_2_nvme_pcie_4_0_7300",
+   "name": "Seagate FireCuda 530 250GB M.2 NVMe PCIe 4.0 (7300 МБ/с)",
+   "series": "250 ГБ",
+   "score": 87,
+   "form": "M.2",
+   "iface": "PCIe 4.0",
+   "speed": 7300,
+   "capacity": 250,
+   "price": 1670
+  },
+  {
    "id": "ssd_seagate_firecuda_530_500gb_m_2_nvme_pcie_4_0_7300",
    "name": "Seagate FireCuda 530 500GB M.2 NVMe PCIe 4.0 (7300 МБ/с)",
    "series": "500 ГБ",
@@ -8117,17 +9730,6 @@ const EXTRA_DB = {
    "speed": 7300,
    "capacity": 1000,
    "price": 8950
-  },
-  {
-   "id": "ssd_seagate_firecuda_530_2tb_m_2_nvme_pcie_4_0_7300",
-   "name": "Seagate FireCuda 530 2TB M.2 NVMe PCIe 4.0 (7300 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 87,
-   "form": "M.2",
-   "iface": "PCIe 4.0",
-   "speed": 7300,
-   "capacity": 2000,
-   "price": 16790
   },
   {
    "id": "ssd_goodram_irdm_ultimate_500gb_m_2_nvme_pcie_4_0_7300",
@@ -8196,6 +9798,17 @@ const EXTRA_DB = {
    "price": 26010
   },
   {
+   "id": "ssd_kingston_a400_250gb_sata_2_5",
+   "name": "Kingston A400 250GB SATA 2.5\"",
+   "series": "250 ГБ",
+   "score": 55,
+   "form": "2.5\"",
+   "iface": "SATA III",
+   "speed": 550,
+   "capacity": 250,
+   "price": 890
+  },
+  {
    "id": "ssd_kingston_a400_500gb_sata_2_5",
    "name": "Kingston A400 500GB SATA 2.5\"",
    "series": "500 ГБ",
@@ -8216,6 +9829,17 @@ const EXTRA_DB = {
    "speed": 550,
    "capacity": 1000,
    "price": 4790
+  },
+  {
+   "id": "ssd_crucial_bx500_250gb_sata_2_5",
+   "name": "Crucial BX500 250GB SATA 2.5\"",
+   "series": "250 ГБ",
+   "score": 57,
+   "form": "2.5\"",
+   "iface": "SATA III",
+   "speed": 540,
+   "capacity": 250,
+   "price": 920
   },
   {
    "id": "ssd_crucial_bx500_500gb_sata_2_5",
@@ -8240,6 +9864,17 @@ const EXTRA_DB = {
    "price": 4950
   },
   {
+   "id": "ssd_samsung_870_evo_250gb_sata_2_5",
+   "name": "Samsung 870 EVO 250GB SATA 2.5\"",
+   "series": "250 ГБ",
+   "score": 66,
+   "form": "2.5\"",
+   "iface": "SATA III",
+   "speed": 560,
+   "capacity": 250,
+   "price": 1070
+  },
+  {
    "id": "ssd_samsung_870_evo_500gb_sata_2_5",
    "name": "Samsung 870 EVO 500GB SATA 2.5\"",
    "series": "500 ГБ",
@@ -8262,6 +9897,17 @@ const EXTRA_DB = {
    "price": 5750
   },
   {
+   "id": "ssd_transcend_pcie_ssd_230s_250gb_m_2_nvme_pcie_3_0_3300",
+   "name": "Transcend PCIe SSD 230S 250GB M.2 NVMe PCIe 3.0 (3300 МБ/с)",
+   "series": "250 ГБ",
+   "score": 68,
+   "form": "M.2",
+   "iface": "PCIe 3.0",
+   "speed": 3300,
+   "capacity": 250,
+   "price": 1280
+  },
+  {
    "id": "ssd_transcend_pcie_ssd_230s_500gb_m_2_nvme_pcie_3_0_3300",
    "name": "Transcend PCIe SSD 230S 500GB M.2 NVMe PCIe 3.0 (3300 МБ/с)",
    "series": "500 ГБ",
@@ -8282,17 +9928,6 @@ const EXTRA_DB = {
    "speed": 3300,
    "capacity": 1000,
    "price": 6870
-  },
-  {
-   "id": "ssd_transcend_pcie_ssd_230s_2tb_m_2_nvme_pcie_3_0_3300",
-   "name": "Transcend PCIe SSD 230S 2TB M.2 NVMe PCIe 3.0 (3300 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 68,
-   "form": "M.2",
-   "iface": "PCIe 3.0",
-   "speed": 3300,
-   "capacity": 2000,
-   "price": 12890
   },
   {
    "id": "ssd_apacer_as2280q4_500gb_m_2_nvme_pcie_4_0_5000",
@@ -8361,6 +9996,17 @@ const EXTRA_DB = {
    "price": 30340
   },
   {
+   "id": "ssd_colorful_cn600_250gb_m_2_nvme_pcie_3_0_3500",
+   "name": "Colorful CN600 250GB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
+   "series": "250 ГБ",
+   "score": 61,
+   "form": "M.2",
+   "iface": "PCIe 3.0",
+   "speed": 3500,
+   "capacity": 250,
+   "price": 1190
+  },
+  {
    "id": "ssd_colorful_cn600_500gb_m_2_nvme_pcie_3_0_3500",
    "name": "Colorful CN600 500GB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
    "series": "500 ГБ",
@@ -8381,17 +10027,6 @@ const EXTRA_DB = {
    "speed": 3500,
    "capacity": 1000,
    "price": 6390
-  },
-  {
-   "id": "ssd_colorful_cn600_2tb_m_2_nvme_pcie_3_0_3500",
-   "name": "Colorful CN600 2TB M.2 NVMe PCIe 3.0 (3500 МБ/с)",
-   "series": "2 ТБ+",
-   "score": 61,
-   "form": "M.2",
-   "iface": "PCIe 3.0",
-   "speed": 3500,
-   "capacity": 2000,
-   "price": 11990
   },
   {
    "id": "ssd_wd_green_sn350_500gb_m_2_nvme_pcie_3_0_3200",
@@ -8458,6 +10093,17 @@ const EXTRA_DB = {
    "speed": 3300,
    "capacity": 4000,
    "price": 25430
+  },
+  {
+   "id": "ssd_transcend_ssd230s_250gb_sata_2_5",
+   "name": "Transcend SSD230S 250GB SATA 2.5\"",
+   "series": "250 ГБ",
+   "score": 56,
+   "form": "2.5\"",
+   "iface": "SATA III",
+   "speed": 560,
+   "capacity": 250,
+   "price": 920
   },
   {
    "id": "ssd_transcend_ssd230s_500gb_sata_2_5",
@@ -9387,6 +11033,17 @@ const EXTRA_DB = {
    "price": 3280
   },
   {
+   "id": "psu_chieftec_core_bbs_600s_850w_80_bronze",
+   "name": "Chieftec Core BBS-600S 850W 80+ Bronze",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "Chieftec",
+   "score": 47,
+   "price": 3710
+  },
+  {
    "id": "psu_chieftec_gps_700a8_650w_80_bronze",
    "name": "Chieftec GPS-700A8 650W 80+ Bronze",
    "series": "600-650 Вт",
@@ -9418,6 +11075,17 @@ const EXTRA_DB = {
    "maker": "Chieftec",
    "score": 47,
    "price": 3830
+  },
+  {
+   "id": "psu_chieftec_gps_700a8_1000w_80_bronze",
+   "name": "Chieftec GPS-700A8 1000W 80+ Bronze",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "Chieftec",
+   "score": 48,
+   "price": 4510
   },
   {
    "id": "psu_chieftec_atmos_cpx_750fc_750w_80_gold_full_modular",
@@ -9453,6 +11121,17 @@ const EXTRA_DB = {
    "price": 8040
   },
   {
+   "id": "psu_chieftec_atmos_cpx_750fc_600w_80_gold_full_modular",
+   "name": "Chieftec Atmos CPX-750FC 600W 80+ Gold Full Modular",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Chieftec",
+   "score": 61,
+   "price": 4830
+  },
+  {
    "id": "psu_seasonic_focus_gx_550w_80_gold_full_modular",
    "name": "Seasonic Focus GX 550W 80+ Gold Full Modular",
    "series": "450-550 Вт",
@@ -9484,6 +11163,17 @@ const EXTRA_DB = {
    "maker": "Seasonic",
    "score": 62,
    "price": 6620
+  },
+  {
+   "id": "psu_seasonic_focus_gx_850w_80_gold_full_modular",
+   "name": "Seasonic Focus GX 850W 80+ Gold Full Modular",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Seasonic",
+   "score": 63,
+   "price": 7510
   },
   {
    "id": "psu_seasonic_focus_px_650w_80_platinum_full_modular",
@@ -9519,6 +11209,17 @@ const EXTRA_DB = {
    "price": 11280
   },
   {
+   "id": "psu_seasonic_focus_px_1000w_80_platinum_full_modular",
+   "name": "Seasonic Focus PX 1000W 80+ Platinum Full Modular",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Platinum",
+   "modular": "full",
+   "maker": "Seasonic",
+   "score": 74,
+   "price": 13270
+  },
+  {
    "id": "psu_seasonic_core_gc_750w_80_bronze",
    "name": "Seasonic Core GC 750W 80+ Bronze",
    "series": "750-850 Вт",
@@ -9550,6 +11251,17 @@ const EXTRA_DB = {
    "maker": "Seasonic",
    "score": 48,
    "price": 4140
+  },
+  {
+   "id": "psu_seasonic_core_gc_600w_80_bronze",
+   "name": "Seasonic Core GC 600W 80+ Bronze",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "Seasonic",
+   "score": 45,
+   "price": 2480
   },
   {
    "id": "psu_corsair_rm650e_550w_80_gold_full_modular",
@@ -9585,6 +11297,17 @@ const EXTRA_DB = {
    "price": 6390
   },
   {
+   "id": "psu_corsair_rm650e_850w_80_gold_full_modular",
+   "name": "Corsair RM650e 850W 80+ Gold Full Modular",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Corsair",
+   "score": 63,
+   "price": 7240
+  },
+  {
    "id": "psu_corsair_rm850x_650w_80_gold_full_modular",
    "name": "Corsair RM850x 650W 80+ Gold Full Modular",
    "series": "600-650 Вт",
@@ -9616,6 +11339,17 @@ const EXTRA_DB = {
    "maker": "Corsair",
    "score": 63,
    "price": 7710
+  },
+  {
+   "id": "psu_corsair_rm850x_1000w_80_gold_full_modular",
+   "name": "Corsair RM850x 1000W 80+ Gold Full Modular",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Corsair",
+   "score": 64,
+   "price": 9070
   },
   {
    "id": "psu_corsair_cv550_750w_80_bronze",
@@ -9651,6 +11385,17 @@ const EXTRA_DB = {
    "price": 4050
   },
   {
+   "id": "psu_corsair_cv550_600w_80_bronze",
+   "name": "Corsair CV550 600W 80+ Bronze",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "Corsair",
+   "score": 45,
+   "price": 2430
+  },
+  {
    "id": "psu_corsair_rme_series_550w_80_gold_full_modular",
    "name": "Corsair RMe Series 550W 80+ Gold Full Modular",
    "series": "450-550 Вт",
@@ -9682,6 +11427,17 @@ const EXTRA_DB = {
    "maker": "Corsair",
    "score": 62,
    "price": 6500
+  },
+  {
+   "id": "psu_corsair_rme_series_850w_80_gold_full_modular",
+   "name": "Corsair RMe Series 850W 80+ Gold Full Modular",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Corsair",
+   "score": 63,
+   "price": 7370
   },
   {
    "id": "psu_be_quiet_system_power_10_650w_80_bronze",
@@ -9717,6 +11473,17 @@ const EXTRA_DB = {
    "price": 3710
   },
   {
+   "id": "psu_be_quiet_system_power_10_1000w_80_bronze",
+   "name": "be quiet! System Power 10 1000W 80+ Bronze",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "be quiet!",
+   "score": 48,
+   "price": 4370
+  },
+  {
    "id": "psu_be_quiet_pure_power_12m_750w_80_gold_full_modular",
    "name": "be quiet! Pure Power 12M 750W 80+ Gold Full Modular",
    "series": "750-850 Вт",
@@ -9748,6 +11515,17 @@ const EXTRA_DB = {
    "maker": "be quiet!",
    "score": 64,
    "price": 8830
+  },
+  {
+   "id": "psu_be_quiet_pure_power_12m_600w_80_gold_full_modular",
+   "name": "be quiet! Pure Power 12M 600W 80+ Gold Full Modular",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "be quiet!",
+   "score": 61,
+   "price": 5300
   },
   {
    "id": "psu_be_quiet_dark_power_13_550w_80_titanium_full_modular",
@@ -9783,6 +11561,17 @@ const EXTRA_DB = {
    "price": 15500
   },
   {
+   "id": "psu_be_quiet_dark_power_13_850w_80_titanium_full_modular",
+   "name": "be quiet! Dark Power 13 850W 80+ Titanium Full Modular",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Titanium",
+   "modular": "full",
+   "maker": "be quiet!",
+   "score": 83,
+   "price": 17570
+  },
+  {
    "id": "psu_thermaltake_smart_bm3_650w_80_bronze",
    "name": "Thermaltake Smart BM3 650W 80+ Bronze",
    "series": "600-650 Вт",
@@ -9814,6 +11603,17 @@ const EXTRA_DB = {
    "maker": "Thermaltake",
    "score": 47,
    "price": 3520
+  },
+  {
+   "id": "psu_thermaltake_smart_bm3_1000w_80_bronze",
+   "name": "Thermaltake Smart BM3 1000W 80+ Bronze",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Bronze",
+   "modular": "part",
+   "maker": "Thermaltake",
+   "score": 48,
+   "price": 4140
   },
   {
    "id": "psu_thermaltake_toughpower_gf3_750w_80_gold_full_modular",
@@ -9849,6 +11649,17 @@ const EXTRA_DB = {
    "price": 8670
   },
   {
+   "id": "psu_thermaltake_toughpower_gf3_600w_80_gold_full_modular",
+   "name": "Thermaltake Toughpower GF3 600W 80+ Gold Full Modular",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Thermaltake",
+   "score": 61,
+   "price": 5200
+  },
+  {
    "id": "psu_cooler_master_mwe_bronze_v2_550w_80_bronze",
    "name": "Cooler Master MWE Bronze V2 550W 80+ Bronze",
    "series": "450-550 Вт",
@@ -9880,6 +11691,17 @@ const EXTRA_DB = {
    "maker": "Cooler Master",
    "score": 46,
    "price": 3170
+  },
+  {
+   "id": "psu_cooler_master_mwe_bronze_v2_850w_80_bronze",
+   "name": "Cooler Master MWE Bronze V2 850W 80+ Bronze",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "Cooler Master",
+   "score": 47,
+   "price": 3600
   },
   {
    "id": "psu_cooler_master_mwe_gold_850_v2_650w_80_gold_full_modular",
@@ -9915,6 +11737,17 @@ const EXTRA_DB = {
    "price": 7040
   },
   {
+   "id": "psu_cooler_master_mwe_gold_850_v2_1000w_80_gold_full_modular",
+   "name": "Cooler Master MWE Gold 850 V2 1000W 80+ Gold Full Modular",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Cooler Master",
+   "score": 64,
+   "price": 8280
+  },
+  {
    "id": "psu_deepcool_pk600d_750w_80_bronze",
    "name": "DeepCool PK600D 750W 80+ Bronze",
    "series": "750-850 Вт",
@@ -9946,6 +11779,17 @@ const EXTRA_DB = {
    "maker": "DeepCool",
    "score": 48,
    "price": 4050
+  },
+  {
+   "id": "psu_deepcool_pk600d_600w_80_bronze",
+   "name": "DeepCool PK600D 600W 80+ Bronze",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "DeepCool",
+   "score": 45,
+   "price": 2430
   },
   {
    "id": "psu_deepcool_px1000g_550w_80_gold_full_modular",
@@ -9981,6 +11825,17 @@ const EXTRA_DB = {
    "price": 6390
   },
   {
+   "id": "psu_deepcool_px1000g_850w_80_gold_full_modular",
+   "name": "DeepCool PX1000G 850W 80+ Gold Full Modular",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "DeepCool",
+   "score": 63,
+   "price": 7240
+  },
+  {
    "id": "psu_gigabyte_ud750gm_pg5_650w_80_gold_full_modular",
    "name": "Gigabyte UD750GM PG5 650W 80+ Gold Full Modular",
    "series": "600-650 Вт",
@@ -10012,6 +11867,17 @@ const EXTRA_DB = {
    "maker": "Gigabyte",
    "score": 63,
    "price": 6900
+  },
+  {
+   "id": "psu_gigabyte_ud750gm_pg5_1000w_80_gold_full_modular",
+   "name": "Gigabyte UD750GM PG5 1000W 80+ Gold Full Modular",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Gigabyte",
+   "score": 64,
+   "price": 8120
   },
   {
    "id": "psu_gigabyte_p650g_pg5_750w_80_gold_atx_3_1",
@@ -10047,6 +11913,17 @@ const EXTRA_DB = {
    "price": 7080
   },
   {
+   "id": "psu_gigabyte_p650g_pg5_600w_80_gold",
+   "name": "Gigabyte P650G PG5 600W 80+ Gold",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Gold",
+   "modular": "part",
+   "maker": "Gigabyte",
+   "score": 61,
+   "price": 4250
+  },
+  {
    "id": "psu_asus_prime_750w_gold_550w_80_gold_full_modular",
    "name": "ASUS Prime 750W Gold 550W 80+ Gold Full Modular",
    "series": "450-550 Вт",
@@ -10078,6 +11955,17 @@ const EXTRA_DB = {
    "maker": "ASUS",
    "score": 62,
    "price": 6500
+  },
+  {
+   "id": "psu_asus_prime_750w_gold_850w_80_gold_full_modular",
+   "name": "ASUS Prime 750W Gold 850W 80+ Gold Full Modular",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "ASUS",
+   "score": 63,
+   "price": 7370
   },
   {
    "id": "psu_asus_tuf_gaming_850g_evo_650w_80_gold_full_modular",
@@ -10113,6 +12001,17 @@ const EXTRA_DB = {
    "price": 7910
   },
   {
+   "id": "psu_asus_tuf_gaming_850g_evo_1000w_80_gold_full_modular",
+   "name": "ASUS TUF Gaming 850G EVO 1000W 80+ Gold Full Modular",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "ASUS",
+   "score": 64,
+   "price": 9300
+  },
+  {
    "id": "psu_msi_mag_a850gl_pcie5_750w_80_gold_full_modular",
    "name": "MSI MAG A850GL PCIE5 750W 80+ Gold Full Modular",
    "series": "750-850 Вт",
@@ -10144,6 +12043,17 @@ const EXTRA_DB = {
    "maker": "MSI",
    "score": 64,
    "price": 8360
+  },
+  {
+   "id": "psu_msi_mag_a850gl_pcie5_600w_80_gold_full_modular",
+   "name": "MSI MAG A850GL PCIE5 600W 80+ Gold Full Modular",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "MSI",
+   "score": 61,
+   "price": 5010
   },
   {
    "id": "psu_msi_mag_a650bn_550w_80_bronze",
@@ -10179,6 +12089,17 @@ const EXTRA_DB = {
    "price": 3100
   },
   {
+   "id": "psu_msi_mag_a650bn_850w_80_bronze",
+   "name": "MSI MAG A650BN 850W 80+ Bronze",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "MSI",
+   "score": 47,
+   "price": 3520
+  },
+  {
    "id": "psu_xpg_core_reactor_ii_750_650w_80_gold_full_modular",
    "name": "XPG Core Reactor II 750 650W 80+ Gold Full Modular",
    "series": "600-650 Вт",
@@ -10210,6 +12131,17 @@ const EXTRA_DB = {
    "maker": "XPG",
    "score": 63,
    "price": 7240
+  },
+  {
+   "id": "psu_xpg_core_reactor_ii_750_1000w_80_gold_full_modular",
+   "name": "XPG Core Reactor II 750 1000W 80+ Gold Full Modular",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "XPG",
+   "score": 64,
+   "price": 8510
   },
   {
    "id": "psu_fsp_hydro_g_pro_850_750w_80_gold_full_modular",
@@ -10245,6 +12177,17 @@ const EXTRA_DB = {
    "price": 8830
   },
   {
+   "id": "psu_fsp_hydro_g_pro_850_600w_80_gold_full_modular",
+   "name": "FSP Hydro G Pro 850 600W 80+ Gold Full Modular",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "FSP",
+   "score": 61,
+   "price": 5300
+  },
+  {
    "id": "psu_fsp_hydro_k_pro_750_550w_80_bronze",
    "name": "FSP Hydro K Pro 750 550W 80+ Bronze",
    "series": "450-550 Вт",
@@ -10276,6 +12219,17 @@ const EXTRA_DB = {
    "maker": "FSP",
    "score": 46,
    "price": 3170
+  },
+  {
+   "id": "psu_fsp_hydro_k_pro_750_850w_80_bronze",
+   "name": "FSP Hydro K Pro 750 850W 80+ Bronze",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Bronze",
+   "modular": "part",
+   "maker": "FSP",
+   "score": 47,
+   "price": 3600
   },
   {
    "id": "psu_aerocool_kcas_plus_700_650w_80_bronze",
@@ -10311,6 +12265,17 @@ const EXTRA_DB = {
    "price": 3320
   },
   {
+   "id": "psu_aerocool_kcas_plus_700_1000w_80_bronze",
+   "name": "AeroCool KCAS Plus 700 1000W 80+ Bronze",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "AeroCool",
+   "score": 48,
+   "price": 3910
+  },
+  {
    "id": "psu_super_flower_leadex_iii_850_750w_80_gold_full_modular",
    "name": "Super Flower Leadex III 850 750W 80+ Gold Full Modular",
    "series": "750-850 Вт",
@@ -10342,6 +12307,17 @@ const EXTRA_DB = {
    "maker": "Super Flower",
    "score": 64,
    "price": 8830
+  },
+  {
+   "id": "psu_super_flower_leadex_iii_850_600w_80_gold_full_modular",
+   "name": "Super Flower Leadex III 850 600W 80+ Gold Full Modular",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Super Flower",
+   "score": 61,
+   "price": 5300
   },
   {
    "id": "psu_sama_g750_550w_80_gold",
@@ -10377,6 +12353,17 @@ const EXTRA_DB = {
    "price": 5150
   },
   {
+   "id": "psu_sama_g750_850w_80_gold_atx_3_1",
+   "name": "SAMA G750 850W 80+ Gold ATX 3.1",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Gold",
+   "modular": "part",
+   "maker": "SAMA",
+   "score": 63,
+   "price": 5830
+  },
+  {
    "id": "psu_delta_gps_650fb_650w_80_bronze",
    "name": "Delta GPS-650FB 650W 80+ Bronze",
    "series": "600-650 Вт",
@@ -10408,6 +12395,17 @@ const EXTRA_DB = {
    "maker": "Delta",
    "score": 47,
    "price": 3520
+  },
+  {
+   "id": "psu_delta_gps_650fb_1000w_80_bronze",
+   "name": "Delta GPS-650FB 1000W 80+ Bronze",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "Delta",
+   "score": 48,
+   "price": 4140
   },
   {
    "id": "psu_1st_player_dk_premium_700_750w_80_bronze",
@@ -10443,6 +12441,17 @@ const EXTRA_DB = {
    "price": 4050
   },
   {
+   "id": "psu_1st_player_dk_premium_700_600w_80_bronze",
+   "name": "1st Player DK Premium 700 600W 80+ Bronze",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Bronze",
+   "modular": "part",
+   "maker": "1st Player",
+   "score": 45,
+   "price": 2430
+  },
+  {
    "id": "psu_gamdias_kratos_e1_600_550w_80_bronze",
    "name": "Gamdias Kratos E1 600 550W 80+ Bronze",
    "series": "450-550 Вт",
@@ -10474,6 +12483,17 @@ const EXTRA_DB = {
    "maker": "Gamdias",
    "score": 46,
    "price": 2970
+  },
+  {
+   "id": "psu_gamdias_kratos_e1_600_850w_80_bronze",
+   "name": "Gamdias Kratos E1 600 850W 80+ Bronze",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "Gamdias",
+   "score": 47,
+   "price": 3360
   },
   {
    "id": "psu_segotep_gp750_650w_80_gold",
@@ -10509,6 +12529,17 @@ const EXTRA_DB = {
    "price": 5830
   },
   {
+   "id": "psu_segotep_gp750_1000w_80_gold_atx_3_1",
+   "name": "Segotep GP750 1000W 80+ Gold ATX 3.1",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Gold",
+   "modular": "part",
+   "maker": "Segotep",
+   "score": 64,
+   "price": 6860
+  },
+  {
    "id": "psu_xilence_performance_a_750_750w_80_bronze",
    "name": "Xilence Performance A+ 750 750W 80+ Bronze",
    "series": "750-850 Вт",
@@ -10540,6 +12571,17 @@ const EXTRA_DB = {
    "maker": "Xilence",
    "score": 48,
    "price": 4000
+  },
+  {
+   "id": "psu_xilence_performance_a_750_600w_80_bronze",
+   "name": "Xilence Performance A+ 750 600W 80+ Bronze",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Bronze",
+   "modular": "none",
+   "maker": "Xilence",
+   "score": 45,
+   "price": 2400
   },
   {
    "id": "psu_zalman_gigamax_ii_750_550w_80_bronze",
@@ -10575,6 +12617,17 @@ const EXTRA_DB = {
    "price": 3100
   },
   {
+   "id": "psu_zalman_gigamax_ii_750_850w_80_bronze",
+   "name": "Zalman GigaMax II 750 850W 80+ Bronze",
+   "series": "750-850 Вт",
+   "watts": 850,
+   "cert": "Bronze",
+   "modular": "part",
+   "maker": "Zalman",
+   "score": 47,
+   "price": 3520
+  },
+  {
    "id": "psu_silverstone_strider_750_650w_80_gold_full_modular",
    "name": "SilverStone Strider 750 650W 80+ Gold Full Modular",
    "series": "600-650 Вт",
@@ -10608,6 +12661,17 @@ const EXTRA_DB = {
    "price": 7370
   },
   {
+   "id": "psu_silverstone_strider_750_1000w_80_gold_full_modular",
+   "name": "SilverStone Strider 750 1000W 80+ Gold Full Modular",
+   "series": "1000+ Вт",
+   "watts": 1000,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "SilverStone",
+   "score": 64,
+   "price": 8670
+  },
+  {
    "id": "psu_enhance_enp_7660b_750w_80_gold_full_modular",
    "name": "Enhance ENP-7660B 750W 80+ Gold Full Modular",
    "series": "750-850 Вт",
@@ -10639,6 +12703,17 @@ const EXTRA_DB = {
    "maker": "Enhance",
    "score": 64,
    "price": 8280
+  },
+  {
+   "id": "psu_enhance_enp_7660b_600w_80_gold_full_modular",
+   "name": "Enhance ENP-7660B 600W 80+ Gold Full Modular",
+   "series": "600-650 Вт",
+   "watts": 600,
+   "cert": "Gold",
+   "modular": "full",
+   "maker": "Enhance",
+   "score": 61,
+   "price": 4970
   }
  ],
  "case": [
