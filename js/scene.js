@@ -254,12 +254,21 @@ const Scene = (() => {
     const cooler = getPart('cooler', state.build.cooler);
     const psu = getPart('psu', state.build.psu);
     const kase = getPart('case', state.build.case);
+    const ssd = getPart('ssd', state.build.ssd);
     const rgb = state.rgb;
     const stress = state.modes.stress;
     const xray = state.modes.xray;
     const ex = explodeAnim;
 
-    const CW = 225, CH = 470, CD = 450;
+    /* габариты и стиль корпуса — из выбранной детали */
+    const caseWhite = /white|белый/i.test(kase.name || '');
+    const CW = Math.round(Math.max(205, Math.min(242, 205 + ((kase.maxGpu || 330) - 300) / 155 * 37)));
+    const CD = Math.round(Math.max(400, Math.min(472, 400 + ((kase.maxGpu || 330) - 300) / 155 * 72)));
+    const CH = 452 + (kase.rad >= 360 ? 18 : 0) + (kase.style === 'aquarium' ? 12 : 0);
+    const frameCol = caseWhite ? '#aebdd2' : '#252b36';
+    const backCol = caseWhite ? '#93a6bd' : '#1e2430';
+    const panelCol = caseWhite ? '#c3cedd' : '#20262f';
+    const caseStyle = kase.style || 'mesh';
 
     /* тень на полу */
     const sp = [[-CW / 2, -CH / 2 - 8, -CD / 2], [CW / 2, -CH / 2 - 8, -CD / 2], [CW / 2, -CH / 2 - 8, CD / 2], [-CW / 2, -CH / 2 - 8, CD / 2]].map(project);
@@ -280,22 +289,34 @@ const Scene = (() => {
     }));
 
     /* каркас корпуса */
-    const frame = '#252b36';
+    const frame = frameCol;
     box(0, -CH / 2, 0, CW, 12, CD, frame);
     box(0, CH / 2, 0, CW, 12, CD, frame);
-    box(0, 0, -CD / 2 + 4, CW, CH, 10, '#1e2430');
-    box(-CW / 2 + 5, 0, 0, 10, CH - 12, CD, '#20262f');
-    box(-CW / 2 + 14, 6, 0, 8, 330, 250, '#1a2029');
+    box(0, 0, -CD / 2 + 4, CW, CH, 10, backCol);
+    box(-CW / 2 + 5, 0, 0, 10, CH - 12, CD, panelCol);
+    box(-CW / 2 + 14, 6, 0, 8, 330, 250, caseWhite ? '#8b9db4' : '#1a2029');
+    // лого-подсветка на задней стенке (видна под стеклом/сбоку)
+    quadAt(-CW / 2 + 19, 168, -30, 46, 7, 'x', rgb, { flat: true, emissive: true, alpha: 0.55 });
 
     const frontZ = CD / 2 - 4;
-    box(0, CH / 2 - 5, frontZ, CW, 10, 10, '#20262f');
-    box(0, -CH / 2 + 5, frontZ, CW, 10, 10, '#20262f');
-    box(-CW / 2 + 5, 0, frontZ, 10, CH, 10, '#20262f');
-    box(CW / 2 - 5, 0, frontZ, 10, CH, 10, '#20262f');
-    for (let i = 0; i < 10; i++) {
-      const yy = -CH / 2 + 40 + i * (CH - 80) / 9;
-      quadAt(0, yy, frontZ - 3, CW - 26, 3, 'z', kase.style === 'mesh' ? '#2c3542' : '#1c222c', { flat: true, alpha: 0.85 });
+    box(0, CH / 2 - 5, frontZ, CW, 10, 10, panelCol);
+    box(0, -CH / 2 + 5, frontZ, CW, 10, 10, panelCol);
+    box(-CW / 2 + 5, 0, frontZ, 10, CH, 10, panelCol);
+    box(CW / 2 - 5, 0, frontZ, 10, CH, 10, panelCol);
+    if (caseStyle === 'mesh') {
+      const slatCol = caseWhite ? '#7e90a8' : '#2c3542';
+      for (let i = 0; i < 16; i++) {
+        const yy = -CH / 2 + 34 + i * (CH - 68) / 15;
+        quadAt(0, yy, frontZ - 3, CW - 26, 4, 'z', slatCol, { flat: true, alpha: 0.9 });
+      }
+    } else if (caseStyle === 'solid') {
+      box(0, 0, frontZ + 2, CW - 10, CH - 14, 5, panelCol);
+      for (let i = 0; i < 6; i++) {
+        quadAt(0, -CH / 2 + 52 + i * 9, frontZ + 5, CW - 60, 3, 'z', caseWhite ? '#8b9db4' : '#12161f', { flat: true, alpha: 0.9 });
+      }
+      quadAt(0, CH / 2 - 42, frontZ + 5.5, 54, 6, 'z', rgb, { flat: true, emissive: true, alpha: 0.75 });
     }
+    /* верхняя решётка + IO-панель спереди сверху */
 
     /* верхняя решётка */
     for (let i = 0; i < 6; i++) {
@@ -308,8 +329,11 @@ const Scene = (() => {
     partTag = 'psu';
     const psuY = -CH / 2 + 50;
     const psuZ = -CD / 2 + 82;
-    box(20, psuY, psuZ, 150, 86, 160, '#2a3140');
-    box(20, psuY + 40, psuZ, 150, 4, 160, '#353d4b');
+    const psuLen = psu.watts >= 1000 ? 172 : psu.watts >= 850 ? 163 : 150;
+    box(20, psuY, psuZ, 150, 86, psuLen, caseWhite ? '#39424f' : '#2a3140');
+    box(20, psuY + 40, psuZ, 150, 4, psuLen, caseWhite ? '#4a5568' : '#353d4b');
+    const certName = (psu.cert || ((psu.name || '').match(/(Bronze|Gold|Platinum|Titanium)/i) || [])[1] || '').toLowerCase();
+    const certCol = { bronze: '#b0793b', gold: '#d4af37', platinum: '#c0c8d0', titanium: '#7dd3fc' }[certName] || rgb;
     quadAt(20, psuY + 30, psuZ - 81, 120, 22, 'z', '#171c25', { flat: true, alpha: 0.9 });
     for (let i = 0; i < 4; i++) quadAt(20 + (i - 1.5) * 18, psuY + 30, psuZ - 81, 11, 9, 'z', '#0c1016', { flat: true });
     hitBox(meta('psu', psu.name, '36°C', psu.watts + ' Вт', fmtPrice(psu.price)), 20, psuY, psuZ, 150, 86, 160);
@@ -317,14 +341,21 @@ const Scene = (() => {
     // кожух БП: закрывает нижнюю секцию и прячет кабели
     box(0, -CH / 2 + 50, 0, CW - 22, 100, CD - 12, '#1a212b');
     quadAt(0, -CH / 2 + 100.5, 0, CW - 26, CD - 20, 'y', '#242c38', { flat: true });
-    quadAt(CW / 2 - 11.5, -CH / 2 + 58, 0, CD - 40, 5, 'x', rgb, { flat: true, emissive: true, alpha: 0.5 });
+    quadAt(CW / 2 - 11.5, -CH / 2 + 58, 0, CD - 40, 5, 'x', certCol, { flat: true, emissive: true, alpha: 0.8 });
     quadAt(CW / 2 - 11.5, -CH / 2 + 72, 0, 120, 3, 'x', '#0e131b', { flat: true, alpha: 0.8 });
 
     /* материнская плата */
     partTag = 'mb';
     const mbX = -CW / 2 + 18;
-    box(mbX, 8, 4, 6, 305, 244, '#243244');
-    quadAt(mbX + 3.2, 8, 4, 300, 238, 'x', '#1a2331', { flat: true, alpha: 0.55 });
+    const mbForm = (mb.form || 'ATX').toLowerCase();
+    const mbH = mbForm.includes('itx') ? 196 : mbForm.includes('matx') || mbForm.includes('m-atx') ? 252 : 305;
+    const mbD = mbForm.includes('itx') ? 196 : 244;
+    const mbCY = mbForm.includes('itx') ? 40 : mbForm.includes('matx') ? 20 : 8;
+    const mbPalette = ['#243244', '#1f2a3a', '#262033', '#1d2b26', '#2b2333'];
+    let mbSeed = 0; for (const ch of (mb.name || '')) mbSeed += ch.charCodeAt(0);
+    const mbCol = mbPalette[mbSeed % mbPalette.length];
+    box(mbX, mbCY, 4, 6, mbH, mbD, mbCol);
+    quadAt(mbX + 3.2, mbCY, 4, mbD - 6, mbH - 6, 'x', '#1a2331', { flat: true, alpha: 0.55 });
     box(mbX + 10, 150, -70, 20, 26, 96, '#333c4c');
     box(mbX + 10, 105, -104, 20, 100, 18, '#333c4c');
     box(mbX + 10, -68, 66, 16, 58, 68, '#2e3746');
@@ -333,7 +364,7 @@ const Scene = (() => {
     quadAt(mbX + 23.5, 105, -104, 8, 82, 'x', rgb, { flat: true, emissive: true, alpha: 0.55 });
     quadAt(mbX + 18.5, -68, 66, 42, 22, 'x', '#3d4759', { flat: true, alpha: 0.9 });
     [-30, -76, -122].forEach(sy => quadAt(mbX + 8, sy, -30, 92, 5, 'x', '#aab4c4', { flat: true }));
-    hitBox(meta('mb', mb.name, '38°C', '25 Вт', fmtPrice(mb.price)), mbX + 6, 8, 4, 20, 305, 244);
+    hitBox(meta('mb', mb.name, '38°C', '25 Вт', fmtPrice(mb.price)), mbX + 6, mbCY, 4, 20, mbH, mbD);
 
     /* процессор */
     partTag = 'cpu';
@@ -342,7 +373,7 @@ const Scene = (() => {
     const cpuZ = -52;
     box(cpuX, cpuY, cpuZ, 8, 52, 52, '#232a36');
     box(cpuX + 7, cpuY, cpuZ, 6, 44, 44, '#c3cddb');
-    quadAt(cpuX + 10.2, cpuY, cpuZ, 30, 30, 'x', '#8e9aab', { flat: true });
+    quadAt(cpuX + 10.2, cpuY, cpuZ, 30, 30, 'x', /x3d/i.test(cpu.name || '') ? '#d99a63' : '#8e9aab', { flat: true });
     hitBox(meta('cpu', cpu.name, stress ? '79°C' : '42°C', cpu.tdp + ' Вт', fmtPrice(cpu.price)), cpuX, cpuY, cpuZ, 24, 56, 56);
 
     /* память */
@@ -353,7 +384,8 @@ const Scene = (() => {
     for (let s = 0; s < Math.min(ram.sticks, 4); s++) {
       const z = 12 + s * 11;
       box(ramX, 52, z, 30, stickH, 6, ramCol);
-      quadAt(ramX, 52 + stickH / 2 - 5, z + 3.2, 30, 9, 'z', rgb, { flat: true, emissive: true, alpha: 0.9 });
+      const ramRgb = ram.rgb || /rgb/i.test(ram.name || '');
+      quadAt(ramX, 52 + stickH / 2 - 5, z + 3.2, 30, 9, 'z', ramRgb ? rgb : '#39465c', { flat: true, emissive: !!ramRgb, alpha: 0.9 });
     }
     hitBox(meta('ram', ram.name, '35°C', '8 Вт', fmtPrice(ram.price)), ramX, 52, 24, 32, stickH, 46);
 
@@ -366,7 +398,12 @@ const Scene = (() => {
     const gX = mbX + 74 + gpuExp;
     const gY = -58;
     const gZ = -28;
-    const shroud = gpu.brand === 'amd' ? '#2a2f3b' : gpu.brand === 'nvidia' ? '#252c37' : '#22303d';
+    const gpuSeedStr = (gpu.maker || gpu.name || '');
+    let gpuSeed = 0; for (const ch of gpuSeedStr) gpuSeed += ch.charCodeAt(0);
+    const shroudPalette = gpu.brand === 'amd' ? ['#2a2f3b', '#33272c', '#26303a']
+      : gpu.brand === 'nvidia' ? ['#252c37', '#2c2333', '#1f2c38'] : ['#22303d', '#2b2f38'];
+    const shroud = /white|белый/i.test(gpu.name || '') ? '#c8cfd8' : shroudPalette[gpuSeed % shroudPalette.length];
+    const ledCol = gpu.color || rgb;
 
     box(gX, gY + gH / 2 + 1, gZ, gW, 4, gLen, '#414b5a');
     box(gX, gY, gZ, gW - 2, gH, gLen - 4, shroud);
@@ -377,7 +414,16 @@ const Scene = (() => {
     box(gX, -107, gZ + gLen / 2 - 24, 6, 54, 12, '#2b3341');
     // боковина со стороны стекла: панель + подсветка
     box(gX + gW / 2 - 4, gY, gZ, 6, gH - 6, gLen - 14, '#151a22');
-    quadAt(gX + gW / 2 - 1, gY + gH / 2 - 9, gZ, gLen - 28, 9, 'x', rgb, { flat: true, emissive: true, alpha: 0.95 });
+    quadAt(gX + gW / 2 - 1, gY + gH / 2 - 9, gZ, gLen - 28, 9, 'x', ledCol, { flat: true, emissive: true, alpha: 0.95 });
+    quadAt(gX + gW / 2 - 1, gY - gH / 2 + 12, gZ, gLen - 60, 4, 'x', ledCol, { flat: true, emissive: true, alpha: 0.4 });
+    // кабель питания от разъёма видеокарты вниз к кожуху БП
+    bezierTube(
+      [gX + 16, gY + gH / 2 + 12, gZ + gLen / 2 - 42],
+      [gX + 34, gY + gH / 2 + 42, gZ + gLen / 2 - 30],
+      [CW / 2 - 52, -CH / 2 + 132, gZ + gLen / 2 - 66],
+      [CW / 2 - 40, -CH / 2 + 104, gZ + gLen / 2 - 74],
+      4.5, '#14181f', 12, 5
+    );
     quadAt(gX + gW / 2 - 1, gY - gH / 2 + 6, gZ, gLen - 40, 4, 'x', '#5b6675', { flat: true, alpha: 0.7 });
     for (let i = 0; i < Math.floor(gLen / 30); i++) {
       quadAt(gX, gY + gH / 2 - 4.5, gZ - gLen / 2 + 16 + i * 30, gW - 18, 3, 'y', '#39424f', { flat: true, alpha: 0.75 });
@@ -389,9 +435,47 @@ const Scene = (() => {
     for (let i = 0; i < fanCount; i++) {
       const frac = fanCount === 1 ? 0 : i / (fanCount - 1) - 0.5;
       const fz = gZ + frac * (gLen - fanR * 2.5);
-      fan(gX, gY - gH / 2 - 1, fz, fanR, 'y', rgb, { offset: -1.5, speed: stress ? 1.8 : 1 });
+      fan(gX, gY - gH / 2 - 1, fz, fanR, 'y', ledCol, { offset: -1.5, speed: stress ? 1.8 : 1 });
     }
     hitBox(meta('gpu', gpu.name, stress ? '76°C' : '45°C', gpu.tdp + ' Вт', fmtPrice(gpu.price)), gX, gY, gZ, gW, gH, gLen);
+
+    /* SSD: M.2 на плате (между CPU и GPU) или 2.5" на кожухе */
+    partTag = 'ssd';
+    {
+      const is25 = (ssd.form || '').includes('2.5') || /sata/i.test(ssd.name || '');
+      const capGB = ssd.capacity || (/2\s*ТБ/.test(ssd.series || '') ? 2000 : /1\s*ТБ/.test(ssd.series || '') ? 1000 : 500);
+      if (is25) {
+        box(-34, -CH / 2 + 105, 92, 92, 9, 66, '#1c2534');
+        quadAt(-34, -CH / 2 + 110, 92, 74, 48, 'y', '#2a3648', { flat: true });
+        quadAt(-34, -CH / 2 + 110.5, 92, 74, 10, 'y', rgb, { flat: true, emissive: true, alpha: 0.55 });
+        hitBox(meta('ssd', ssd.name, '33°C', '3 Вт', fmtPrice(ssd.price)), -34, -CH / 2 + 105, 92, 94, 12, 68);
+      } else {
+        const m2Len = capGB >= 4000 ? 148 : capGB >= 2000 ? 120 : capGB >= 1000 ? 96 : 80;
+        const m2Y = Math.max(mbCY - mbH / 2 + 20, -112), m2Z = -30;
+        box(mbX + 15, m2Y, m2Z, 5, 15, m2Len, '#11161f');
+        const chipN = capGB >= 4000 ? 4 : capGB >= 2000 ? 3 : capGB >= 1000 ? 2 : 1;
+        for (let i = 0; i < chipN; i++) {
+          box(mbX + 18.5, m2Y, m2Z - m2Len / 2 + 16 + i * (m2Len - 28) / Math.max(1, chipN), 2.5, 10, 15, '#1e2838');
+        }
+        if ((ssd.speed || 0) >= 7000) {
+          box(mbX + 19.5, m2Y, m2Z, 3, 17, m2Len * 0.72, '#39465c');
+          for (let i = 0; i < 5; i++) {
+            quadAt(mbX + 21.5, m2Y, m2Z - m2Len * 0.3 + i * m2Len * 0.15, 12, 15, 'x', '#2c3543', { flat: true, alpha: 0.9 });
+          }
+        } else {
+          quadAt(mbX + 18, m2Y, m2Z, m2Len * 0.55, 8, 'x', rgb, { flat: true, emissive: true, alpha: 0.5 });
+        }
+        hitBox(meta('ssd', ssd.name, '41°C', '7 Вт', fmtPrice(ssd.price)), mbX + 16, m2Y, m2Z, 10, 20, m2Len);
+      }
+    }
+    // кабель 24-pin: кожух БП -> правый край платы
+    bezierTube(
+      [CW / 2 - 44, -CH / 2 + 104, 84],
+      [CW / 2 - 66, -CH / 2 + 150, 96],
+      [mbX + 88, -84, 96],
+      [mbX + 13, -18, 74],
+      5, '#14181f', 12, 5
+    );
 
     /* охлаждение */
     partTag = 'cooler';
@@ -403,26 +487,38 @@ const Scene = (() => {
       for (let i = 0; i < 4; i++) {
         box(cpuX + 18, cpuY + 6, cpuZ - 12 + i * 8, 44, 4, 4, '#b9a37a', { flat: true, alpha: coolAlpha });
       }
-      box(cpuX + 72, tY, tZ, 118, 158, 128, '#4a5568', { alpha: coolAlpha });
-      for (let i = 0; i < 8; i++) {
-        box(cpuX + 72, tY - 68 + i * 18, tZ, 120, 3, 130, '#3a4452', { flat: true, alpha: coolAlpha * 0.9 });
+      const towers = cooler.towers || (/620|d15|phantom|peerless|dual|секц|frozn a620|hyper 620/i.test(cooler.name || '') ? 2 : 1);
+      const towerD = towers === 2 ? 152 : 128;
+      const towerCols = towers === 2 ? ['#4a5568', '#424e5e'] : ['#4a5568'];
+      towerCols.forEach((tc, ti) => {
+        const tz = tZ + (towers === 2 ? (ti === 0 ? -38 : 38) : 0);
+        const td = towers === 2 ? 68 : towerD;
+        box(cpuX + 72, tY, tz, 118, 158, td, tc, { alpha: coolAlpha });
+        for (let i = 0; i < 8; i++) {
+          box(cpuX + 72, tY - 68 + i * 18, tz, 120, 3, td + 2, '#3a4452', { flat: true, alpha: coolAlpha * 0.9 });
+        }
+        const pipeN = towers === 2 ? 5 : 4;
+        for (let i = 0; i < pipeN; i++) {
+          quadAt(cpuX + 72 + 59.5, tY - 66 + i * 15, tz, td - 4, 4, 'x', '#2c3543', { flat: true, alpha: coolAlpha * 0.85 });
+        }
+      });
+      const cfR = Math.max(42, Math.min(62, (cooler.fanSize || 120) / 2.05));
+      fan(cpuX + 72, tY, tZ + towerD / 2 + 3, cfR, 'z', rgb, { offset: 2, speed: stress ? 1.6 : 1, alpha: coolAlpha });
+      if (towers === 2) {
+        fan(cpuX + 72, tY, tZ - towerD / 2 - 3, cfR * 0.92, 'z', rgb, { offset: -2, speed: stress ? 1.6 : 1, alpha: coolAlpha * 0.9 });
       }
-      for (let i = 0; i < 10; i++) {
-        quadAt(cpuX + 72 + 59.5, tY - 66 + i * 15, tZ, 124, 4, 'x', '#2c3543', { flat: true, alpha: coolAlpha * 0.85 });
-      }
-      fan(cpuX + 72, tY, tZ + 67, 56, 'z', rgb, { offset: 2, speed: stress ? 1.6 : 1, alpha: coolAlpha });
-      hitBox(meta('cooler', cooler.name, stress ? '61°C' : '34°C', '6 Вт', fmtPrice(cooler.price)), cpuX + 72, tY, tZ, 122, 164, 132);
+      hitBox(meta('cooler', cooler.name, stress ? '61°C' : '34°C', '6 Вт', fmtPrice(cooler.price)), cpuX + 72, tY, tZ, 122, 164, towerD + 10);
     } else {
       box(cpuX + 22, cpuY, cpuZ, 30, 62, 62, '#171d27');
-      box(cpuX + 38, cpuY, cpuZ, 3, 44, 44, rgb, { emissive: true, alpha: 0.95 });
+      box(cpuX + 38, cpuY, cpuZ, 3, 44, 44, /lcd|digital|дисплей|screen/i.test(cooler.name || '') ? '#9fd8ff' : rgb, { emissive: true, alpha: 0.95 });
 
-      const radH = cooler.type === 'aio360' ? 360 : 250;
+      const radH = { aio360: 360, aio280: 280, aio240: 240 }[cooler.type] || 250;
       const radZ = CD / 2 - 42;
       box(0, 8, radZ, 116, radH, 28, '#1d232e');
       for (let i = 0; i < Math.floor(radH / 14); i++) {
         quadAt(0, 8 - radH / 2 + 10 + i * 14, radZ - 15, 108, 7, 'z', '#252d35', { flat: true, alpha: 0.8 });
       }
-      const radFans = cooler.type === 'aio360' ? 3 : 2;
+      const radFans = Math.max(2, Math.round(radH / 120));
       const fanStep = radH / radFans;
       for (let i = 0; i < radFans; i++) {
         const fy = 8 - radH / 2 + fanStep / 2 + i * fanStep;
@@ -445,9 +541,13 @@ const Scene = (() => {
       hitBox(meta('cooler', cooler.name, stress ? '58°C' : '32°C', '12 Вт', fmtPrice(cooler.price)), cpuX + 22, cpuY, cpuZ, 40, 66, 66);
     }
 
-    /* корпусные вентиляторы */
-    if (cooler.type === 'air') {
-      [-96, 34, 164].forEach(fy => fan(0, fy, CD / 2 - 20, 54, 'z', rgb, { offset: -2, speed: stress ? 1.5 : 0.9 }));
+    /* корпусные вентиляторы: кількість і позиції — за корпусом */
+    if (cooler.type === 'air' && caseStyle !== 'solid') {
+      const nf = Math.max(1, Math.min(3, kase.fans || 3));
+      const fy0 = 34 + (nf - 1) * 65;
+      for (let i = 0; i < nf; i++) {
+        fan(0, fy0 - i * 130, CD / 2 - 20, 54, 'z', rgb, { offset: -2, speed: stress ? 1.5 : 0.9 });
+      }
     }
     fan(0, 120, -CD / 2 + 14, 50, 'z', rgb, { offset: 2, speed: stress ? 1.4 : 0.8 });
 
@@ -460,6 +560,14 @@ const Scene = (() => {
         [CW / 2 + 1, CH / 2 - 8, CD / 2 - 8],
         [CW / 2 + 1, CH / 2 - 8, -CD / 2 + 8]
       ], { glass: true, alpha: 1 - explodeAnim });
+      if (caseStyle === 'aquarium') {
+        addOverlay([
+          [-CW / 2 + 8, -CH / 2 + 8, CD / 2 + 1],
+          [CW / 2 - 8, -CH / 2 + 8, CD / 2 + 1],
+          [CW / 2 - 8, CH / 2 - 8, CD / 2 + 1],
+          [-CW / 2 + 8, CH / 2 - 8, CD / 2 + 1]
+        ], { glass: true, alpha: (1 - explodeAnim) * 0.8 });
+      }
     }
 
 

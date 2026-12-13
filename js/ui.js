@@ -13,6 +13,69 @@ const VIEWS = [
 
 const ESC = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ---------- производитель / частота / объём для фильтров и сортировки ---------- */
+const MAKER_PREFIXES = ['be quiet!', 'Fractal Design', 'Cooler Master', 'Lian Li', 'TeamGroup', 'PowerColor',
+  'Thermalright', 'ID-COOLING', 'SilentiumPC', 'Super Flower', '2E Gaming', 'Sapphire', 'Gigabyte', 'ASRock',
+  'DeepCool', 'Machinist', 'Huananzhi', 'GameMax', 'Montech', 'Inno3D', 'Gainward', 'GUNNIR', 'Zotac', 'Palit',
+  'Endorfy', 'PCCooler', 'Seasonic', 'Chieftec', 'Thermaltake', 'AeroCool', 'Goodram', 'Seagate', 'Crucial',
+  'Samsung', 'Kingston', 'Corsair', 'Patriot', 'Lexar', 'ADATA', 'Arctic', 'Noctua', 'Zalman', 'Jonsbo',
+  'Vinga', 'ASUS', 'MSI', 'XFX', 'PNY', 'WD', 'XPG', 'FSP', 'SAMA', 'AMD', 'Intel', 'NVIDIA', 'G.Skill', 'EVGA'];
+
+function makerOf(cat, p) {
+  if (p.maker) return p.maker;
+  if (p.brand === 'nvidia') return 'NVIDIA';
+  if (p.brand === 'amd') return 'AMD';
+  if (p.brand === 'intel') return 'Intel';
+  const n = p.name || '';
+  if (/^DDR4\s*ECC/i.test(n)) return 'Серверная (ECC)';
+  for (const m of MAKER_PREFIXES) if (n.toLowerCase().indexOf(m.toLowerCase()) === 0) return m;
+  return n.split(/\s+/).slice(0, 2).join(' ') || '—';
+}
+
+const GPU_CLOCKS = [
+  ['5090', 2407], ['5080', 2622], ['5070 Ti', 2452], ['5070', 2512], ['5060 Ti', 2572], ['5060', 2512], ['5050', 2572],
+  ['4070 Ti SUPER', 2670], ['4070 Ti', 2610], ['4070 SUPER', 2475], ['4070', 2475], ['4060 Ti', 2535], ['4060', 2460],
+  ['3090 Ti', 1860], ['3090', 1695], ['3080 Ti', 1665], ['3080', 1710], ['3070 Ti', 1770], ['3070', 1725], ['3060 Ti', 1665], ['3060', 1777], ['3050', 1777],
+  ['2080 Ti', 1545], ['2070 SUPER', 1770], ['1660 SUPER', 1785], ['1660 Ti', 1770],
+  ['9070 XT', 3060], ['9070', 2700], ['9060 XT', 3130], ['9060', 2970], ['7900 XTX', 2500], ['7800 XT', 2430],
+  ['7700 XT', 2544], ['7600 XT', 2755], ['7600', 2655], ['6950 XT', 2310], ['6900 XT', 2250], ['6800 XT', 2250],
+  ['6800', 2105], ['6750 XT', 2600], ['6700 XT', 2581], ['6650 XT', 2689], ['6600 XT', 2593], ['6600', 2491],
+  ['6500 XT', 2815], ['5700 XT', 1905], ['5600 XT', 1560], ['580', 1340], ['5500 XT', 1845],
+  ['B580', 2740], ['B570', 2500], ['A770', 2100], ['A750', 2050], ['A580', 2000]
+];
+
+function freqOf(cat, p) {
+  if (cat === 'cpu') { const g = parseFloat(p.clock); return isNaN(g) ? 0 : Math.round(g * 1000); } // ГГц -> МГц
+  if (cat === 'ram' || cat === 'ssd') return p.speed || 0;
+  if (cat === 'gpu') {
+    if (p.clock) return p.clock;
+    const n = p.name || '';
+    for (const [k, v] of GPU_CLOCKS) if (n.indexOf(k) >= 0) return v;
+    return 1500 + (p.score || 0) * 10;
+  }
+  return 0;
+}
+
+function volumeOf(cat, p) {
+  if (cat === 'cpu') return parseInt(p.cores || '0', 10) || 0;
+  if (cat === 'gpu') { const m = (p.vram || '').match(/(\d+)\s*GB/); return m ? +m[1] : 0; }
+  if (cat === 'ram') return p.capacity || (parseInt((p.name || '').match(/(\d+)\s*GB/)?.[1] || '0', 10));
+  if (cat === 'ssd') {
+    if (p.capacity) return p.capacity;
+    const s = p.series || '';
+    if (/ТБ/.test(s)) { const n = parseFloat(s); return isNaN(n) ? 0 : n * 1000; }
+    return parseInt(s, 10) || 0;
+  }
+  if (cat === 'cooler') return p.tdpCap || 0;
+  if (cat === 'psu') return p.watts || 0;
+  if (cat === 'case') return p.maxGpu || 0;
+  return 0;
+}
+
 const UI = {
   cmpCat: 'gpu',
 
@@ -55,7 +118,7 @@ const UI = {
   setView(view) {
     state.view = view;
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
-    document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    document.querySelectorAll('.nav-item[data-view], .mnav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
     if (typeof Scene !== 'undefined') Scene.setActive(view === '3d');
     if (view === 'bench') Bench.render();
     if (view === 'compare') this.renderCompare();
@@ -106,7 +169,7 @@ const UI = {
         const p = getPart(cat, state.build[cat]);
         const st = compat.byCat[cat];
         return `<button class="slot ${st === 'err' ? 'warn' : ''}" onclick="UI.openCatalog('${cat}')" title="${ESC(p.name)}">
-          <div class="slot-icon">${ICONS[cat]}</div>
+          <div class="slot-visual">${typeof Visual !== 'undefined' ? Visual.partVisual(cat, p) : ICONS[cat]}</div>
           <div class="slot-main">
             <div class="slot-cat">${c.name}</div>
             <div class="slot-name">${p.name}</div>
@@ -201,6 +264,8 @@ const UI = {
       state.activeCat = cat;
       state.activeSeries = 'Все';
       state.search = '';
+      state.maker = '';
+      state.catLimit = 60;
     }
     const drawer = document.getElementById('drawer');
     const scrim = document.getElementById('scrim');
@@ -221,21 +286,44 @@ const UI = {
   setCat(cat) {
     state.activeCat = cat;
     state.activeSeries = 'Все';
+    state.maker = '';
+    state.catLimit = 60;
+    this.renderCatalog();
+  },
+
+  moreCatalog() {
+    state.catLimit = (state.catLimit || 60) + 60;
+    state._keepScroll = true;
+    this.renderCatalog();
+  },
+
+  setMaker(v) {
+    state.maker = v || '';
+    state.catLimit = 60;
+    this.renderCatalog();
+  },
+
+  toggleOnlyNew() {
+    state.onlyNew = !state.onlyNew;
+    state.catLimit = 60;
     this.renderCatalog();
   },
 
   setSeries(s) {
     state.activeSeries = s;
+    state.catLimit = 60;
     this.renderCatalog();
   },
 
   onSearch(v) {
     state.search = v;
+    state.catLimit = 60;
     this.renderCatalog();
   },
 
   setSort(v) {
     state.sort = v;
+    state.catLimit = 60;
     this.renderCatalog();
   },
 
@@ -261,6 +349,16 @@ const UI = {
       chips.innerHTML = series.map(s => `<button class="chip ${state.activeSeries === s ? 'active' : ''}" onclick="UI.setSeries('${ESC(s)}')">${s}</button>`).join('');
     }
 
+    const makers = [...new Set(DB[cat].map(p => makerOf(cat, p)))].sort((a, b) => a.localeCompare(b, 'ru'));
+    if (state.maker && !makers.includes(state.maker)) state.maker = '';
+    const makerSel = document.getElementById('maker-select');
+    if (makerSel) {
+      makerSel.innerHTML = `<option value="">Все производители</option>` +
+        makers.map(m => `<option value="${ESC(m)}" ${state.maker === m ? 'selected' : ''}>${escHtml(m)}</option>`).join('');
+    }
+    const onlyNewBtn = document.getElementById('btn-onlynew');
+    if (onlyNewBtn) onlyNewBtn.classList.toggle('active', !!state.onlyNew);
+
     const search = document.getElementById('search');
     if (search && search.value !== state.search) search.value = state.search;
 
@@ -270,19 +368,32 @@ const UI = {
       list = [];
       CATEGORIES.forEach(c => {
         DB[c.id].forEach(item => {
-          const hay = normalizeQuery(`${item.name} ${item.series} ${item.socket || ''} ${item.vram || ''} ${item.cores || ''}`);
+          if (state.onlyNew && item.used) return;
+          if (state.maker && makerOf(c.id, item) !== state.maker) return;
+          const hay = normalizeQuery(`${item.name} ${item.series} ${makerOf(c.id, item)} ${item.socket || ''} ${item.vram || ''} ${item.cores || ''} ${item.speed || ''}`);
           if (q.split(/\s+/).every(t => hay.indexOf(t) >= 0)) list.push({ ...item, _cat: c.id });
         });
       });
     } else {
       list = DB[cat]
         .filter(p => state.activeSeries === 'Все' || p.series === state.activeSeries)
+        .filter(p => !state.maker || makerOf(cat, p) === state.maker)
+        .filter(p => !state.onlyNew || !p.used)
         .map(p => ({ ...p, _cat: cat }));
     }
 
-    if (state.sort === 'score_desc') list.sort((a, b) => b.score - a.score);
-    if (state.sort === 'price_asc') list.sort((a, b) => a.price - b.price);
-    if (state.sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+    const sortMode = state.sort || 'score_desc';
+    if (sortMode === 'score_desc') list.sort((a, b) => b.score - a.score);
+    else if (sortMode === 'price_asc') list.sort((a, b) => a.price - b.price);
+    else if (sortMode === 'price_desc') list.sort((a, b) => b.price - a.price);
+    else if (sortMode === 'maker_asc') list.sort((a, b) => makerOf(a._cat, a).localeCompare(makerOf(b._cat, b), 'ru') || b.score - a.score);
+    else if (sortMode === 'freq_desc') list.sort((a, b) => freqOf(b._cat, b) - freqOf(a._cat, a));
+    else if (sortMode === 'tdp_desc') list.sort((a, b) => ((b.tdp ?? b.tdpCap ?? b.watts) || 0) - ((a.tdp ?? a.tdpCap ?? a.watts) || 0));
+    else if (sortMode === 'volume_desc') list.sort((a, b) => volumeOf(b._cat, b) - volumeOf(a._cat, a));
+    else if (sortMode === 'name_asc') list.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+
+    const cntEl = document.getElementById('cat-count');
+    if (cntEl) cntEl.textContent = q.length >= 2 ? `найдено: ${list.length}` : `${list.length} из ${DB[cat].length}`;
 
     const box = document.getElementById('cat-list');
     if (!box) return;
@@ -291,12 +402,17 @@ const UI = {
       return;
     }
 
-    box.innerHTML = list.map(p => {
+    const limit = state.catLimit || 60;
+    const shown = list.slice(0, limit);
+    const keepScroll = state._keepScroll ? box.scrollTop : 0;
+    state._keepScroll = false;
+    box.innerHTML = shown.map(p => {
       const c = p._cat;
       const selected = state.build[c] === p.id;
       const cName = CATEGORIES.find(x => x.id === c).name;
       const used = p.used ? '<span class="badge warn">б/у</span>' : '';
       return `<div class="part ${selected ? 'selected' : ''}">
+        <div class="part-visual">${typeof Visual !== 'undefined' ? Visual.partVisual(c, p) : ''}</div>
         <div class="part-main">
           <div class="part-name">${p.name} ${used}</div>
           <div class="part-spec">${q.length >= 2 ? `<b>${cName}</b> · ` : ''}${partSpec(c, p)}</div>
@@ -313,7 +429,10 @@ const UI = {
           </div>
         </div>
       </div>`;
-    }).join('');
+    }).join('') + (list.length > shown.length
+      ? `<button class="btn block" style="margin:6px 2px 10px" onclick="UI.moreCatalog()">Показать ещё · осталось ${list.length - shown.length} из ${list.length}</button>`
+      : '');
+    box.scrollTop = keepScroll;
   },
 
   select(cat, id) {
@@ -380,6 +499,7 @@ const UI = {
       if (p.tdpCap) extra += `<div class="cmp-stat"><span>Рассеивание</span><b class="${p.tdpCap > other.tdpCap ? 'win' : ''}">${p.tdpCap} Вт</b></div>`;
       if (p.maxGpu) extra += `<div class="cmp-stat"><span>Лимит GPU</span><b class="${p.maxGpu > other.maxGpu ? 'win' : ''}">${p.maxGpu} мм</b></div>`;
       return `
+        <div class="cmp-visual">${typeof Visual !== 'undefined' ? Visual.partVisual(cat, p) : ''}</div>
         <div class="cmp-name">${p.name}</div>
         <div class="cmp-stat"><span>Цена</span><b class="${priceWin ? 'win' : 'lose'}">${fmtPrice(p.price)}</b></div>
         <div class="cmp-stat"><span>Индекс мощности</span><b class="${scoreWin ? 'win' : 'lose'}">${p.score}/100</b></div>
@@ -425,6 +545,7 @@ const UI = {
   renderBuildDiff() {
     const table = document.getElementById('build-diff');
     if (!table) return;
+    if (table.parentElement) table.parentElement.classList.add('diff-scroll');
     const b1 = state.build;
     const b2 = state.pinnedB || PRESETS[3].build;
 
@@ -476,10 +597,10 @@ const UI = {
     const gpu = pick(DB.gpu);
     const cases = DB.case.filter(c => c.maxGpu >= gpu.len);
     const kase = cases.length ? pick(cases) : DB.case[DB.case.length - 1];
-    let coolers = DB.cooler.filter(c => c.tdpCap >= cpu.tdp);
-    if (!coolers.length) coolers = [DB.cooler[DB.cooler.length - 1]];
-    let cooler = pick(coolers);
-    if (cooler.type === 'aio360' && kase.rad < 360) cooler = DB.cooler.find(c => c.type !== 'aio360') || cooler;
+    let coolers = DB.cooler.filter(c => c.tdpCap >= cpu.tdp && !(c.type === 'aio360' && kase.rad < 360));
+    if (!coolers.length) coolers = DB.cooler.filter(c => c.tdpCap >= cpu.tdp);
+    if (!coolers.length) coolers = [[...DB.cooler].sort((a, b) => b.tdpCap - a.tdpCap)[0]];
+    const cooler = pick(coolers);
 
     const build = {
       cpu: cpu.id, mb: mb.id, ram: ram.id, gpu: gpu.id, ssd: pick(DB.ssd).id,

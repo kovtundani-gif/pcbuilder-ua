@@ -98,11 +98,11 @@ function partSpec(cat, p) {
     case 'cpu': return `${p.socket} · ${p.cores} · ${p.clock} · ${p.tdp} Вт`;
     case 'gpu': return `${p.vram} · ${p.len} мм · ${p.tdp} Вт`;
     case 'mb': return `${p.socket} · ${p.ramType} · ${p.form}`;
-    case 'ram': return `${p.ramType} · ${p.sticks} планки`;
-    case 'ssd': return p.series || 'NVMe';
-    case 'cooler': return `${p.type === 'air' ? 'Воздушный' : 'СЖО'} · до ${p.tdpCap} Вт`;
-    case 'psu': return `${p.watts} Вт · 80+`;
-    case 'case': return `${p.style === 'mesh' ? 'Mesh' : 'Аквариум'} · GPU до ${p.maxGpu} мм`;
+    case 'ram': return [p.ramType, `${p.sticks} планки`, p.speed ? `${p.speed} МГц` : '', p.cl ? `CL${p.cl}` : '', p.rgb ? 'RGB' : ''].filter(Boolean).join(' · ');
+    case 'ssd': return [p.form || 'M.2', p.iface || p.series || 'NVMe', p.speed ? `${p.speed} МБ/с` : ''].filter(Boolean).join(' · ');
+    case 'cooler': return `${p.type === 'air' ? `Воздушный · ${p.towers === 2 ? '2 башни' : 'башня'}` : `СЖО ${String(p.type).replace('aio', '')} мм`} · до ${p.tdpCap} Вт`;
+    case 'psu': return [p.watts ? `${p.watts} Вт` : '', p.cert ? `80+ ${p.cert}` : '80+', p.modular === 'full' ? 'Full Modular' : ''].filter(Boolean).join(' · ');
+    case 'case': return `${p.style === 'mesh' ? 'Mesh' : p.style === 'aquarium' ? 'Аквариум' : p.style === 'solid' ? 'Глухая панель' : 'Mesh'} · GPU до ${p.maxGpu} мм${p.fans ? ` · ${p.fans} вент.` : ''}`;
     default: return '';
   }
 }
