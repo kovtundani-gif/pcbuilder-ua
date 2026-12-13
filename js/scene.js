@@ -117,7 +117,8 @@ const Scene = (() => {
       depth,
       fill: shadedColor(pts, color, opt),
       alpha: opt.alpha === undefined ? 1 : opt.alpha,
-      part: partTag
+      part: partTag,
+      fanPass: !!opt.fanPass
     });
   }
 
@@ -152,6 +153,7 @@ const Scene = (() => {
     const spin = fanAngle * speed;
     const off = opt.offset || 0;
     const alpha = opt.alpha === undefined ? 1 : opt.alpha;
+    const fp = !opt.noPass;
 
     function pt(radius, angle, o) {
       const ca = Math.cos(angle) * radius, sa = Math.sin(angle) * radius;
@@ -163,7 +165,7 @@ const Scene = (() => {
     // корпус (тёмный диск)
     const body = [];
     for (let i = 0; i < 30; i++) body.push(pt(r, (i / 30) * Math.PI * 2, off));
-    addFace(body, '#0c1016', { flat: true, alpha });
+    addFace(body, '#0c1016', { flat: true, alpha, fanPass: fp });
 
     // лопасти
     for (let i = 0; i < 7; i++) {
@@ -173,7 +175,7 @@ const Scene = (() => {
         pt(r * 0.92, a + 0.24, off + 1.2),
         pt(r * 0.92, a + 0.78, off + 1.2),
         pt(r * 0.2, a + 0.46, off + 1.2)
-      ], '#63708a', { flat: true, alpha: 0.5 * alpha });
+      ], '#63708a', { flat: true, alpha: 0.5 * alpha, fanPass: fp });
     }
 
     // обод
@@ -182,13 +184,24 @@ const Scene = (() => {
       const a1 = (i / steps) * Math.PI * 2;
       const a2 = ((i + 1) / steps) * Math.PI * 2;
       addFace([pt(r * 0.89, a1, off + 1.5), pt(r, a1, off + 1.5), pt(r, a2, off + 1.5), pt(r * 0.89, a2, off + 1.5)],
-        accent, { flat: true, emissive: true, alpha: 0.8 * alpha });
+        accent, { flat: true, emissive: true, alpha: 0.8 * alpha, fanPass: fp });
     }
+
+    // защитная решётка: два концентрических кольца поверх лопастей
+    [0.55, 0.78].forEach(rr => {
+      const gs = 20;
+      for (let i = 0; i < gs; i++) {
+        const a1 = (i / gs) * Math.PI * 2;
+        const a2 = ((i + 1) / gs) * Math.PI * 2;
+        addFace([pt(r * rr, a1, off + 2.1), pt(r * (rr + 0.045), a1, off + 2.1), pt(r * (rr + 0.045), a2, off + 2.1), pt(r * rr, a2, off + 2.1)],
+          '#39465c', { flat: true, alpha: 0.85 * alpha, fanPass: fp });
+      }
+    });
 
     // ступица
     const hub = [];
     for (let i = 0; i < 14; i++) hub.push(pt(r * 0.21, (i / 14) * Math.PI * 2, off + 1.7));
-    addFace(hub, '#171d27', { flat: true, alpha });
+    addFace(hub, '#171d27', { flat: true, alpha, fanPass: fp });
   }
 
   /* ---------- трубка ---------- */
@@ -326,6 +339,10 @@ const Scene = (() => {
     for (let i = 0; i < 6; i++) {
       quadAt(-CW / 2 + 30 + i * (CW - 60) / 5, CH / 2 + 1, 0, 2, CD - 90, 'y', '#2c3542', { flat: true, alpha: 0.7 });
     }
+    // IO на верхней грани спереди: кнопка питания + USB
+    quadAt(CW / 2 - 30, CH / 2 + 1, CD / 2 - 26, 16, 12, 'y', rgb, { flat: true, emissive: true, alpha: 0.85 });
+    quadAt(CW / 2 - 52, CH / 2 + 1, CD / 2 - 26, 12, 5, 'y', '#0b0e14', { flat: true });
+    quadAt(CW / 2 - 70, CH / 2 + 1, CD / 2 - 26, 12, 5, 'y', '#0b0e14', { flat: true });
 
     hitBox(meta('case', kase.name, '28°C', '—', fmtPrice(kase.price)), 0, 0, 0, CW, CH, CD);
 
@@ -347,6 +364,9 @@ const Scene = (() => {
     quadAt(0, -CH / 2 + 100.5, 0, CW - 26, CD - 20, 'y', '#242c38', { flat: true });
     quadAt(CW / 2 - 11.5, -CH / 2 + 58, 0, CD - 40, 5, 'x', certCol, { flat: true, emissive: true, alpha: 0.8 });
     quadAt(CW / 2 - 11.5, -CH / 2 + 72, 0, 120, 3, 'x', '#0e131b', { flat: true, alpha: 0.8 });
+    for (let i = 0; i < 5; i++) {
+      quadAt(-CW / 2 + 38 + i * 38, -CH / 2 + 100.6, 30, 22, 4, 'y', '#12161f', { flat: true, alpha: 0.8 });
+    }
 
     /* материнская плата */
     partTag = 'mb';
@@ -366,6 +386,10 @@ const Scene = (() => {
     box(mbX + 6, -12, 70, 8, 24, 86, '#2a3242');
     box(mbX + 12, 142, -118, 22, 46, 8, '#333c4b');
     quadAt(mbX + 23.5, 105, -104, 8, 82, 'x', rgb, { flat: true, emissive: true, alpha: 0.55 });
+    // конденсаторы VRM у сокета
+    for (let r = 0; r < 2; r++) for (let ccol = 0; ccol < 4; ccol++) {
+      box(mbX + 16, 132 + r * 11, -96 + ccol * 12, 6, 8, 6, ccol % 2 ? '#8a6d3b' : '#9fb2cc', { flat: true });
+    }
     quadAt(mbX + 18.5, -68, 66, 42, 22, 'x', '#3d4759', { flat: true, alpha: 0.9 });
     [-30, -76, -122].forEach(sy => quadAt(mbX + 8, sy, -30, 92, 5, 'x', '#aab4c4', { flat: true }));
     hitBox(meta('mb', mb.name, '38°C', '25 Вт', fmtPrice(mb.price)), mbX + 6, mbCY, 4, 20, mbH, mbD);
@@ -388,6 +412,7 @@ const Scene = (() => {
     for (let s = 0; s < Math.min(ram.sticks, 4); s++) {
       const z = 12 + s * 11;
       box(ramX, 52, z, 30, stickH, 6, ramCol);
+      quadAt(ramX, 52 - stickH / 2 + 3, z + 3.2, 24, 4, 'z', '#c9a86a', { flat: true, alpha: 0.9 });
       const ramRgb = ram.rgb || /rgb/i.test(ram.name || '');
       quadAt(ramX, 52 + stickH / 2 - 5, z + 3.2, 30, 9, 'z', ramRgb ? rgb : '#39465c', { flat: true, emissive: !!ramRgb, alpha: 0.9 });
     }
@@ -433,13 +458,20 @@ const Scene = (() => {
       quadAt(gX, gY + gH / 2 - 4.5, gZ - gLen / 2 + 16 + i * 30, gW - 18, 3, 'y', '#39424f', { flat: true, alpha: 0.75 });
     }
     box(gX, gY, gZ - gLen / 2 - 3, 108, gH + 6, 5, '#3a4350');
+    // порты на задней планке + перфорация
+    for (let i = 0; i < 4; i++) {
+      box(gX - 36 + i * 18, gY + gH / 2 - 9, gZ - gLen / 2 - 6.5, 12, 5, 2, '#0b0e14', { flat: true });
+    }
+    for (let i = 0; i < 5; i++) {
+      quadAt(gX + 28 + i * 9, gY, gZ - gLen / 2 - 5.8, 4, gH - 18, 'z', '#171d27', { flat: true, alpha: 0.85 });
+    }
 
     const fanCount = gpu.fans || 2;
     const fanR = Math.min(46, (gLen - 34) / (fanCount * 2.15));
     for (let i = 0; i < fanCount; i++) {
       const frac = fanCount === 1 ? 0 : i / (fanCount - 1) - 0.5;
       const fz = gZ + frac * (gLen - fanR * 2.5);
-      fan(gX, gY - gH / 2 - 1, fz, fanR, 'y', ledCol, { offset: -1.5, speed: stress ? 1.8 : 1 });
+      fan(gX, gY - gH / 2 - 1, fz, fanR, 'y', ledCol, { offset: -4, noPass: true, speed: stress ? 1.8 : 1 });
     }
     hitBox(meta('gpu', gpu.name, stress ? '76°C' : '45°C', gpu.tdp + ' Вт', fmtPrice(gpu.price)), gX, gY, gZ, gW, gH, gLen);
 
@@ -511,10 +543,14 @@ const Scene = (() => {
           quadAt(cpuX + 72 + 59.5, py, tz, td - 4, 4, 'x', '#2c3543', { flat: true, alpha: coolAlpha * 0.85 });
         }
       });
+      // торцы теплотрубок на верхней грани башни
+      for (let hx = -12; hx <= 12; hx += 12) {
+        box(cpuX + 72 + hx, tY + towerH / 2 + 2, towerCols.length > 1 ? tZ + 15 : tZ, 5, 4, 5, '#c47b4a', { flat: true, alpha: coolAlpha });
+      }
       const cfR = Math.max(42, Math.min(62, (cooler.fanSize || 120) / 2.05));
-      fan(cpuX + 72, tY, tZ + towerD / 2 + 3, cfR, 'z', rgb, { offset: 2, speed: stress ? 1.6 : 1, alpha: coolAlpha });
+      fan(cpuX + 72, tY, tZ + towerD / 2 + 3, cfR, 'z', rgb, { offset: 7, speed: stress ? 1.6 : 1, alpha: coolAlpha });
       if (towers === 2) {
-        fan(cpuX + 72, tY, tZ - towerD / 2 - 3, cfR * 0.92, 'z', rgb, { offset: -2, speed: stress ? 1.6 : 1, alpha: coolAlpha * 0.9 });
+        fan(cpuX + 72, tY, tZ - towerD / 2 - 3, cfR * 0.92, 'z', rgb, { offset: -7, noPass: true, speed: stress ? 1.6 : 1, alpha: coolAlpha * 0.9 });
       }
       hitBox(meta('cooler', cooler.name, stress ? '61°C' : '34°C', '6 Вт', fmtPrice(cooler.price)), cpuX + 72, tY, tZ, 122, towerH + 8, towerD + 10);
     } else {
@@ -531,7 +567,7 @@ const Scene = (() => {
       const fanStep = radH / radFans;
       for (let i = 0; i < radFans; i++) {
         const fy = 8 - radH / 2 + fanStep / 2 + i * fanStep;
-        fan(0, fy, radZ + 18, 55, 'z', rgb, { speed: stress ? 1.6 : 1 });
+        fan(0, fy, radZ + 22, 55, 'z', rgb, { speed: stress ? 1.6 : 1 });
       }
       bezierTube(
         [cpuX + 30, cpuY + 24, cpuZ - 16],
@@ -565,8 +601,8 @@ const Scene = (() => {
     } else if (cooler.type === 'air' && caseStyle === 'aquarium') {
       // аквариум: на стекле вентиляторов нет — нижний приток над кожухом БП
       const by = -CH / 2 + 112;
-      fan(-46, by, CD / 2 - 86, 47, 'y', rgb, { offset: 1, speed: fanSpeed });
-      fan(46, by, CD / 2 - 86, 47, 'y', rgb, { offset: 1, speed: fanSpeed * 0.94 });
+      fan(-46, by, CD / 2 - 86, 47, 'y', rgb, { offset: 3, speed: fanSpeed });
+      fan(46, by, CD / 2 - 86, 47, 'y', rgb, { offset: 3, speed: fanSpeed * 0.94 });
     }
     // solid: передняя панель глухая — только задний и верхний выхлоп
     fan(0, Math.min(120, CH / 2 - 86), -CD / 2 + 14, 50, 'z', rgb, { offset: 2, speed: stress ? 1.4 : 0.8 });
@@ -614,12 +650,9 @@ const Scene = (() => {
       ctx.restore();
     });
 
-    faces.sort((a, b) => b.depth - a.depth);
+    const hoverCol = getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#ff4d00';
 
-    const hoverCol = getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#3b6cf6';
-
-    for (let i = 0; i < faces.length; i++) {
-      const f = faces[i];
+    const drawFace = (f) => {
       const p = f.pts;
       ctx.beginPath();
       ctx.moveTo(p[0].x, p[0].y);
@@ -634,13 +667,18 @@ const Scene = (() => {
       ctx.globalAlpha = 1;
 
       if (hovered && f.part === hovered.cat) {
-        ctx.strokeStyle = hoverCol.trim() || '#3b6cf6';
+        ctx.strokeStyle = hoverCol.trim() || '#ff4d00';
         ctx.globalAlpha = 0.9;
         ctx.lineWidth = 1.2;
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
-    }
+    };
+
+    // обычные грани по глубине, затем вентиляторы своим слоем поверх поверхностей
+    // (GPU-вентиляторы и задний вентилятор башни идут обычным путём — они честно под кожухом)
+    faces.filter(f => !f.fanPass).sort((a, b) => b.depth - a.depth).forEach(drawFace);
+    faces.filter(f => f.fanPass).sort((a, b) => b.depth - a.depth).forEach(drawFace);
 
     overlays.forEach(o => {
       if (!o.glass) return;
@@ -772,8 +810,8 @@ const Scene = (() => {
       const dx = e.clientX - lastPX;
       const dy = e.clientY - lastPY;
       moved += Math.abs(dx) + Math.abs(dy);
-      cam.tYaw += dx * 0.0075;
-      cam.tPitch = Math.max(-0.3, Math.min(1.12, cam.tPitch + dy * 0.0055));
+      cam.tYaw -= dx * 0.0075;
+      cam.tPitch = Math.max(-0.3, Math.min(1.12, cam.tPitch - dy * 0.0055));
       lastPX = e.clientX;
       lastPY = e.clientY;
     });
